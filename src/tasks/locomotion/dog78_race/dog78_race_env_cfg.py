@@ -59,7 +59,7 @@ def make_dog78_race_env_cfg(cfg: Dog78RaceCfg) -> ManagerBasedRlEnvCfg:
     )
     base_sensor = ContactSensorCfg(
         name="base_ground_contact",
-        primary=ContactMatch(mode="body", pattern="base", entity="robot"),
+        primary=ContactMatch(mode="body", pattern=("base", ".*_hip", ".*_thigh", ".*_calf"), entity="robot"),
         secondary=None,
         fields=("found", "force"),
         reduce="netforce",

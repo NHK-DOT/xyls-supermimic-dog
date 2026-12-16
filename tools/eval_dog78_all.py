@@ -23,13 +23,13 @@ from src.tasks.locomotion.dog78_race.rl.evaluation import evaluate_policy
 from src.tasks.locomotion.dog78_race.rl.playback import make_playback_env
 
 TRACK_CHECKPOINTS: tuple[tuple[str, str, str, str], ...] = (
-    ("Dog78-Race-BalanceBeam", "01_balance_beam_v10", "*Dog78-Race-BalanceBeam_v10_gpu2", "model_1500.pt"),
-    ("Dog78-Race-HighWall", "02_high_wall_v8", "*Dog78-Race-HighWall_v8_gpu2", "model_800.pt"),
-    ("Dog78-Race-SteppingStones", "03_stepping_stones_v9", "*Dog78-Race-SteppingStones_v9_gpu1", "model_1200.pt"),
-    ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v11", "*Dog78-Race-ClearanceFrame_v11_gpu1", "model_1500.pt"),
-    ("Dog78-Race-GapAssembly", "05_gap_assembly_v6", "*Dog78-Race-GapAssembly_v6_gpu3", "model_800.pt"),
-    ("Dog78-Race-TireArray", "06_tire_array_v6", "*Dog78-Race-TireArray_v6_gpu3", "model_1500.pt"),
-    ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v6", "*Dog78-Race-BrickBarkPit_v6_gpu3", "model_800.pt"),
+    ("Dog78-Race-BalanceBeam", "01_balance_beam_v10", "*Dog78-Race-BalanceBeam_ft_v7_gpu1", "model_1500.pt"),
+    ("Dog78-Race-HighWall", "02_high_wall_v8", "*Dog78-Race-HighWall_ft_v4_gpu2", "model_1500.pt"),
+    ("Dog78-Race-SteppingStones", "03_stepping_stones_v9", "*Dog78-Race-SteppingStones_ft_v2_gpu1", "model_2500.pt"),
+    ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v11", "*Dog78-Race-ClearanceFrame_ft_v4_gpu2", "model_1500.pt"),
+    ("Dog78-Race-GapAssembly", "05_gap_assembly_v6", "*Dog78-Race-GapAssembly_ft_v4_gpu2", "model_1500.pt"),
+    ("Dog78-Race-TireArray", "06_tire_array_v6", "*Dog78-Race-TireArray_ft_v2_gpu2", "model_2500.pt"),
+    ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v6", "*Dog78-Race-BrickBarkPit_ft_v2_gpu2b", "model_2500.pt"),
 )
 
 

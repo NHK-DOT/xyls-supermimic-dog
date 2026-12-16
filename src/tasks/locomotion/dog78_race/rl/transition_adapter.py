@@ -158,11 +158,28 @@ class Dog78TransitionAdapter:
             enabled = torch.rand(ids.numel(), device=self.device) >= self.cfg.teacher.exteroceptive_dropout
             context[:, CONTEXT_EXTEROCEPTIVE_MASK] = enabled.float()
 
-        if self.play:
-            context[:, CONTEXT_SPEED] = self.cfg.commands.play_speed
+        if self.map.plane:
+            base_speed = (
+                self.cfg.commands.play_speed
+                if self.play
+                else (
+                    self.cfg.commands.speed_range[0]
+                    + (self.cfg.commands.speed_range[1] - self.cfg.commands.speed_range[0])
+                    * torch.rand(ids.numel(), device=self.device)
+                )
+            )
+            context[:, CONTEXT_SPEED] = base_speed
         else:
-            lo, hi = self.cfg.commands.speed_range
-            context[:, CONTEXT_SPEED] = lo + (hi - lo) * torch.rand(ids.numel(), device=self.device)
+            tids = self.track_ids[ids].tolist()
+            speeds = torch.empty(ids.numel(), dtype=torch.float32, device=self.device)
+            for idx, col in enumerate(tids):
+                tname = self.map.track_names[min(int(col), len(self.map.track_names) - 1)]
+                if self.play:
+                    speeds[idx] = self.cfg.commands.track_play_speeds[tname]
+                else:
+                    lo, hi = self.cfg.commands.track_speed_ranges[tname]
+                    speeds[idx] = lo + (hi - lo) * torch.rand((), device=self.device)
+            context[:, CONTEXT_SPEED] = speeds
         return context
 
     def _reset_rows(self, ids: torch.Tensor) -> None:

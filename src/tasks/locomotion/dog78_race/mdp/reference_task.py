@@ -410,6 +410,18 @@ class Dog78RaceTaskModel:
             tid = state.context[:, CONTEXT_TRACK_ID].long().clamp(0, self.track_map.num_cols - 1)
             prog, _, _, _, raw_goal, out_of_lane = self.track_map.track_metrics(rel_xy, tid)
 
+            # 高墙攀爬与 GapAssembly 起跳瞬间适度放宽俯仰容忍，其余行走段保持严格平衡
+            allow_pitch = (
+                (self.track_map.is_high_wall[tid] & (prog > 0.80) & (prog < 3.60))
+                | (self.track_map.is_gap_assembly[tid] & (prog > 1.95) & (prog < 2.95))
+            )
+            tilt_thresh = torch.where(
+                allow_pitch,
+                torch.full_like(p[:, GRAVITY][:, 2], self.cfg.termination.climb_jump_max_tilt_gravity_z),
+                torch.full_like(p[:, GRAVITY][:, 2], self.cfg.termination.max_tilt_gravity_z),
+            )
+            tipped = p[:, GRAVITY][:, 2] > tilt_thresh
+
             # 平衡木全四轮须稳行于木桥上（禁止任何轮踩桥外白地或两轮悬空），梅花桩禁止任何足端落地
             feet_z_rel = p[:, FEET_POS].reshape(-1, 4, 3)[..., 2] - state.context[:, CONTEXT_ORIGIN][:, 2:3]
             foot_touch = p[:, FOOT_FORCE] > 5.0
@@ -460,6 +472,7 @@ class Dog78RaceTaskModel:
             self.surface,
             self.dt,
             leg_idx=self.leg_idx,
+            wheel_idx=self.wheel_idx,
             default_leg_pos=self.default_leg_pos,
             soft_leg_limits=self.soft_leg_limits,
         )

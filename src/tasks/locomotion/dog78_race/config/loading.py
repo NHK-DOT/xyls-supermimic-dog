@@ -17,8 +17,11 @@ def load_task_config(path: Path):
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     settings = payload["config"] if "config" in payload else payload
     cfg = Dog78RaceCfg()
+    default_scales = dict(cfg.reward.scales)
     complete = "config" in payload or set(cfg.to_dict()).issubset(settings)
     apply_settings(cfg, settings, replace_mappings=complete)
+    for k, v in default_scales.items():
+        cfg.reward.scales.setdefault(k, v)
     return cfg, payload
 
 

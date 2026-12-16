@@ -69,15 +69,37 @@ class Dog78CommandsCfg:
     """赛道航点导引速度与平地采样参数。"""
 
     resampling_time: tuple[float, float] = (3.0, 5.0)
-    speed_range: tuple[float, float] = (0.55, 1.05)
-    play_speed: float = 0.75
+    speed_range: tuple[float, float] = (0.45, 0.70)
+    play_speed: float = 0.55
     lookahead_m: float = 0.75
     heading_stiffness: float = 1.8
     max_yaw_rate: float = 1.5
     flat_ranges: tuple[tuple[float, float], tuple[float, float], tuple[float, float]] = (
-        (-0.8, 1.2),
-        (-0.6, 0.6),
-        (-1.2, 1.2),
+        (-0.65, 0.85),
+        (-0.5, 0.5),
+        (-1.0, 1.0),
+    )
+    track_speed_ranges: dict[str, tuple[float, float]] = field(
+        default_factory=lambda: {
+            "balance_beam": (0.30, 0.42),
+            "stepping_stones": (0.35, 0.48),
+            "gap_assembly": (0.40, 0.55),
+            "clearance_frame": (0.38, 0.54),
+            "tire_array": (0.42, 0.62),
+            "brick_bark_pit": (0.45, 0.65),
+            "high_wall": (0.48, 0.70),
+        }
+    )
+    track_play_speeds: dict[str, float] = field(
+        default_factory=lambda: {
+            "balance_beam": 0.36,
+            "stepping_stones": 0.42,
+            "gap_assembly": 0.48,
+            "clearance_frame": 0.46,
+            "tire_array": 0.52,
+            "brick_bark_pit": 0.55,
+            "high_wall": 0.60,
+        }
     )
 
 
@@ -116,16 +138,17 @@ class Dog78DomainRandCfg:
 class Dog78TerminationCfg:
     """赛道完成、越线、倾覆及塌身防作弊判定阈值。"""
 
-    max_tilt_gravity_z: float = -0.60
+    max_tilt_gravity_z: float = -0.78
+    climb_jump_max_tilt_gravity_z: float = -0.60
     min_base_height_m: float = 0.19
     overhang_min_base_height_m: float = 0.122
     max_base_contact_force_n: float = 1500.0
     overhang_clear_margin_m: float = 0.145
     overhang_trigger_m: float = 0.45
-    goal_min_upright_gravity_z: float = -0.82
+    goal_min_upright_gravity_z: float = -0.90
     goal_min_base_height_m: float = 0.17
     goal_min_foot_contacts: int = 2
-    beam_min_foot_z_m: float = 0.135
+    beam_min_foot_z_m: float = 0.120
     stone_min_foot_z_m: float = 0.145
 
 
@@ -137,22 +160,26 @@ class Dog78RewardCfg:
     tracking_sigma: float = 0.25
     scales: dict[str, float] = field(
         default_factory=lambda: {
-            "tracking_lin_vel": 2.0,
-            "tracking_ang_vel": 0.8,
-            "progress": 6.0,
+            "tracking_lin_vel": 4.0,
+            "tracking_ang_vel": 1.0,
+            "progress": 16.0,
+            "overspeed": -1.5,
             "goal_bonus": 80.0,
             "lane_deviation": -1.5,
-            "beam_straddle": -20.0,
-            "stone_ground": -20.0,
+            "beam_straddle": -6.0,
+            "stone_ground": -22.0,
             "stand_stall": -2.5,
-            "base_contact": -1.2,
+            "base_contact": -3.0,
             "lin_vel_z": -1.0,
-            "ang_vel_xy": -0.05,
-            "orientation": -1.5,
+            "ang_vel_xy": -0.20,
+            "orientation": -5.0,
             "base_height": -2.5,
-            "hip_splay": -6.0,
-            "dof_pos": -1.5,
+            "hip_splay": -5.0,
+            "dof_pos": -1.2,
             "joint_limit": -15.0,
+            "wheel_speed": -0.40,
+            "leg_lift": 2.2,
+            "gap_jump": 6.5,
             "action_rate": -0.015,
             "torques": -1e-4,
             "dof_acc": -2e-7,

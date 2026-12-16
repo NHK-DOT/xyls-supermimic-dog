@@ -160,6 +160,12 @@ class RaceTrackMap:
         self.is_stepping_stones = torch.tensor(
             [t == "stepping_stones" for t in self.track_names], dtype=torch.bool, device=self.device
         )
+        self.is_gap_assembly = torch.tensor(
+            [t == "gap_assembly" for t in self.track_names], dtype=torch.bool, device=self.device
+        )
+        self.is_high_wall = torch.tensor(
+            [t == "high_wall" for t in self.track_names], dtype=torch.bool, device=self.device
+        )
         self.size = cfg.terrain.tile_size
         self.origins_np = np.zeros((1, 1, 3), dtype=np.float64)
         self.tile_centers_np = np.zeros((1, 2), dtype=np.float64)

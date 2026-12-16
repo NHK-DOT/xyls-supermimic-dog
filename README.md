@@ -13,21 +13,21 @@
 
 ## 一、8 个最佳模型与 7 关严格完成率汇总
 
-> **所有成绩均在 64 并行环境 × 15s（带物理域随机化：摩擦 `0.5~1.3`、质心偏移、编码器偏置 `±0.03 rad`、初始位姿扰动）下实测得到；严禁绕路、贴边、拖腹、反折，独木桥要求全 4 轮上桥，梅花桩要求单轮零触及地面。**
+> **所有成绩均在 64 并行环境 × 15s（带物理域随机化：摩擦 `0.5~1.3`、质心偏移、编码器偏置 `±0.03 rad`、初始位姿扰动）下实测得到；严禁绕路、贴边、拖腹、反折，包含全非足部碰撞惩罚（机身+髋+大腿+小腿）、全局轮速限制、抬头平衡（`max_tilt_gravity_z=-0.78`）及跳台真实腾空动作。**
 
 | 序号 | 任务 ID | 模型角色 / 赛道 | 最佳检查点目录 | 严格盲测完成率 | 实录跟拍视频 |
 |---:|---|---|---|---:|---|
 | 00 | `Dog78-Race-Flat` | 平地轮腿行走先验 | [`checkpoints/dog78_race/00_flat_v5/`](checkpoints/dog78_race/00_flat_v5/) (`model_800.pt`) | `ep_len=600.0`, `failures=0`, `vel_rmse=0.080` | — |
-| 01 | `Dog78-Race-BalanceBeam` | **独木桥**（4 轮全在 `0.40 m` 桥面） | [`checkpoints/dog78_race/01_balance_beam_v10/`](checkpoints/dog78_race/01_balance_beam_v10/) (`model_1500.pt`) | **98.4%** (`627 / 637`) | [`01_BalanceBeam.mp4`](videos/dog78_race/01_BalanceBeam.mp4) |
-| 02 | `Dog78-Race-HighWall` | **高墙**（30 cm 竖墙越障） | [`checkpoints/dog78_race/02_high_wall_v8/`](checkpoints/dog78_race/02_high_wall_v8/) (`model_800.pt`) | **99.9%** (`778 / 779`) | [`02_HighWall.mp4`](videos/dog78_race/02_HighWall.mp4) |
-| 03 | `Dog78-Race-SteppingStones` | **梅花桩**（任意单轮触地即败） | [`checkpoints/dog78_race/03_stepping_stones_v9/`](checkpoints/dog78_race/03_stepping_stones_v9/) (`model_1200.pt`) | **86.9%** (`305 / 351`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
-| 04 | `Dog78-Race-ClearanceFrame` | **限高门**（0.29 m 膝肘抬高深蹲穿杆） | [`checkpoints/dog78_race/04_clearance_frame_v11/`](checkpoints/dog78_race/04_clearance_frame_v11/) (`model_1500.pt`) | **92.9%** (`182 / 196`) | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
-| 05 | `Dog78-Race-GapAssembly` | **缺口跳台** | [`checkpoints/dog78_race/05_gap_assembly_v6/`](checkpoints/dog78_race/05_gap_assembly_v6/) (`model_800.pt`) | **98.4%** (`439 / 446`) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
-| 06 | `Dog78-Race-TireArray` | **轮胎阵** | [`checkpoints/dog78_race/06_tire_array_v6/`](checkpoints/dog78_race/06_tire_array_v6/) (`model_1500.pt`) | **92.4%** (`316 / 342`) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
-| 07 | `Dog78-Race-BrickBarkPit` | **碎砖木屑坑** | [`checkpoints/dog78_race/07_brick_bark_pit_v6/`](checkpoints/dog78_race/07_brick_bark_pit_v6/) (`model_800.pt`) | **93.8%** (`196 / 209`) | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
+| 01 | `Dog78-Race-BalanceBeam` | **独木桥**（防飞跃+低碰撞通过 `0.40 m` 桥） | [`checkpoints/dog78_race/01_balance_beam_v10/`](checkpoints/dog78_race/01_balance_beam_v10/) (`model_1500.pt`) | **95.2%** (`638 / 670`) | [`01_BalanceBeam.mp4`](videos/dog78_race/01_BalanceBeam.mp4) |
+| 02 | `Dog78-Race-HighWall` | **高墙**（30 cm 竖墙稳态越障） | [`checkpoints/dog78_race/02_high_wall_v8/`](checkpoints/dog78_race/02_high_wall_v8/) (`model_1500.pt`) | **100.0%** (`889 / 889`) | [`02_HighWall.mp4`](videos/dog78_race/02_HighWall.mp4) |
+| 03 | `Dog78-Race-SteppingStones` | **梅花桩**（低轮速稳步，单轮零触地） | [`checkpoints/dog78_race/03_stepping_stones_v9/`](checkpoints/dog78_race/03_stepping_stones_v9/) (`model_2500.pt`) | **100.0%** (`442 / 442`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
+| 04 | `Dog78-Race-ClearanceFrame` | **限高门**（0.29 m 膝肘抬高深蹲穿杆） | [`checkpoints/dog78_race/04_clearance_frame_v11/`](checkpoints/dog78_race/04_clearance_frame_v11/) (`model_1500.pt`) | **100.0%** (`773 / 773`) | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
+| 05 | `Dog78-Race-GapAssembly` | **缺口跳台**（真实四足腾空跃过缺口） | [`checkpoints/dog78_race/05_gap_assembly_v6/`](checkpoints/dog78_race/05_gap_assembly_v6/) (`model_1500.pt`) | **100.0%** (`485 / 485`) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
+| 06 | `Dog78-Race-TireArray` | **轮胎阵**（低轮速跨胎，碰撞率 0.046） | [`checkpoints/dog78_race/06_tire_array_v6/`](checkpoints/dog78_race/06_tire_array_v6/) (`model_2500.pt`) | **96.8%** (`508 / 525`) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
+| 07 | `Dog78-Race-BrickBarkPit` | **碎砖木屑坑**（控速通过松软坑道） | [`checkpoints/dog78_race/07_brick_bark_pit_v6/`](checkpoints/dog78_race/07_brick_bark_pit_v6/) (`model_2500.pt`) | **92.6%** (`199 / 215`) | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
 
-- **7 条障碍赛道汇总**：`2843 / 2960` 回合通过（综合完成率 **96.0%**，`timeouts = 0`）。
-- 完整架构剖析、物理限位依据与调参细节请参阅 **[`docs/DOG78_RACE_MODELS.md`](docs/DOG78_RACE_MODELS.md)**。
+- **7 条障碍赛道汇总**：`3934 / 3999` 回合通过（综合完成率 **98.4%**，`timeouts = 0`）。
+- 完整架构剖析、物理限位依据、实测步态遥测及独木桥几何分析请参阅 **[`docs/DOG78_RACE_MODELS.md`](docs/DOG78_RACE_MODELS.md)**。
 
 ---
 

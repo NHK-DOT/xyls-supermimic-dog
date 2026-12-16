@@ -14,6 +14,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from src.tasks.locomotion.dog78_race.rl.evaluation import evaluate_policy
+from tools.eval_dog78_all import TRACK_CHECKPOINTS
 
 
 def main() -> None:
@@ -27,11 +28,13 @@ def main() -> None:
     parser.add_argument("--checkpoint-glob", type=str, default=None)
     parser.add_argument("--warm-from-tag", type=str, default=None)
     parser.add_argument("--warm-iter", type=int, default=1000)
+    parser.add_argument("--from-curated", action="store_true", help="Warm-start each task from its best curated checkpoint under checkpoints/dog78_race/.")
     parser.add_argument("--tag", type=str, default="gpu")
     args = parser.parse_args()
 
     repo_root = _REPO_ROOT
     log_root = repo_root / "logs" / "supermimic" / "dog78_race"
+    curated_map = {task: repo_root / "checkpoints" / "dog78_race" / cdir / cname for task, cdir, _, cname in TRACK_CHECKPOINTS}
     shared_checkpoint = args.checkpoint
     if shared_checkpoint is None and args.checkpoint_glob is not None:
         matches = sorted(log_root.glob(args.checkpoint_glob), key=lambda p: p.stat().st_mtime)
@@ -43,7 +46,15 @@ def main() -> None:
 
     for task_id in args.tasks:
         checkpoint = shared_checkpoint
-        if args.warm_from_tag is not None:
+        if args.from_curated:
+            if task_id not in curated_map:
+                raise KeyError(f"Unsupported task_id for --from-curated: {task_id}")
+            ckpt_path = curated_map[task_id]
+            if not ckpt_path.is_file():
+                raise FileNotFoundError(f"Missing curated best checkpoint for {task_id}: {ckpt_path}")
+            checkpoint = str(ckpt_path)
+            print(f"Resolved curated best checkpoint for {task_id}: {checkpoint}", flush=True)
+        elif args.warm_from_tag is not None:
             per_task_glob = f"*_{task_id}_{args.warm_from_tag}/model_{args.warm_iter}.pt"
             matches = sorted(log_root.glob(per_task_glob), key=lambda p: p.stat().st_mtime)
             if not matches:
@@ -76,9 +87,12 @@ def main() -> None:
         run_dirs = sorted(log_root.glob(f"*_{run_name}"), key=lambda p: p.stat().st_mtime)
         if not run_dirs:
             raise FileNotFoundError(f"Missing log directory for *_{run_name}")
-        ckpt = run_dirs[-1] / f"model_{args.iterations}.pt"
-        if not ckpt.exists():
-            raise FileNotFoundError(f"Missing final checkpoint: {ckpt}")
+        model_files = [
+            p for p in run_dirs[-1].glob("model_*.pt") if p.stem.split("_")[-1].isdigit()
+        ]
+        if not model_files:
+            raise FileNotFoundError(f"Missing final checkpoint in {run_dirs[-1]}")
+        ckpt = max(model_files, key=lambda p: int(p.stem.split("_")[-1]))
 
         print(f"=== EVALUATING {task_id} ({ckpt}) ===", flush=True)
         ev = evaluate_policy(task_id, ckpt, device=args.device, num_envs=64, seconds=15.0)
