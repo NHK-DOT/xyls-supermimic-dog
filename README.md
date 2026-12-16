@@ -1,129 +1,98 @@
-# 🐾 Quadruped Lab
+# xyls-supermimic-dog (`78dog` × `27rc-dog-race` × SuperMimic)
 
-English | [简体中文](README_zh.md)
+简体中文 | [78dog 详细技术手册](docs/DOG78_RACE_MODELS.md) | [原上游仓库中文文档](README_zh.md)
 
-A **MjLab**-based quadruped locomotion project supporting **S-Dog V2.01** and **Unitree Go2**: velocity tracking on flat, rough and parkour terrain, policy training, visual playback and policy export.
+基于 **SuperMimic**（可微世界模型 + PPO 策略学习）与 **MjLab / MuJoCo Warp**，将 **16 自由度四足轮腿机器人 `78dog`** 适配至 **ROBOCON 2027 原物件全障碍切片赛道（`27rc-dog-race`）**。
 
-> **Upstream.** This repository is derived from [`kkmjj0721/quadruped_supermimic`](https://github.com/kkmjj0721/quadruped_supermimic) (MIT License). The Go2 task, the SuperMimic implementation and the original documentation come from upstream; this fork adds the S-Dog robot asset, configuration and task package.
+本仓库内置：
+- **8 个实训验证的最佳模型权重**（`checkpoints/dog78_race/`：1 个平地先验模型 + 7 个分赛道专项模型，均附完整 `task_config.json`）
+- **7 条原物件赛道实录跟拍视频**（`videos/dog78_race/`：单趟连续、无调试球、真机合规步态）
+- **全套训练代码、推理/评测代码、MuJoCo 资产构建工具与配置文件**
 
-Both robots use the PROOF heightmap-teacher recipe: 10 frames of 45-D proprioception, a current 162-point heightmap, the PROOF reward/termination set and the SuperMimic differentiable world model. Parkour is a second stage warm-started from a rough-terrain checkpoint. Each robot has its own asset, configuration and task package:
+---
 
-- S-Dog: `src/assets/robots/sdog/`, `src/config/sdog/`, `src/tasks/locomotion/sdog_supermimic/`
-- Go2: `src/assets/robots/go2/`, `src/config/go2/`, `src/tasks/locomotion/go2_supermimic/`
+## 一、8 个最佳模型与 7 关严格完成率汇总
 
-## 🎬 Demo
+> **所有成绩均在 64 并行环境 × 15s（带物理域随机化：摩擦 `0.5~1.3`、质心偏移、编码器偏置 `±0.03 rad`、初始位姿扰动）下实测得到；严禁绕路、贴边、拖腹、反折，独木桥要求全 4 轮上桥，梅花桩要求单轮零触及地面。**
 
-Legacy S-Dog blind-baseline playback (before the heightmap teacher upgrade), rendered at 1280×720 and downscaled to GIF:
+| 序号 | 任务 ID | 模型角色 / 赛道 | 最佳检查点目录 | 严格盲测完成率 | 实录跟拍视频 |
+|---:|---|---|---|---:|---|
+| 00 | `Dog78-Race-Flat` | 平地轮腿行走先验 | [`checkpoints/dog78_race/00_flat_v5/`](checkpoints/dog78_race/00_flat_v5/) (`model_800.pt`) | `ep_len=600.0`, `failures=0`, `vel_rmse=0.080` | — |
+| 01 | `Dog78-Race-BalanceBeam` | **独木桥**（4 轮全在 `0.40 m` 桥面） | [`checkpoints/dog78_race/01_balance_beam_v10/`](checkpoints/dog78_race/01_balance_beam_v10/) (`model_1500.pt`) | **98.4%** (`627 / 637`) | [`01_BalanceBeam.mp4`](videos/dog78_race/01_BalanceBeam.mp4) |
+| 02 | `Dog78-Race-HighWall` | **高墙**（30 cm 竖墙越障） | [`checkpoints/dog78_race/02_high_wall_v8/`](checkpoints/dog78_race/02_high_wall_v8/) (`model_800.pt`) | **99.9%** (`778 / 779`) | [`02_HighWall.mp4`](videos/dog78_race/02_HighWall.mp4) |
+| 03 | `Dog78-Race-SteppingStones` | **梅花桩**（任意单轮触地即败） | [`checkpoints/dog78_race/03_stepping_stones_v9/`](checkpoints/dog78_race/03_stepping_stones_v9/) (`model_1200.pt`) | **86.9%** (`305 / 351`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
+| 04 | `Dog78-Race-ClearanceFrame` | **限高门**（0.29 m 膝肘抬高深蹲穿杆） | [`checkpoints/dog78_race/04_clearance_frame_v11/`](checkpoints/dog78_race/04_clearance_frame_v11/) (`model_1500.pt`) | **92.9%** (`182 / 196`) | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
+| 05 | `Dog78-Race-GapAssembly` | **缺口跳台** | [`checkpoints/dog78_race/05_gap_assembly_v6/`](checkpoints/dog78_race/05_gap_assembly_v6/) (`model_800.pt`) | **98.4%** (`439 / 446`) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
+| 06 | `Dog78-Race-TireArray` | **轮胎阵** | [`checkpoints/dog78_race/06_tire_array_v6/`](checkpoints/dog78_race/06_tire_array_v6/) (`model_1500.pt`) | **92.4%** (`316 / 342`) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
+| 07 | `Dog78-Race-BrickBarkPit` | **碎砖木屑坑** | [`checkpoints/dog78_race/07_brick_bark_pit_v6/`](checkpoints/dog78_race/07_brick_bark_pit_v6/) (`model_800.pt`) | **93.8%** (`196 / 209`) | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
 
-Flat-ground blind velocity tracking:
+- **7 条障碍赛道汇总**：`2843 / 2960` 回合通过（综合完成率 **96.0%**，`timeouts = 0`）。
+- 完整架构剖析、物理限位依据与调参细节请参阅 **[`docs/DOG78_RACE_MODELS.md`](docs/DOG78_RACE_MODELS.md)**。
 
-![S-Dog flat blind velocity tracking](docs/assets/sdog_flat_demo.gif)
+---
 
-Rough terrain (`box_random_grid`, difficulty level 2):
+## 二、快速开始：推理、评测与复现训练
 
-![S-Dog rough terrain](docs/assets/sdog_rough_demo.gif)
-
-## 🤖 Robots and tasks
-
-| Robot | Flat | Rough | Parkour |
-| --- | --- | --- | --- |
-| S-Dog V2.01 | `SDog-SuperMimic-Flat` | `SDog-SuperMimic-Rough` | `SDog-SuperMimic-Parkour` |
-| S-Dog V2.01 (legacy blind) | `SDog-SuperMimic-Flat-Blind` | `SDog-SuperMimic-Rough-Blind` | – |
-| Unitree Go2 | `Unitree-Go2-SuperMimic-Flat` | `Unitree-Go2-SuperMimic-Rough` | `Unitree-Go2-SuperMimic-Parkour` |
-
-The `-Blind` tasks are the previous `moe_history` pipeline: 47×5 proprioception, no heightmap, old `supermimic_moe_velocity_v1` checkpoints. They are kept as explicit optional tasks; the heightmap tasks above remain the default.
-
-## 🚀 Quick start
-
-Requirements: Linux x86_64, Python 3.11; GPU training needs an NVIDIA driver compatible with CUDA 13.0. Run all commands from the repository root.
+### 1. 环境准备（Linux x86_64 + NVIDIA GPU）
 
 ```bash
 bash setup.sh --torch-backend cu130
 export PATH="$HOME/.local/bin:$PATH"
-uv run --no-sync python -B tools/check_install.py --device cuda
+.venv/bin/python -B tools/check_install.py --device cuda
+.venv/bin/python -B tools/verify_dog78_strict.py
 ```
 
-`setup.sh` prepares uv, Python and the project virtual environment. For CPU-only installs and more options see the [installation guide](docs/setup.md); keep `--no-sync` for everyday runs to reuse the installed backend.
-
-## 🧠 Training
+### 2. 直接用自带的 8 个最佳模型做推理与评测
 
 ```bash
-# S-Dog rough-terrain heightmap teacher
-uv run --no-sync python scripts/train.py SDog-SuperMimic-Rough \
-  --device cuda:0 --num-envs 4096 --max-iterations 10000
+# 一键运行全部 7 关 64 环境严格评测（自动加载 checkpoints/dog78_race/ 下最佳模型）
+.venv/bin/python -B tools/eval_dog78_all.py --device cuda:0 --num-envs 64 --seconds 15.0
 
-# S-Dog Parkour: warm start from the rough checkpoint, then train the second stage
-uv run --no-sync python scripts/train.py SDog-SuperMimic-Parkour \
-  --resume '<rough run>/model_10000.pt' \
-  --device cuda:0 --num-envs 4096 --max-iterations 10000
+# 为指定赛道离屏录制单趟连贯跟拍视频
+MUJOCO_GL=egl .venv/bin/python -B tools/eval_dog78_all.py \
+  --tasks Dog78-Race-HighWall Dog78-Race-BalanceBeam --device cuda:0 --skip-eval --record-videos
 
-# Optional legacy blind tasks (old moe_history pipeline)
-uv run --no-sync python scripts/train.py SDog-SuperMimic-Rough-Blind \
-  --device cuda:0 --num-envs 4096 --max-iterations 20000
+# 交互式实时播放推理（示例：独木桥 / 限高门 / 平地先验）
+.venv/bin/python scripts/play.py Dog78-Race-BalanceBeam \
+  --checkpoint-file checkpoints/dog78_race/01_balance_beam_v10/model_1500.pt --num-envs 1
+.venv/bin/python scripts/play.py Dog78-Race-ClearanceFrame \
+  --checkpoint-file checkpoints/dog78_race/04_clearance_frame_v11/model_1500.pt --num-envs 1
+.venv/bin/python scripts/play.py Dog78-Race-Flat \
+  --checkpoint-file checkpoints/dog78_race/00_flat_v5/model_800.pt --num-envs 1
 ```
 
-`--resume` loads model parameters and starts from iteration 1 by default; `--continue-run True` continues the iteration counter within the same stage. Parkour is a separate stage: do not use `--continue-run True` across Rough→Parkour. Environment count and iteration budget follow your hardware and experiment target; SuperMimic needs at least two parallel environments.
-
-Default artifact directories:
-
-- **S-Dog Rough / Flat**: `logs/supermimic/sdog_supermimic/<run id>/`
-- **S-Dog Parkour**: `logs/supermimic/sdog_supermimic/parkour/<run id>/`
-- **Go2**: `logs/supermimic/go2_supermimic/<run id>/`
-
-## 🎮 Playback
-
-Replace the checkpoint path with a real file and select the task matching the training run:
+### 3. 训练代码入口
 
 ```bash
-uv run --no-sync python scripts/play.py SDog-SuperMimic-Rough \
-  --checkpoint-file '<run dir>/model_10000.pt' --num-envs 1
-uv run --no-sync python scripts/play.py SDog-SuperMimic-Parkour \
-  --checkpoint-file '<parkour run dir>/model_10000.pt' --num-envs 20
+# 阶段一：训练平地先验模型
+.venv/bin/python -B scripts/train.py Dog78-Race-Flat \
+  --device cuda:0 --num-envs 1536 --max-iterations 800 --save-interval 400 --run-name flat_v5
+
+# 阶段二：热启动批量训练各切片赛道专项模型
+.venv/bin/python -B tools/train_dog78_tracks.py \
+  --tasks Dog78-Race-BalanceBeam Dog78-Race-HighWall Dog78-Race-SteppingStones \
+          Dog78-Race-ClearanceFrame Dog78-Race-GapAssembly Dog78-Race-TireArray Dog78-Race-BrickBarkPit \
+  --device cuda:0 --num-envs 1536 --iterations 1500 --save-interval 500 \
+  --checkpoint checkpoints/dog78_race/00_flat_v5/model_800.pt --tag v1
 ```
 
-The viewer picks a native MuJoCo window or the Viser browser UI automatically; force one with `--viewer native` or `--viewer viser`. Add `--video True` to save a recording under `videos/play/` in the run directory.
+---
 
-Without a checkpoint, `--agent zero --num-envs 1` opens the environment with zero actions. SuperMimic playback requires the `task_config.json` saved next to the checkpoint. Append `--help` to any train or play command for the full option list.
+## 三、核心代码与配置索引
 
-## 📊 S-Dog heightmap teacher runs
+| 模块类别 | 关键文件 | 说明 |
+|---|---|---|
+| **最佳模型与视频** | [`checkpoints/dog78_race/`](checkpoints/dog78_race/) · [`videos/dog78_race/`](videos/dog78_race/) | 8 个最佳 `.pt` + `task_config.json` 与 7 条实录 MP4 |
+| **机器人与赛道资产** | [`src/assets/robots/dog78/`](src/assets/robots/dog78/) · [`src/assets/terrains/rc2027/`](src/assets/terrains/rc2027/) | 78dog XML/STL、27rc-dog-race 原物件裁剪与赛道航点配置 |
+| **核心配置** | [`src/config/dog78/dog78_race_config.py`](src/config/dog78/dog78_race_config.py) · [`src/tasks/locomotion/dog78_race/config/train_cfg.py`](src/tasks/locomotion/dog78_race/config/train_cfg.py) | 控制缩放、软限位因子、域随机化、严格终止阈值、奖励权重与 9 个注册任务 |
+| **训练与环境/MDP** | [`scripts/train.py`](scripts/train.py) · [`tools/train_dog78_tracks.py`](tools/train_dog78_tracks.py) · [`src/tasks/locomotion/dog78_race/`](src/tasks/locomotion/dog78_race/) | SuperMimic 世界模型、双层高度扫描、奖励函数与严格判定逻辑 |
+| **推理、评测与诊断** | [`scripts/play.py`](scripts/play.py) · [`tools/eval_dog78_all.py`](tools/eval_dog78_all.py) · [`tools/diag_dog78.py`](tools/diag_dog78.py) · [`tools/verify_dog78_strict.py`](tools/verify_dog78_strict.py) | 策略加载、ONNX/部署导出、64 环境评测、跟拍录屏与逐帧物理诊断 |
+| **SuperMimic 算法核心** | [`agents/supermimic/`](agents/supermimic/) | 可微世界模型、Actor-Critic 与 Replay Buffer |
 
-Both runs use 4096 environments, seed 0, and 10000 iterations (102.4M new training transitions each). Parkour is warm-started from the Rough `model_10000.pt`; its metrics cover 10 terrain rows and are not comparable with the 6-row Rough curriculum.
+---
 
-| Run | Wall time | Linear velocity RMSE | Yaw rate RMSE | Mean terrain level | Episode failure fraction |
-| --- | --- | --- | --- | --- | --- |
-| S-Dog Rough | 32.3 min | 0.299 | 0.279 | 3.44 / 5 | 1.6% |
-| S-Dog Parkour | 48.9 min | 0.654 | 0.441 | 2.52 / 9 | 22.7% |
+## 四、上游来源与开源协议
 
-Parkour per-family mean levels at the final checkpoint:
-
-| Family | level | Family | level |
-| --- | --- | --- | --- |
-| stairs_30 | 5.03 | stairs_30_inv | 4.13 |
-| slope | 5.01 | slope_inv | 4.29 |
-| stairs_30_straight | 5.35 | stairs_30_inv_straight | 5.97 |
-| hurdle | 4.44 | gap | 0.00 |
-| climb | 1.23 | stairs_inv_high_straight | 2.02 |
-
-The first-stage Rough policy tracks velocity and traverses the 6-row rough curriculum. The second-stage Parkour policy learns stairs/slopes but does not yet solve the `gap`/`climb` special families within the 10k-iteration budget; the 22.7% failure fraction reflects those episodes. These are single-seed training results, not a paper reproduction or a hardware deployment claim.
-
-## Project structure
-
-```text
-src/tasks/   # task environments, rewards and curricula
-src/config/  # robot and task configuration
-src/assets/  # robot models and scene resources
-agents/      # SuperMimic algorithm
-scripts/     # training and playback entry points
-tools/       # environment setup, checks and offline parkour terrain builder
-docs/        # installation and task documentation
-```
-
-## Docs and license
-
-- [Algorithm notes](agents/README.md): components, interfaces and provenance.
-- [S-Dog configuration](src/config/sdog/): robot, control and task parameters.
-- [S-Dog task provenance](src/tasks/locomotion/sdog_supermimic/NOTICE.md): PROOF/Parkour adaptation and robot differences.
-- [Go2 configuration](src/config/go2/): robot, control and task parameters.
-- [Parkour task provenance](src/tasks/locomotion/go2_supermimic/NOTICE.md): upstream terrain and reward sources.
-
-The project uses the MIT license and keeps upstream notices; imported algorithm and robot assets follow the licenses in their own directories.
+- 上游 SuperMimic 与基础框架：[`Lain-Ego0/sdog_supermimic`](https://github.com/Lain-Ego0/sdog_supermimic) / [`kkmjj0721/quadruped_supermimic`](https://github.com/kkmjj0721/quadruped_supermimic)（MIT License）
+- 78dog 机器人模型来源：[`NHK-DOT/78dog`](https://github.com/NHK-DOT/78dog)
+- ROBOCON 2027 赛道原物件来源：[`xyls999/27rc-dog-race`](https://github.com/xyls999/27rc-dog-race)

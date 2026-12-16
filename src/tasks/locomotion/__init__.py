@@ -7,7 +7,7 @@
 from importlib import import_module
 
 
-TASK_PACKAGES = ("go2_supermimic", "sdog_supermimic", "sdog_supermimic_blind")
+TASK_PACKAGES = ("go2_supermimic", "sdog_supermimic", "sdog_supermimic_blind", "dog78_race")
 
 
 def task_modes() -> dict[str, str]:

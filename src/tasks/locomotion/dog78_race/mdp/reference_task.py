@@ -1,0 +1,482 @@
+# Copyright (c) 2026-2027 zh
+"""
+内容：
+    78dog分赛道SuperMimic核心任务模型（观测、双层高度图、世界模型接口、奖励与完成/终止判定）。
+"""
+
+from __future__ import annotations
+
+import torch
+from mjlab.utils.lab_api.math import quat_apply_inverse
+
+from agents.supermimic.interfaces import TaskState
+
+from .commands import advance_commands, sample_flat_commands
+from .reference_kinematics import Dog78Kinematics
+from .reference_rewards import compute_reward_terms
+from .state_spec import (
+    ANG_BODY,
+    ANG_WORLD,
+    BASE_FORCE,
+    BASE_POS,
+    BASE_QUAT,
+    COMMAND_OVERRIDE,
+    COMMAND_TIMER,
+    CONTACT_ANY,
+    CONTEXT_ENCODER_BIAS,
+    CONTEXT_EXTEROCEPTIVE_MASK,
+    CONTEXT_ORIGIN,
+    CONTEXT_PHYSICS,
+    CONTEXT_SPEED,
+    CONTEXT_TRACK_ID,
+    FEET_POS,
+    FIRST_CONTACT,
+    FOOT_AIR,
+    FOOT_CONTACT,
+    FOOT_FORCE,
+    FORWARD,
+    GRAVITY,
+    HEADING_TARGET,
+    HEIGHTMAP_SINGLE_DIM,
+    JOINT_POS,
+    JOINT_VEL,
+    LAST_ACTION,
+    LAST_AIR,
+    LEG_JOINT_INDICES,
+    LIN_BODY,
+    LIN_WORLD,
+    MODEL_INPUT_DIM,
+    PHYSICAL_DIM,
+    PREV_PROGRESS,
+    PROPRIO_TERM_DIMS,
+    SPEC,
+    STANDING,
+    WHEEL_JOINT_INDICES,
+    YAW,
+)
+from .structured_dynamics import extract_delta, integrate_physical
+from .terrains import PlaneSurface
+
+
+class Dog78RaceTaskModel:
+    """实现SuperMimic全部张量任务契约，供真实环境与世界模型想象推演共用。"""
+
+    observation_term_dims: tuple[int, ...] = PROPRIO_TERM_DIMS
+
+    def __init__(
+        self,
+        cfg,
+        default_joint_pos: torch.Tensor,
+        soft_joint_limits: torch.Tensor,
+        surface,
+        track_map,
+        *,
+        device: str | torch.device = "cpu",
+    ):
+        self.cfg = cfg
+        self.spec = SPEC
+        self.model_input_dim = MODEL_INPUT_DIM
+        self.device = torch.device(device)
+        self.dt = float(cfg.sim.timestep * cfg.control.decimation)
+        self.surface = surface
+        self.track_map = track_map
+        self.kinematics = Dog78Kinematics(self.device)
+        self.default_joint_pos = default_joint_pos.to(self.device)
+        self.leg_idx = torch.tensor(LEG_JOINT_INDICES, dtype=torch.long, device=self.device)
+        self.wheel_idx = torch.tensor(WHEEL_JOINT_INDICES, dtype=torch.long, device=self.device)
+        self.default_leg_pos = self.default_joint_pos[self.leg_idx]
+        self.soft_joint_limits = soft_joint_limits.to(self.device)
+        self.soft_leg_limits = self.soft_joint_limits[self.leg_idx]
+        self.reward_scales = dict(cfg.reward.scales)
+
+        # 供Prioritized Replay提取事件评分：gravity_xy(19,20), lin_body(13,14,15), base_force(70)
+        self.replay_feature_indices = torch.tensor(
+            (19, 20, 13, 14, 15, 70), dtype=torch.long, device=self.device
+        )
+
+        # 构造body-aligned 17 x 11 高度扫描局部网格
+        sx, sy = cfg.terrain.scan_size_m
+        nx, ny = cfg.terrain.heightmap_size
+        xs = torch.linspace(-0.5 * sx, 0.5 * sx, nx, device=self.device) + cfg.terrain.scan_forward_offset_m
+        ys = torch.linspace(-0.5 * sy, 0.5 * sy, ny, device=self.device)
+        gy, gx = torch.meshgrid(ys, xs, indexing="ij")
+        self.scan_local_xy = torch.stack((gx.reshape(-1), gy.reshape(-1)), dim=-1)  # (187, 2)
+
+        # 观测噪声标准差向量 (53,)
+        n = cfg.noise
+        lvl = float(n.noise_level) if n.add_noise else 0.0
+        self.obs_noise_std = torch.cat((
+            torch.zeros(3, device=self.device),
+            torch.full((3,), n.ang_vel * cfg.scales.ang_vel * lvl, device=self.device),
+            torch.full((3,), n.gravity * lvl, device=self.device),
+            torch.full((12,), n.dof_pos * cfg.scales.dof_pos * lvl, device=self.device),
+            torch.full((12,), n.dof_vel * cfg.scales.dof_vel * lvl, device=self.device),
+            torch.full((4,), n.wheel_vel * cfg.scales.dof_vel * lvl, device=self.device),
+            torch.zeros(16, device=self.device),
+        ))
+        self.raw_env = None
+        self._wheel_geom_ids = None
+        self._foot_site_ids = None
+
+    def configure_collection_compile(self, *, enabled: bool, backend: str) -> None:
+        del enabled, backend
+
+    def bind_env(self, raw_env) -> None:
+        self.raw_env = raw_env
+        model = raw_env.sim.mj_model
+        self._foot_site_ids = torch.tensor(
+            [model.site(f"robot/{leg}").id for leg in ("FL", "FR", "RL", "RR")],
+            dtype=torch.long,
+            device=self.device,
+        )
+
+    @torch.no_grad()
+    def read_physical(self, raw_env) -> torch.Tensor:
+        robot = raw_env.scene["robot"]
+        data = robot.data
+        pos_w = data.root_link_pos_w
+        quat_w = data.root_link_quat_w
+        lin_w = data.root_link_lin_vel_w
+        ang_w = data.root_link_ang_vel_w
+        lin_b = data.root_link_lin_vel_b
+        ang_b = data.root_link_ang_vel_b
+        grav_b = data.projected_gravity_b
+        q = data.joint_pos
+        dq = data.joint_vel
+        feet_pos = data.site_pos_w[:, self._foot_site_ids, :].reshape(-1, 12)
+
+        feet_sensor = raw_env.scene["feet_ground_contact"].data
+        foot_force = feet_sensor.force.norm(dim=-1) if hasattr(feet_sensor, "force") else feet_sensor.found.float()
+        air = feet_sensor.current_air_time
+        contact_t = feet_sensor.current_contact_time
+        last_air = feet_sensor.last_air_time
+        first_c = raw_env.scene["feet_ground_contact"].compute_first_contact(self.dt).float()
+
+        base_sensor = raw_env.scene["base_ground_contact"].data
+        base_force = (
+            base_sensor.force.norm(dim=-1).amax(dim=-1, keepdim=True)
+            if hasattr(base_sensor, "force")
+            else base_sensor.found.float().amax(dim=-1, keepdim=True) * 300.0
+        )
+
+        # yaw由quat推导，避免额外传感器差异
+        w, x, y, z = quat_w.unbind(-1)
+        yaw = torch.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
+        contact_any = (foot_force > 1.0).any(dim=-1).float()
+
+        out = torch.zeros((pos_w.shape[0], PHYSICAL_DIM), dtype=torch.float32, device=self.device)
+        out[:, BASE_POS] = pos_w
+        out[:, BASE_QUAT] = quat_w
+        out[:, LIN_WORLD] = lin_w
+        out[:, ANG_WORLD] = ang_w
+        out[:, LIN_BODY] = lin_b
+        out[:, ANG_BODY] = ang_b
+        out[:, GRAVITY] = grav_b
+        out[:, JOINT_POS] = q
+        out[:, JOINT_VEL] = dq
+        out[:, FEET_POS] = feet_pos
+        out[:, FOOT_FORCE] = foot_force
+        out[:, BASE_FORCE] = base_force
+        out[:, FOOT_AIR] = air
+        out[:, FOOT_CONTACT] = contact_t
+        out[:, LAST_AIR] = last_air
+        out[:, FIRST_CONTACT] = first_c
+        out[:, YAW] = yaw
+        out[:, CONTACT_ANY] = contact_any
+        return out
+
+    def initialize_state(self, physical: torch.Tensor, context: torch.Tensor) -> TaskState:
+        n = physical.shape[0]
+        memory = torch.zeros((n, self.spec.memory_dim), dtype=torch.float32, device=self.device)
+        command = torch.zeros((n, self.spec.command_dim), dtype=torch.float32, device=self.device)
+        state = TaskState(physical.clone(), memory, command, context.clone())
+
+        if self.track_map.plane:
+            cmd, timer, heading = sample_flat_commands(self.cfg, n, self.device)
+            state.command.copy_(cmd)
+            state.memory[:, COMMAND_TIMER] = timer
+            state.memory[:, HEADING_TARGET] = heading
+            state.memory[:, PREV_PROGRESS] = 0.0
+        else:
+            rel_xy = physical[:, BASE_POS][:, :2] - context[:, CONTEXT_ORIGIN][:, :2]
+            prog, _, desired_yaw, _, _, _ = self.track_map.track_metrics(rel_xy, context[:, CONTEXT_TRACK_ID])
+            state.memory[:, PREV_PROGRESS] = prog
+            state.memory[:, HEADING_TARGET] = desired_yaw
+            state.memory[:, COMMAND_TIMER] = 0.0
+            from .commands import course_command
+            state.command.copy_(course_command(self.cfg, state, physical, self.track_map))
+
+        state.memory[:, STANDING] = 0.0
+        state.memory[:, FORWARD] = 1.0
+        state.memory[:, COMMAND_OVERRIDE] = 0.0
+        return state
+
+    def _scan_world_points(self, physical: torch.Tensor) -> torch.Tensor:
+        yaw = physical[:, YAW]
+        c, s = torch.cos(yaw), torch.sin(yaw)
+        lx = self.scan_local_xy[:, 0]
+        ly = self.scan_local_xy[:, 1]
+        wx = physical[:, BASE_POS][:, 0:1] + c[:, None] * lx[None, :] - s[:, None] * ly[None, :]
+        wy = physical[:, BASE_POS][:, 1:2] + s[:, None] * lx[None, :] + c[:, None] * ly[None, :]
+        return torch.stack((wx, wy), dim=-1)  # (B, 187, 2)
+
+    def actor_heightmap(self, state: TaskState) -> torch.Tensor:
+        pts = self._scan_world_points(state.physical)
+        sup_h = self.surface.height(pts)
+        clr_h = self.surface.clearance(pts)
+        base_z = state.physical[:, BASE_POS][:, 2:3]
+        ground_hm = (base_z - self.cfg.terrain.scan_height_offset_m - sup_h).clamp(-10.0, 10.0)
+        return torch.cat((ground_hm, clr_h.clamp(0.0, 1.0)), dim=-1)
+
+    def actor_mask(self, state: TaskState) -> torch.Tensor:
+        return state.context[:, CONTEXT_EXTEROCEPTIVE_MASK : CONTEXT_EXTEROCEPTIVE_MASK + 1]
+
+    def observe(self, state: TaskState, *, noisy: bool = True) -> torch.Tensor:
+        p = state.physical
+        q_biased = p[:, JOINT_POS] + state.context[:, CONTEXT_ENCODER_BIAS]
+        leg_pos_rel = (q_biased[:, self.leg_idx] - self.default_leg_pos[None, :]) * self.cfg.scales.dof_pos
+        dq = p[:, JOINT_VEL] * self.cfg.scales.dof_vel
+        # 对观测按leg(12) + wheel(4)分组与obs_noise_std对齐
+        dq_ordered = torch.cat((dq[:, self.leg_idx], dq[:, self.wheel_idx]), dim=-1)
+
+        cmd_scaled = torch.stack((
+            state.command[:, 0] * self.cfg.scales.lin_vel,
+            state.command[:, 1] * self.cfg.scales.lin_vel,
+            state.command[:, 2] * self.cfg.scales.ang_vel,
+        ), dim=-1)
+        obs = torch.cat((
+            cmd_scaled,
+            p[:, ANG_BODY] * self.cfg.scales.ang_vel,
+            p[:, GRAVITY],
+            leg_pos_rel,
+            dq_ordered,
+            state.memory[:, LAST_ACTION],
+        ), dim=-1)
+        if noisy and self.cfg.noise.add_noise:
+            obs = obs + torch.randn_like(obs) * self.obs_noise_std[None, :]
+        return obs
+
+    def body_linear_velocity(self, state: TaskState) -> torch.Tensor:
+        return state.physical[:, LIN_BODY]
+
+    def tracking_velocity(self, state: TaskState) -> torch.Tensor:
+        p = state.physical
+        return torch.cat((p[:, LIN_BODY][:, :2], p[:, ANG_BODY][:, 2:3]), dim=-1)
+
+    def world_position(self, state: TaskState) -> torch.Tensor:
+        return state.physical[:, BASE_POS]
+
+    def surface_height(self, xy: torch.Tensor) -> torch.Tensor:
+        return self.surface.height(xy)
+
+    def physical_features(self, state: TaskState) -> torch.Tensor:
+        p = state.physical
+        base_xy = p[:, BASE_POS][:, :2]
+        sup_z = self.surface.height(base_xy)
+        base_h = (p[:, BASE_POS][:, 2] - sup_z).unsqueeze(-1)
+        leg_pos_rel = (p[:, JOINT_POS][:, self.leg_idx] - self.default_leg_pos[None, :])
+        feet_z = p[:, FEET_POS].reshape(-1, 4, 3)[..., 2] - p[:, BASE_POS][:, 2:3]
+        return torch.cat((
+            base_h,
+            p[:, LIN_BODY],
+            p[:, ANG_BODY],
+            p[:, GRAVITY],
+            leg_pos_rel,
+            p[:, JOINT_VEL],
+            feet_z,
+        ), dim=-1)  # 1+3+3+3+12+16+4 = 42
+
+    def privileged_from_heightmap(self, state: TaskState, heightmap: torch.Tensor) -> torch.Tensor:
+        p = state.physical
+        feat = self.physical_features(state)
+        base_xy = p[:, BASE_POS][:, :2]
+        sup_center = self.surface.height(base_xy).unsqueeze(-1)
+        clr_center = self.surface.clearance(base_xy).unsqueeze(-1)
+        if self.track_map.plane:
+            zeros = torch.zeros((p.shape[0], 3), dtype=torch.float32, device=self.device)
+            track_feat = zeros
+        else:
+            rel_xy = base_xy - state.context[:, CONTEXT_ORIGIN][:, :2]
+            _, lane_dist, desired_yaw, rem_dist, _, _ = self.track_map.track_metrics(
+                rel_xy, state.context[:, CONTEXT_TRACK_ID]
+            )
+            track_feat = torch.stack((lane_dist, rem_dist, desired_yaw - p[:, YAW]), dim=-1)
+        return torch.cat((
+            feat,
+            sup_center,
+            clr_center,
+            p[:, FOOT_FORCE],
+            p[:, BASE_FORCE],
+            p[:, FOOT_AIR],
+            p[:, FOOT_CONTACT],
+            state.command,
+            state.context[:, CONTEXT_PHYSICS],
+            heightmap,
+            track_feat,
+        ), dim=-1)  # 42 + 1 + 1 + 4 + 1 + 4 + 4 + 3 + 20 + 374 + 3 = 457
+
+    def privileged(self, state: TaskState) -> torch.Tensor:
+        return self.privileged_from_heightmap(state, self.actor_heightmap(state))
+
+    def model_input_from_heightmap(
+        self, state: TaskState, action: torch.Tensor, heightmap: torch.Tensor
+    ) -> torch.Tensor:
+        return torch.cat((
+            self.physical_features(state),
+            state.command,
+            action,
+            state.context[:, CONTEXT_PHYSICS],
+            heightmap,
+        ), dim=-1)  # 42 + 3 + 16 + 20 + 374 = 455
+
+    def model_input(self, state: TaskState, action: torch.Tensor) -> torch.Tensor:
+        return self.model_input_from_heightmap(state, action, self.actor_heightmap(state))
+
+    def supervised_model_input(
+        self, state: TaskState, action: torch.Tensor, recorded_current: TaskState
+    ) -> torch.Tensor:
+        del recorded_current
+        return self.model_input(state, action)
+
+    def model_target(self, state: TaskState, next_state: TaskState) -> torch.Tensor:
+        return extract_delta(state.physical, next_state.physical)
+
+    def integrate(self, state: TaskState, action: torch.Tensor, delta: torch.Tensor) -> torch.Tensor:
+        del action
+        return integrate_physical(state.physical, delta, self.dt, self.kinematics)
+
+    def advance(
+        self,
+        state: TaskState,
+        action: torch.Tensor,
+        physical: torch.Tensor,
+        *,
+        contact_times=None,
+    ) -> TaskState:
+        del contact_times
+        cmd, timer, heading, standing, forward = advance_commands(
+            self.cfg, state, physical, self.dt, self.track_map
+        )
+        memory = torch.empty((physical.shape[0], self.spec.memory_dim), dtype=torch.float32, device=self.device)
+        memory[:, LAST_ACTION] = action
+        memory[:, COMMAND_TIMER] = timer
+        memory[:, HEADING_TARGET] = heading
+        memory[:, STANDING] = standing.float()
+        memory[:, FORWARD] = forward.float()
+        memory[:, COMMAND_OVERRIDE] = state.memory[:, COMMAND_OVERRIDE]
+        if self.track_map.plane:
+            memory[:, PREV_PROGRESS] = 0.0
+        else:
+            rel_xy = physical[:, BASE_POS][:, :2] - state.context[:, CONTEXT_ORIGIN][:, :2]
+            prog, _, _, _, _, _ = self.track_map.track_metrics(rel_xy, state.context[:, CONTEXT_TRACK_ID])
+            memory[:, PREV_PROGRESS] = prog
+        return TaskState(physical, memory, cmd, state.context)
+
+    def model_error(
+        self,
+        current: TaskState,
+        predicted: TaskState,
+        target: TaskState,
+        recorded_current: TaskState,
+    ) -> torch.Tensor:
+        del recorded_current
+        return self.model_target(current, predicted) - self.model_target(current, target)
+
+    def _termination_flags(self, state: TaskState):
+        p = state.physical
+        tipped = p[:, GRAVITY][:, 2] > self.cfg.termination.max_tilt_gravity_z
+        sup_z = self.surface.height(p[:, BASE_POS][:, :2])
+        clr_z = self.actor_heightmap(state)[:, 187:].amin(dim=-1)
+        yaw = p[:, YAW]
+        fwd = torch.stack((torch.cos(yaw), torch.sin(yaw)), dim=-1)
+        base_xy = p[:, BASE_POS][:, :2]
+        clr_wake = torch.minimum(
+            self.surface.clearance(base_xy - 0.55 * fwd),
+            self.surface.clearance(base_xy - 0.70 * fwd),
+        )
+        base_h = p[:, BASE_POS][:, 2] - sup_z
+        under_overhang = torch.minimum(clr_z, clr_wake) < self.cfg.termination.overhang_trigger_m
+        min_h = torch.where(
+            under_overhang,
+            torch.full_like(base_h, self.cfg.termination.overhang_min_base_height_m),
+            torch.full_like(base_h, self.cfg.termination.min_base_height_m),
+        )
+        collapsed = base_h < min_h
+        if self.track_map.plane:
+            goal_reached = torch.zeros_like(tipped)
+            out_of_lane = torch.zeros_like(tipped)
+        else:
+            rel_xy = p[:, BASE_POS][:, :2] - state.context[:, CONTEXT_ORIGIN][:, :2]
+            tid = state.context[:, CONTEXT_TRACK_ID].long().clamp(0, self.track_map.num_cols - 1)
+            prog, _, _, _, raw_goal, out_of_lane = self.track_map.track_metrics(rel_xy, tid)
+
+            # 平衡木全四轮须稳行于木桥上（禁止任何轮踩桥外白地或两轮悬空），梅花桩禁止任何足端落地
+            feet_z_rel = p[:, FEET_POS].reshape(-1, 4, 3)[..., 2] - state.context[:, CONTEXT_ORIGIN][:, 2:3]
+            foot_touch = p[:, FOOT_FORCE] > 5.0
+            is_beam = self.track_map.is_balance_beam[tid]
+            on_beam_span = is_beam & (prog > 1.05) & (prog < 3.30)
+            beam_straddle_fail = on_beam_span & (
+                ((feet_z_rel < self.cfg.termination.beam_min_foot_z_m).sum(dim=-1) >= 2)
+                | ((feet_z_rel < 0.115) & foot_touch).any(dim=-1)
+            )
+
+            is_stones = self.track_map.is_stepping_stones[tid]
+            on_stones_span = is_stones & (prog > 1.05) & (prog < 3.55)
+            stone_drop_fail = on_stones_span & ((feet_z_rel < 0.130) & foot_touch).any(dim=-1)
+
+            out_of_lane = out_of_lane | beam_straddle_fail | stone_drop_fail
+
+            # 完赛时必须保持机身直立、站姿未塌陷且至少双轮着地
+            upright_ok = p[:, GRAVITY][:, 2] < self.cfg.termination.goal_min_upright_gravity_z
+            height_ok = base_h >= self.cfg.termination.goal_min_base_height_m
+            feet_ok = (p[:, FOOT_CONTACT] > 0.0).sum(dim=-1) >= self.cfg.termination.goal_min_foot_contacts
+            goal_reached = raw_goal & ~(tipped | collapsed | out_of_lane) & upright_ok & height_ok & feet_ok
+        hard_fail = tipped | collapsed | out_of_lane
+        return hard_fail, goal_reached
+
+    def hard_termination(self, state: TaskState) -> torch.Tensor:
+        hard_fail, _ = self._termination_flags(state)
+        return hard_fail
+
+    def soft_termination(self, state: TaskState) -> torch.Tensor:
+        return self.hard_termination(state).float()
+
+    def goal_reached(self, state: TaskState) -> torch.Tensor:
+        _, reached = self._termination_flags(state)
+        return reached
+
+    def reward_terms(
+        self, state: TaskState, action: torch.Tensor, next_state: TaskState, failure: torch.Tensor
+    ) -> dict[str, torch.Tensor]:
+        hm = self.actor_heightmap(next_state)
+        return compute_reward_terms(
+            self.cfg,
+            state,
+            action,
+            next_state,
+            failure,
+            hm,
+            self.track_map,
+            self.surface,
+            self.dt,
+            leg_idx=self.leg_idx,
+            default_leg_pos=self.default_leg_pos,
+            soft_leg_limits=self.soft_leg_limits,
+        )
+
+    def reward(
+        self, state: TaskState, action: torch.Tensor, next_state: TaskState, failure: torch.Tensor
+    ) -> torch.Tensor:
+        terms = self.reward_terms(state, action, next_state, failure)
+        return self.dt * sum(self.reward_scales[name] * val for name, val in terms.items())
+
+    def replay_selection_from_features(self, features: torch.Tensor, valid: torch.Tensor):
+        # features含窗口端点共T+1帧，valid为T步转移有效掩码
+        f = features[:, :-1] if features.shape[1] == valid.shape[1] + 1 else features
+        tilt = torch.hypot(f[..., 0], f[..., 1])
+        speed = f[..., 2:5].norm(dim=-1)
+        impact = (f[..., 5] > 50.0).float()
+        step_score = (tilt + 0.5 * speed + impact) * valid.float()
+        score = step_score.amax(dim=-1)
+        worthy = score > 0.35
+        return score, worthy

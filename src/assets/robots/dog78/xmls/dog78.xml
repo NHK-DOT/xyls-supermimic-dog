@@ -1,0 +1,1456 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="dog78">
+  <compiler angle="radian" meshdir="meshes" />
+  <default>
+    <default class="robot">
+      <geom friction="0.6 0.005 0.0001" />
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom group="3" condim="3" contype="1" conaffinity="1" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="part_249_solid_249" file="part_249_solid_249.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_242_solid_242" file="part_242_solid_242.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_240_solid_240" file="part_240_solid_240.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_239_solid_239" file="part_239_solid_239.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_241_solid_241" file="part_241_solid_241.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_238_solid_238" file="part_238_solid_238.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_248_solid_248" file="part_248_solid_248.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_245_solid_245" file="part_245_solid_245.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_049_solid_049" file="part_049_solid_049.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_050_solid_050" file="part_050_solid_050.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_108_solid_108" file="part_108_solid_108.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_109_solid_109" file="part_109_solid_109.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_167_solid_167" file="part_167_solid_167.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_168_solid_168" file="part_168_solid_168.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_173_solid_173" file="part_173_solid_173.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_226_solid_226" file="part_226_solid_226.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_227_solid_227" file="part_227_solid_227.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_243_solid_243" file="part_243_solid_243.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_244_solid_244" file="part_244_solid_244.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_246_solid_246" file="part_246_solid_246.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_247_solid_247" file="part_247_solid_247.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_294_solid_294" file="part_294_solid_294.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_299_solid_299" file="part_299_solid_299.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_509_solid_509" file="part_509_solid_509.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_510_solid_510" file="part_510_solid_510.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_511_solid_511" file="part_511_solid_511.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_512_solid_512" file="part_512_solid_512.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_513_solid_513" file="part_513_solid_513.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_514_solid_514" file="part_514_solid_514.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_515_solid_515" file="part_515_solid_515.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_516_solid_516" file="part_516_solid_516.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_517_solid_517" file="part_517_solid_517.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_518_solid_518" file="part_518_solid_518.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_519_solid_519" file="part_519_solid_519.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_520_solid_520" file="part_520_solid_520.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_521_solid_521" file="part_521_solid_521.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_522_solid_522" file="part_522_solid_522.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_523_solid_523" file="part_523_solid_523.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_524_solid_524" file="part_524_solid_524.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_525_solid_525" file="part_525_solid_525.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_526_solid_526" file="part_526_solid_526.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_527_solid_527" file="part_527_solid_527.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_528_solid_528" file="part_528_solid_528.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_529_solid_529" file="part_529_solid_529.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_530_solid_530" file="part_530_solid_530.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_531_solid_531" file="part_531_solid_531.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_532_solid_532" file="part_532_solid_532.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_533_solid_533" file="part_533_solid_533.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_534_solid_534" file="part_534_solid_534.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_539_solid_539" file="part_539_solid_539.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_540_solid_540" file="part_540_solid_540.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_541_solid_541" file="part_541_solid_541.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_542_solid_542" file="part_542_solid_542.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_546_solid_546" file="part_546_solid_546.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_547_solid_547" file="part_547_solid_547.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_548_solid_548" file="part_548_solid_548.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_549_solid_549" file="part_549_solid_549.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_550_solid_550" file="part_550_solid_550.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_552_solid_552" file="part_552_solid_552.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_555_solid_555" file="part_555_solid_555.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_556_solid_556" file="part_556_solid_556.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_558_solid_558" file="part_558_solid_558.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_560_solid_560" file="part_560_solid_560.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_561_solid_561" file="part_561_solid_561.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_562_solid_562" file="part_562_solid_562.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_566_solid_566" file="part_566_solid_566.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_567_solid_567" file="part_567_solid_567.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_570_solid_570" file="part_570_solid_570.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_571_solid_571" file="part_571_solid_571.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_304_surface_shell_304" file="part_304_surface_shell_304.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_295_solid_295" file="part_295_solid_295.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_599_solid_599" file="part_599_solid_599.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_559_solid_559" file="part_559_solid_559.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_554_solid_554" file="part_554_solid_554.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_557_solid_557" file="part_557_solid_557.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_111_solid_111" file="part_111_solid_111.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_103_solid_103" file="part_103_solid_103.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_113_solid_113" file="part_113_solid_113.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_538_solid_538" file="part_538_solid_538.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_563_solid_563" file="part_563_solid_563.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_564_solid_564" file="part_564_solid_564.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_565_solid_565" file="part_565_solid_565.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_568_solid_568" file="part_568_solid_568.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_572_solid_572" file="part_572_solid_572.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_596_solid_596" file="part_596_solid_596.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_597_solid_597" file="part_597_solid_597.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_463_solid_463" file="part_463_solid_463.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_464_solid_464" file="part_464_solid_464.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_467_solid_467" file="part_467_solid_467.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_468_solid_468" file="part_468_solid_468.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_505_solid_505" file="part_505_solid_505.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_506_solid_506" file="part_506_solid_506.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_535_solid_535" file="part_535_solid_535.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_536_solid_536" file="part_536_solid_536.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_537_solid_537" file="part_537_solid_537.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_543_solid_543" file="part_543_solid_543.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_544_solid_544" file="part_544_solid_544.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_545_solid_545" file="part_545_solid_545.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_551_solid_551" file="part_551_solid_551.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_553_solid_553" file="part_553_solid_553.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_569_solid_569" file="part_569_solid_569.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_573_solid_573" file="part_573_solid_573.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_576_solid_576" file="part_576_solid_576.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_578_solid_578" file="part_578_solid_578.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_580_solid_580" file="part_580_solid_580.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_581_solid_581" file="part_581_solid_581.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_296_solid_296" file="part_296_solid_296.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_298_solid_298" file="part_298_solid_298.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_301_surface_shell_301" file="part_301_surface_shell_301.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_323_surface_shell_323" file="part_323_surface_shell_323.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_326_thickened" file="part_326_thickened.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_327_thickened" file="part_327_thickened.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_330_surface_shell_330" file="part_330_surface_shell_330.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_334_surface_shell_334" file="part_334_surface_shell_334.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_339_thickened" file="part_339_thickened.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_341_solid_341" file="part_341_solid_341.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_346_solid_346" file="part_346_solid_346.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_347_solid_347" file="part_347_solid_347.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_350_solid_350" file="part_350_solid_350.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_351_solid_351" file="part_351_solid_351.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_352_solid_352" file="part_352_solid_352.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_362_solid_362" file="part_362_solid_362.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_364_solid_364" file="part_364_solid_364.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_370_solid_370" file="part_370_solid_370.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_376_solid_376" file="part_376_solid_376.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_465_solid_465" file="part_465_solid_465.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_466_solid_466" file="part_466_solid_466.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_507_solid_507" file="part_507_solid_507.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_574_solid_574" file="part_574_solid_574.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_575_solid_575" file="part_575_solid_575.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_112_solid_112" file="part_112_solid_112.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_115_solid_115" file="part_115_solid_115.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_297_solid_297" file="part_297_solid_297.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_300_surface_shell_300" file="part_300_surface_shell_300.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_303_surface_shell_303" file="part_303_surface_shell_303.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_305_surface_shell_305" file="part_305_surface_shell_305.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_307_surface_shell_307" file="part_307_surface_shell_307.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_308_surface_shell_308" file="part_308_surface_shell_308.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_309_surface_shell_309" file="part_309_surface_shell_309.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_310_surface_shell_310" file="part_310_surface_shell_310.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_311_surface_shell_311" file="part_311_surface_shell_311.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_312_surface_shell_312" file="part_312_surface_shell_312.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_313_surface_shell_313" file="part_313_surface_shell_313.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_314_surface_shell_314" file="part_314_surface_shell_314.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_315_surface_shell_315" file="part_315_surface_shell_315.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_317_surface_shell_317" file="part_317_surface_shell_317.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_319_surface_shell_319" file="part_319_surface_shell_319.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_321_surface_shell_321" file="part_321_surface_shell_321.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_322_surface_shell_322" file="part_322_surface_shell_322.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_324_surface_shell_324" file="part_324_surface_shell_324.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_325_surface_shell_325" file="part_325_surface_shell_325.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_328_surface_shell_328" file="part_328_surface_shell_328.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_329_surface_shell_329" file="part_329_surface_shell_329.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_331_surface_shell_331" file="part_331_surface_shell_331.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_332_surface_shell_332" file="part_332_surface_shell_332.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_335_surface_shell_335" file="part_335_surface_shell_335.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_337_surface_shell_337" file="part_337_surface_shell_337.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_338_surface_shell_338" file="part_338_surface_shell_338.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_340_solid_340" file="part_340_solid_340.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_342_solid_342" file="part_342_solid_342.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_343_solid_343" file="part_343_solid_343.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_344_solid_344" file="part_344_solid_344.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_345_solid_345" file="part_345_solid_345.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_348_solid_348" file="part_348_solid_348.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_349_solid_349" file="part_349_solid_349.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_353_solid_353" file="part_353_solid_353.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_354_solid_354" file="part_354_solid_354.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_357_solid_357" file="part_357_solid_357.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_359_solid_359" file="part_359_solid_359.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_360_solid_360" file="part_360_solid_360.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_361_solid_361" file="part_361_solid_361.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_363_solid_363" file="part_363_solid_363.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_365_surface_shell_365" file="part_365_surface_shell_365.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_366_surface_shell_366" file="part_366_surface_shell_366.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_367_thickened" file="part_367_thickened.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_368_thickened" file="part_368_thickened.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_369_solid_369" file="part_369_solid_369.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_371_solid_371" file="part_371_solid_371.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_372_solid_372" file="part_372_solid_372.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_373_solid_373" file="part_373_solid_373.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_374_solid_374" file="part_374_solid_374.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_375_solid_375" file="part_375_solid_375.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_594_solid_594" file="part_594_solid_594.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_603_solid_603" file="part_603_solid_603.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_302_surface_shell_302" file="part_302_surface_shell_302.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_306_surface_shell_306" file="part_306_surface_shell_306.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_316_surface_shell_316" file="part_316_surface_shell_316.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_318_surface_shell_318" file="part_318_surface_shell_318.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_320_surface_shell_320" file="part_320_surface_shell_320.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_336_surface_shell_336" file="part_336_surface_shell_336.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_355_solid_355" file="part_355_solid_355.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_356_solid_356" file="part_356_solid_356.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_358_solid_358" file="part_358_solid_358.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_333_surface_shell_333" file="part_333_surface_shell_333.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_602_solid_602" file="part_602_solid_602.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_598_solid_598" file="part_598_solid_598.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_053_solid_053" file="part_053_solid_053.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_055_solid_055" file="part_055_solid_055.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_051_solid_051" file="part_051_solid_051.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_230_solid_230" file="part_230_solid_230.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_233_solid_233" file="part_233_solid_233.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_604_solid_604" file="part_604_solid_604.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_607_solid_607" file="part_607_solid_607.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_611_solid_611" file="part_611_solid_611.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_120_solid_120" file="part_120_solid_120.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_123_solid_123" file="part_123_solid_123.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_124_solid_124" file="part_124_solid_124.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_125_solid_125" file="part_125_solid_125.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_126_solid_126" file="part_126_solid_126.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_127_solid_127" file="part_127_solid_127.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_128_solid_128" file="part_128_solid_128.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_129_solid_129" file="part_129_solid_129.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_133_solid_133" file="part_133_solid_133.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_134_solid_134" file="part_134_solid_134.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_136_solid_136" file="part_136_solid_136.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_137_solid_137" file="part_137_solid_137.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_138_solid_138" file="part_138_solid_138.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_140_solid_140" file="part_140_solid_140.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_141_solid_141" file="part_141_solid_141.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_142_solid_142" file="part_142_solid_142.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_143_solid_143" file="part_143_solid_143.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_144_solid_144" file="part_144_solid_144.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_146_solid_146" file="part_146_solid_146.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_147_solid_147" file="part_147_solid_147.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_148_solid_148" file="part_148_solid_148.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_149_solid_149" file="part_149_solid_149.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_150_solid_150" file="part_150_solid_150.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_151_solid_151" file="part_151_solid_151.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_152_solid_152" file="part_152_solid_152.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_153_solid_153" file="part_153_solid_153.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_154_solid_154" file="part_154_solid_154.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_155_solid_155" file="part_155_solid_155.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_156_solid_156" file="part_156_solid_156.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_157_solid_157" file="part_157_solid_157.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_158_solid_158" file="part_158_solid_158.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_159_solid_159" file="part_159_solid_159.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_160_solid_160" file="part_160_solid_160.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_161_solid_161" file="part_161_solid_161.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_162_solid_162" file="part_162_solid_162.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_169_solid_169" file="part_169_solid_169.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_170_solid_170" file="part_170_solid_170.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_171_solid_171" file="part_171_solid_171.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_172_solid_172" file="part_172_solid_172.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_174_solid_174" file="part_174_solid_174.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_469_solid_469" file="part_469_solid_469.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_470_solid_470" file="part_470_solid_470.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_508_solid_508" file="part_508_solid_508.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_577_solid_577" file="part_577_solid_577.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_579_solid_579" file="part_579_solid_579.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_605_solid_605" file="part_605_solid_605.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_608_solid_608" file="part_608_solid_608.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_612_solid_612" file="part_612_solid_612.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_613_solid_613" file="part_613_solid_613.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_179_solid_179" file="part_179_solid_179.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_181_solid_181" file="part_181_solid_181.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_182_solid_182" file="part_182_solid_182.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_183_solid_183" file="part_183_solid_183.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_184_solid_184" file="part_184_solid_184.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_185_solid_185" file="part_185_solid_185.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_186_solid_186" file="part_186_solid_186.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_187_solid_187" file="part_187_solid_187.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_188_solid_188" file="part_188_solid_188.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_189_solid_189" file="part_189_solid_189.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_190_solid_190" file="part_190_solid_190.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_191_solid_191" file="part_191_solid_191.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_192_solid_192" file="part_192_solid_192.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_193_solid_193" file="part_193_solid_193.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_194_solid_194" file="part_194_solid_194.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_195_solid_195" file="part_195_solid_195.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_196_solid_196" file="part_196_solid_196.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_197_solid_197" file="part_197_solid_197.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_198_solid_198" file="part_198_solid_198.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_199_solid_199" file="part_199_solid_199.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_200_solid_200" file="part_200_solid_200.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_201_solid_201" file="part_201_solid_201.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_202_solid_202" file="part_202_solid_202.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_203_solid_203" file="part_203_solid_203.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_204_solid_204" file="part_204_solid_204.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_205_solid_205" file="part_205_solid_205.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_206_solid_206" file="part_206_solid_206.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_207_solid_207" file="part_207_solid_207.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_208_solid_208" file="part_208_solid_208.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_209_solid_209" file="part_209_solid_209.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_210_solid_210" file="part_210_solid_210.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_211_solid_211" file="part_211_solid_211.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_212_solid_212" file="part_212_solid_212.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_213_solid_213" file="part_213_solid_213.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_214_solid_214" file="part_214_solid_214.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_215_solid_215" file="part_215_solid_215.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_216_solid_216" file="part_216_solid_216.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_217_solid_217" file="part_217_solid_217.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_218_solid_218" file="part_218_solid_218.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_219_solid_219" file="part_219_solid_219.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_220_solid_220" file="part_220_solid_220.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_221_solid_221" file="part_221_solid_221.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_228_solid_228" file="part_228_solid_228.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_229_solid_229" file="part_229_solid_229.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_231_solid_231" file="part_231_solid_231.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_232_solid_232" file="part_232_solid_232.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_606_solid_606" file="part_606_solid_606.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_609_solid_609" file="part_609_solid_609.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_610_solid_610" file="part_610_solid_610.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_052_solid_052" file="part_052_solid_052.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_054_solid_054" file="part_054_solid_054.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_056_solid_056" file="part_056_solid_056.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_600_solid_600" file="part_600_solid_600.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_601_solid_601" file="part_601_solid_601.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_071_solid_071" file="part_071_solid_071.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_084_solid_084" file="part_084_solid_084.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_098_solid_098" file="part_098_solid_098.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_099_solid_099" file="part_099_solid_099.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_110_solid_110" file="part_110_solid_110.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_114_solid_114" file="part_114_solid_114.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_595_solid_595" file="part_595_solid_595.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_237_solid_237" file="part_237_solid_237.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_225_solid_225" file="part_225_solid_225.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_166_solid_166" file="part_166_solid_166.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_048_solid_048" file="part_048_solid_048.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_107_solid_107" file="part_107_solid_107.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_047_solid_047" file="part_047_solid_047.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_106_solid_106" file="part_106_solid_106.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_165_solid_165" file="part_165_solid_165.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_224_solid_224" file="part_224_solid_224.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_001_solid_001" file="part_001_solid_001.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_002_solid_002" file="part_002_solid_002.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_003_solid_003" file="part_003_solid_003.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_004_solid_004" file="part_004_solid_004.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_005_solid_005" file="part_005_solid_005.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_007_solid_007" file="part_007_solid_007.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_010_solid_010" file="part_010_solid_010.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_011_solid_011" file="part_011_solid_011.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_012_solid_012" file="part_012_solid_012.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_013_solid_013" file="part_013_solid_013.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_014_solid_014" file="part_014_solid_014.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_015_solid_015" file="part_015_solid_015.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_017_solid_017" file="part_017_solid_017.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_019_solid_019" file="part_019_solid_019.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_020_solid_020" file="part_020_solid_020.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_021_solid_021" file="part_021_solid_021.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_023_solid_023" file="part_023_solid_023.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_025_solid_025" file="part_025_solid_025.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_026_solid_026" file="part_026_solid_026.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_027_solid_027" file="part_027_solid_027.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_028_solid_028" file="part_028_solid_028.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_030_solid_030" file="part_030_solid_030.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_031_solid_031" file="part_031_solid_031.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_034_solid_034" file="part_034_solid_034.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_036_solid_036" file="part_036_solid_036.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_037_solid_037" file="part_037_solid_037.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_038_solid_038" file="part_038_solid_038.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_039_solid_039" file="part_039_solid_039.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_040_solid_040" file="part_040_solid_040.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_041_solid_041" file="part_041_solid_041.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_042_solid_042" file="part_042_solid_042.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_043_solid_043" file="part_043_solid_043.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_044_solid_044" file="part_044_solid_044.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_045_solid_045" file="part_045_solid_045.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_046_solid_046" file="part_046_solid_046.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_057_solid_057" file="part_057_solid_057.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_058_solid_058" file="part_058_solid_058.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_059_solid_059" file="part_059_solid_059.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_006_solid_006" file="part_006_solid_006.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_008_solid_008" file="part_008_solid_008.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_009_solid_009" file="part_009_solid_009.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_016_solid_016" file="part_016_solid_016.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_018_solid_018" file="part_018_solid_018.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_022_solid_022" file="part_022_solid_022.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_024_solid_024" file="part_024_solid_024.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_029_solid_029" file="part_029_solid_029.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_032_solid_032" file="part_032_solid_032.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_033_solid_033" file="part_033_solid_033.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_035_solid_035" file="part_035_solid_035.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_250_solid_250" file="part_250_solid_250.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_254_solid_254" file="part_254_solid_254.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_256_solid_256" file="part_256_solid_256.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_450_solid_450" file="part_450_solid_450.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_456_solid_456" file="part_456_solid_456.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_457_solid_457" file="part_457_solid_457.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_458_solid_458" file="part_458_solid_458.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_459_solid_459" file="part_459_solid_459.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_460_solid_460" file="part_460_solid_460.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_461_solid_461" file="part_461_solid_461.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_251_solid_251" file="part_251_solid_251.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_252_solid_252" file="part_252_solid_252.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_253_solid_253" file="part_253_solid_253.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_407_solid_407" file="part_407_solid_407.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_289_solid_289" file="part_289_solid_289.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_288_solid_288" file="part_288_solid_288.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_283_solid_283" file="part_283_solid_283.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_451_solid_451" file="part_451_solid_451.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_452_solid_452" file="part_452_solid_452.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_453_solid_453" file="part_453_solid_453.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_454_solid_454" file="part_454_solid_454.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_455_solid_455" file="part_455_solid_455.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_462_solid_462" file="part_462_solid_462.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_255_solid_255" file="part_255_solid_255.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_258_surface_shell_258" file="part_258_surface_shell_258.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_259_solid_259" file="part_259_solid_259.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_260_solid_260" file="part_260_solid_260.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_261_solid_261" file="part_261_solid_261.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_262_solid_262" file="part_262_solid_262.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_263_solid_263" file="part_263_solid_263.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_264_solid_264" file="part_264_solid_264.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_265_solid_265" file="part_265_solid_265.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_471_solid_471" file="part_471_solid_471.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_472_solid_472" file="part_472_solid_472.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_473_solid_473" file="part_473_solid_473.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_474_solid_474" file="part_474_solid_474.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_475_solid_475" file="part_475_solid_475.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_476_solid_476" file="part_476_solid_476.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_626_solid_626" file="part_626_solid_626.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_627_solid_627" file="part_627_solid_627.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_628_solid_628" file="part_628_solid_628.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_629_solid_629" file="part_629_solid_629.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_630_solid_630" file="part_630_solid_630.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_631_solid_631" file="part_631_solid_631.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_632_solid_632" file="part_632_solid_632.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_633_solid_633" file="part_633_solid_633.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_634_solid_634" file="part_634_solid_634.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_635_solid_635" file="part_635_solid_635.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_636_solid_636" file="part_636_solid_636.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_637_solid_637" file="part_637_solid_637.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_656_solid_656" file="part_656_solid_656.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_657_solid_657" file="part_657_solid_657.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_658_solid_658" file="part_658_solid_658.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_662_solid_662" file="part_662_solid_662.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_663_solid_663" file="part_663_solid_663.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_664_solid_664" file="part_664_solid_664.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_665_solid_665" file="part_665_solid_665.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_257_surface_shell_257" file="part_257_surface_shell_257.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_060_solid_060" file="part_060_solid_060.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_061_solid_061" file="part_061_solid_061.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_062_solid_062" file="part_062_solid_062.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_063_solid_063" file="part_063_solid_063.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_064_solid_064" file="part_064_solid_064.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_065_solid_065" file="part_065_solid_065.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_066_solid_066" file="part_066_solid_066.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_067_solid_067" file="part_067_solid_067.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_068_solid_068" file="part_068_solid_068.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_069_solid_069" file="part_069_solid_069.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_070_solid_070" file="part_070_solid_070.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_072_solid_072" file="part_072_solid_072.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_073_solid_073" file="part_073_solid_073.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_074_solid_074" file="part_074_solid_074.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_075_solid_075" file="part_075_solid_075.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_076_solid_076" file="part_076_solid_076.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_077_solid_077" file="part_077_solid_077.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_078_solid_078" file="part_078_solid_078.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_079_solid_079" file="part_079_solid_079.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_080_solid_080" file="part_080_solid_080.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_081_solid_081" file="part_081_solid_081.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_082_solid_082" file="part_082_solid_082.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_083_solid_083" file="part_083_solid_083.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_085_solid_085" file="part_085_solid_085.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_086_solid_086" file="part_086_solid_086.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_087_solid_087" file="part_087_solid_087.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_088_solid_088" file="part_088_solid_088.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_089_solid_089" file="part_089_solid_089.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_090_solid_090" file="part_090_solid_090.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_091_solid_091" file="part_091_solid_091.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_092_solid_092" file="part_092_solid_092.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_093_solid_093" file="part_093_solid_093.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_094_solid_094" file="part_094_solid_094.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_095_solid_095" file="part_095_solid_095.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_096_solid_096" file="part_096_solid_096.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_097_solid_097" file="part_097_solid_097.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_100_solid_100" file="part_100_solid_100.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_101_solid_101" file="part_101_solid_101.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_102_solid_102" file="part_102_solid_102.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_104_solid_104" file="part_104_solid_104.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_105_solid_105" file="part_105_solid_105.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_116_solid_116" file="part_116_solid_116.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_117_solid_117" file="part_117_solid_117.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_118_solid_118" file="part_118_solid_118.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_392_solid_392" file="part_392_solid_392.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_393_solid_393" file="part_393_solid_393.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_394_solid_394" file="part_394_solid_394.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_396_solid_396" file="part_396_solid_396.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_397_solid_397" file="part_397_solid_397.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_398_solid_398" file="part_398_solid_398.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_441_solid_441" file="part_441_solid_441.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_442_solid_442" file="part_442_solid_442.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_443_solid_443" file="part_443_solid_443.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_444_solid_444" file="part_444_solid_444.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_445_solid_445" file="part_445_solid_445.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_446_solid_446" file="part_446_solid_446.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_448_solid_448" file="part_448_solid_448.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_395_solid_395" file="part_395_solid_395.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_287_solid_287" file="part_287_solid_287.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_410_solid_410" file="part_410_solid_410.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_286_solid_286" file="part_286_solid_286.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_282_solid_282" file="part_282_solid_282.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_437_solid_437" file="part_437_solid_437.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_438_solid_438" file="part_438_solid_438.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_439_solid_439" file="part_439_solid_439.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_440_solid_440" file="part_440_solid_440.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_447_solid_447" file="part_447_solid_447.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_449_solid_449" file="part_449_solid_449.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_400_solid_400" file="part_400_solid_400.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_401_solid_401" file="part_401_solid_401.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_402_solid_402" file="part_402_solid_402.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_403_solid_403" file="part_403_solid_403.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_404_solid_404" file="part_404_solid_404.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_477_solid_477" file="part_477_solid_477.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_478_solid_478" file="part_478_solid_478.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_479_solid_479" file="part_479_solid_479.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_480_solid_480" file="part_480_solid_480.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_481_solid_481" file="part_481_solid_481.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_482_solid_482" file="part_482_solid_482.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_483_solid_483" file="part_483_solid_483.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_484_solid_484" file="part_484_solid_484.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_659_solid_659" file="part_659_solid_659.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_660_solid_660" file="part_660_solid_660.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_405_solid_405" file="part_405_solid_405.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_406_solid_406" file="part_406_solid_406.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_614_solid_614" file="part_614_solid_614.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_615_solid_615" file="part_615_solid_615.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_616_solid_616" file="part_616_solid_616.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_617_solid_617" file="part_617_solid_617.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_618_solid_618" file="part_618_solid_618.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_619_solid_619" file="part_619_solid_619.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_620_solid_620" file="part_620_solid_620.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_621_solid_621" file="part_621_solid_621.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_622_solid_622" file="part_622_solid_622.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_623_solid_623" file="part_623_solid_623.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_624_solid_624" file="part_624_solid_624.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_625_solid_625" file="part_625_solid_625.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_661_solid_661" file="part_661_solid_661.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_399_solid_399" file="part_399_solid_399.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_178_solid_178" file="part_178_solid_178.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_180_solid_180" file="part_180_solid_180.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_223_solid_223" file="part_223_solid_223.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_234_solid_234" file="part_234_solid_234.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_236_solid_236" file="part_236_solid_236.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_222_solid_222" file="part_222_solid_222.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_235_solid_235" file="part_235_solid_235.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_377_solid_377" file="part_377_solid_377.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_378_solid_378" file="part_378_solid_378.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_379_solid_379" file="part_379_solid_379.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_380_solid_380" file="part_380_solid_380.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_381_solid_381" file="part_381_solid_381.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_382_solid_382" file="part_382_solid_382.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_383_solid_383" file="part_383_solid_383.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_413_solid_413" file="part_413_solid_413.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_414_solid_414" file="part_414_solid_414.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_415_solid_415" file="part_415_solid_415.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_416_solid_416" file="part_416_solid_416.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_417_solid_417" file="part_417_solid_417.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_418_solid_418" file="part_418_solid_418.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_419_solid_419" file="part_419_solid_419.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_420_solid_420" file="part_420_solid_420.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_421_solid_421" file="part_421_solid_421.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_422_solid_422" file="part_422_solid_422.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_423_solid_423" file="part_423_solid_423.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_285_solid_285" file="part_285_solid_285.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_292_solid_292" file="part_292_solid_292.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_293_solid_293" file="part_293_solid_293.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_408_solid_408" file="part_408_solid_408.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_411_solid_411" file="part_411_solid_411.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_412_solid_412" file="part_412_solid_412.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_385_solid_385" file="part_385_solid_385.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_386_solid_386" file="part_386_solid_386.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_387_solid_387" file="part_387_solid_387.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_388_solid_388" file="part_388_solid_388.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_389_solid_389" file="part_389_solid_389.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_485_solid_485" file="part_485_solid_485.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_486_solid_486" file="part_486_solid_486.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_487_solid_487" file="part_487_solid_487.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_488_solid_488" file="part_488_solid_488.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_489_solid_489" file="part_489_solid_489.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_490_solid_490" file="part_490_solid_490.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_491_solid_491" file="part_491_solid_491.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_492_solid_492" file="part_492_solid_492.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_493_solid_493" file="part_493_solid_493.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_494_solid_494" file="part_494_solid_494.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_651_solid_651" file="part_651_solid_651.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_652_solid_652" file="part_652_solid_652.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_390_solid_390" file="part_390_solid_390.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_391_solid_391" file="part_391_solid_391.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_638_solid_638" file="part_638_solid_638.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_639_solid_639" file="part_639_solid_639.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_640_solid_640" file="part_640_solid_640.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_641_solid_641" file="part_641_solid_641.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_642_solid_642" file="part_642_solid_642.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_643_solid_643" file="part_643_solid_643.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_644_solid_644" file="part_644_solid_644.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_645_solid_645" file="part_645_solid_645.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_646_solid_646" file="part_646_solid_646.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_647_solid_647" file="part_647_solid_647.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_648_solid_648" file="part_648_solid_648.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_649_solid_649" file="part_649_solid_649.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_650_solid_650" file="part_650_solid_650.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_384_solid_384" file="part_384_solid_384.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_119_solid_119" file="part_119_solid_119.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_121_solid_121" file="part_121_solid_121.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_122_solid_122" file="part_122_solid_122.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_130_solid_130" file="part_130_solid_130.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_131_solid_131" file="part_131_solid_131.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_132_solid_132" file="part_132_solid_132.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_135_solid_135" file="part_135_solid_135.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_139_solid_139" file="part_139_solid_139.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_145_solid_145" file="part_145_solid_145.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_163_solid_163" file="part_163_solid_163.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_164_solid_164" file="part_164_solid_164.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_175_solid_175" file="part_175_solid_175.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_176_solid_176" file="part_176_solid_176.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_177_solid_177" file="part_177_solid_177.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_266_solid_266" file="part_266_solid_266.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_267_solid_267" file="part_267_solid_267.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_268_solid_268" file="part_268_solid_268.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_269_solid_269" file="part_269_solid_269.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_270_solid_270" file="part_270_solid_270.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_271_solid_271" file="part_271_solid_271.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_272_solid_272" file="part_272_solid_272.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_409_solid_409" file="part_409_solid_409.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_424_solid_424" file="part_424_solid_424.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_425_solid_425" file="part_425_solid_425.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_426_solid_426" file="part_426_solid_426.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_427_solid_427" file="part_427_solid_427.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_428_solid_428" file="part_428_solid_428.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_429_solid_429" file="part_429_solid_429.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_430_solid_430" file="part_430_solid_430.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_431_solid_431" file="part_431_solid_431.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_432_solid_432" file="part_432_solid_432.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_433_solid_433" file="part_433_solid_433.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_434_solid_434" file="part_434_solid_434.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_435_solid_435" file="part_435_solid_435.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_436_solid_436" file="part_436_solid_436.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_291_solid_291" file="part_291_solid_291.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_290_solid_290" file="part_290_solid_290.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_284_solid_284" file="part_284_solid_284.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_274_surface_shell_274" file="part_274_surface_shell_274.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_275_solid_275" file="part_275_solid_275.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_276_solid_276" file="part_276_solid_276.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_277_solid_277" file="part_277_solid_277.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_278_solid_278" file="part_278_solid_278.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_279_solid_279" file="part_279_solid_279.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_280_solid_280" file="part_280_solid_280.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_281_solid_281" file="part_281_solid_281.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_495_solid_495" file="part_495_solid_495.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_496_solid_496" file="part_496_solid_496.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_497_solid_497" file="part_497_solid_497.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_498_solid_498" file="part_498_solid_498.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_499_solid_499" file="part_499_solid_499.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_500_solid_500" file="part_500_solid_500.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_501_solid_501" file="part_501_solid_501.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_502_solid_502" file="part_502_solid_502.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_503_solid_503" file="part_503_solid_503.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_504_solid_504" file="part_504_solid_504.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_582_solid_582" file="part_582_solid_582.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_583_solid_583" file="part_583_solid_583.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_584_solid_584" file="part_584_solid_584.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_585_solid_585" file="part_585_solid_585.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_586_solid_586" file="part_586_solid_586.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_587_solid_587" file="part_587_solid_587.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_588_solid_588" file="part_588_solid_588.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_589_solid_589" file="part_589_solid_589.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_590_solid_590" file="part_590_solid_590.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_591_solid_591" file="part_591_solid_591.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_592_solid_592" file="part_592_solid_592.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_593_solid_593" file="part_593_solid_593.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_653_solid_653" file="part_653_solid_653.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_654_solid_654" file="part_654_solid_654.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_655_solid_655" file="part_655_solid_655.stl" scale="0.001 0.001 0.001" />
+    <mesh name="part_273_surface_shell_273" file="part_273_surface_shell_273.stl" scale="0.001 0.001 0.001" />
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0.37612" quat="1 0 0 0">
+      <freejoint name="floating_base_joint" />
+      <inertial pos="4.42167e-05 -2.54119e-05 -0.0199259" quat="0.7104684 -0.003096421 -0.7037219 -0.001028133" mass="10.8" diaginertia="0.232154 0.205042 0.0783254" />
+      <geom class="visual" type="mesh" mesh="part_249_solid_249" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_242_solid_242" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_240_solid_240" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_239_solid_239" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_241_solid_241" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_238_solid_238" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_248_solid_248" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_245_solid_245" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_049_solid_049" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_050_solid_050" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_108_solid_108" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_109_solid_109" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_167_solid_167" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_168_solid_168" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_173_solid_173" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_226_solid_226" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_227_solid_227" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_243_solid_243" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_244_solid_244" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_246_solid_246" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_247_solid_247" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_294_solid_294" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_299_solid_299" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_509_solid_509" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_510_solid_510" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_511_solid_511" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_512_solid_512" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_513_solid_513" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_514_solid_514" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_515_solid_515" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_516_solid_516" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_517_solid_517" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_518_solid_518" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_519_solid_519" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_520_solid_520" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_521_solid_521" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_522_solid_522" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_523_solid_523" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_524_solid_524" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_525_solid_525" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_526_solid_526" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_527_solid_527" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_528_solid_528" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_529_solid_529" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_530_solid_530" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_531_solid_531" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_532_solid_532" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_533_solid_533" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_534_solid_534" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_539_solid_539" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_540_solid_540" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_541_solid_541" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_542_solid_542" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_546_solid_546" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_547_solid_547" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_548_solid_548" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_549_solid_549" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_550_solid_550" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_552_solid_552" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_555_solid_555" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_556_solid_556" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_558_solid_558" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_560_solid_560" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_561_solid_561" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_562_solid_562" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_566_solid_566" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_567_solid_567" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_570_solid_570" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_571_solid_571" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_304_surface_shell_304" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_295_solid_295" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_599_solid_599" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_559_solid_559" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_554_solid_554" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_557_solid_557" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_111_solid_111" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_103_solid_103" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_113_solid_113" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_538_solid_538" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_563_solid_563" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_564_solid_564" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_565_solid_565" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_568_solid_568" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_572_solid_572" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_596_solid_596" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_597_solid_597" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_463_solid_463" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_464_solid_464" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_467_solid_467" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_468_solid_468" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_505_solid_505" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_506_solid_506" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_535_solid_535" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_536_solid_536" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_537_solid_537" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_543_solid_543" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_544_solid_544" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_545_solid_545" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_551_solid_551" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_553_solid_553" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_569_solid_569" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_573_solid_573" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_576_solid_576" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_578_solid_578" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_580_solid_580" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_581_solid_581" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_296_solid_296" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_298_solid_298" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_301_surface_shell_301" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_323_surface_shell_323" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_326_thickened" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_327_thickened" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_330_surface_shell_330" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_334_surface_shell_334" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_339_thickened" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_341_solid_341" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_346_solid_346" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_347_solid_347" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_350_solid_350" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_351_solid_351" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_352_solid_352" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_362_solid_362" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_364_solid_364" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_370_solid_370" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_376_solid_376" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_465_solid_465" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_466_solid_466" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_507_solid_507" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_574_solid_574" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_575_solid_575" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_112_solid_112" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_115_solid_115" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_297_solid_297" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_300_surface_shell_300" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_303_surface_shell_303" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_305_surface_shell_305" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_307_surface_shell_307" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_308_surface_shell_308" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_309_surface_shell_309" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_310_surface_shell_310" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_311_surface_shell_311" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_312_surface_shell_312" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_313_surface_shell_313" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_314_surface_shell_314" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_315_surface_shell_315" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_317_surface_shell_317" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_319_surface_shell_319" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_321_surface_shell_321" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_322_surface_shell_322" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_324_surface_shell_324" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_325_surface_shell_325" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_328_surface_shell_328" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_329_surface_shell_329" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_331_surface_shell_331" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_332_surface_shell_332" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_335_surface_shell_335" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_337_surface_shell_337" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_338_surface_shell_338" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_340_solid_340" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_342_solid_342" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_343_solid_343" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_344_solid_344" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_345_solid_345" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_348_solid_348" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_349_solid_349" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_353_solid_353" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_354_solid_354" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_357_solid_357" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_359_solid_359" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_360_solid_360" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_361_solid_361" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_363_solid_363" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_365_surface_shell_365" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_366_surface_shell_366" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_367_thickened" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_368_thickened" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_369_solid_369" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_371_solid_371" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_372_solid_372" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_373_solid_373" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_374_solid_374" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_375_solid_375" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_594_solid_594" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_603_solid_603" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_302_surface_shell_302" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_306_surface_shell_306" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_316_surface_shell_316" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_318_surface_shell_318" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_320_surface_shell_320" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_336_surface_shell_336" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_355_solid_355" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_356_solid_356" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_358_solid_358" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_333_surface_shell_333" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_602_solid_602" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_598_solid_598" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_053_solid_053" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_055_solid_055" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_051_solid_051" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_230_solid_230" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_233_solid_233" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_604_solid_604" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_607_solid_607" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_611_solid_611" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_120_solid_120" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_123_solid_123" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_124_solid_124" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_125_solid_125" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_126_solid_126" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_127_solid_127" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_128_solid_128" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_129_solid_129" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_133_solid_133" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_134_solid_134" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_136_solid_136" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_137_solid_137" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_138_solid_138" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_140_solid_140" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_141_solid_141" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_142_solid_142" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_143_solid_143" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_144_solid_144" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_146_solid_146" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_147_solid_147" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_148_solid_148" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_149_solid_149" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_150_solid_150" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_151_solid_151" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_152_solid_152" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_153_solid_153" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_154_solid_154" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_155_solid_155" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_156_solid_156" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_157_solid_157" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_158_solid_158" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_159_solid_159" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_160_solid_160" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_161_solid_161" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_162_solid_162" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_169_solid_169" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_170_solid_170" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_171_solid_171" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_172_solid_172" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_174_solid_174" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_469_solid_469" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_470_solid_470" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_508_solid_508" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_577_solid_577" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_579_solid_579" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_605_solid_605" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_608_solid_608" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_612_solid_612" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_613_solid_613" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_179_solid_179" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_181_solid_181" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_182_solid_182" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_183_solid_183" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_184_solid_184" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_185_solid_185" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_186_solid_186" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_187_solid_187" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_188_solid_188" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_189_solid_189" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_190_solid_190" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_191_solid_191" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_192_solid_192" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_193_solid_193" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_194_solid_194" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_195_solid_195" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_196_solid_196" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_197_solid_197" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_198_solid_198" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_199_solid_199" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_200_solid_200" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_201_solid_201" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_202_solid_202" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_203_solid_203" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_204_solid_204" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_205_solid_205" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_206_solid_206" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_207_solid_207" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_208_solid_208" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_209_solid_209" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_210_solid_210" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_211_solid_211" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_212_solid_212" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_213_solid_213" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_214_solid_214" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_215_solid_215" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_216_solid_216" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_217_solid_217" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_218_solid_218" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_219_solid_219" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_220_solid_220" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_221_solid_221" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_228_solid_228" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_229_solid_229" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_231_solid_231" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_232_solid_232" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_606_solid_606" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_609_solid_609" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_610_solid_610" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_052_solid_052" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_054_solid_054" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_056_solid_056" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_600_solid_600" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_601_solid_601" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_071_solid_071" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_084_solid_084" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_098_solid_098" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_099_solid_099" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_110_solid_110" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_114_solid_114" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_595_solid_595" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_237_solid_237" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_225_solid_225" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_166_solid_166" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_048_solid_048" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_107_solid_107" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_047_solid_047" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_106_solid_106" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_165_solid_165" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom class="visual" type="mesh" mesh="part_224_solid_224" pos="-0.481255 0.0981146 0.0345202" quat="0.7071068 0 0 -0.7071068" rgba="0.24 0.27 0.31 1" />
+      <geom name="base_collision" class="collision" type="box" pos="-4.910278e-07 1.412354e-08 -4.078369e-08" size="0.232 0.1602414 0.12035" />
+      <site name="imu" pos="0 0 0" size="0.01" group="5" />
+      <body name="FL_hip" pos="0.2165 0.0875 1.065e-09" quat="0.5000002 -0.5000002 0.5000002 -0.5000002">
+        <inertial pos="-0.00100464 0.000143363 0.0347437" quat="0.999707 -0.00359707 -0.0199049 0.0132938" mass="1.08" diaginertia="0.00188191 0.00166095 0.0010826" />
+        <joint name="FL_hip_joint" pos="0 0 0" axis="0 0 1" range="-0.18 0.75" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+        <geom class="visual" type="mesh" mesh="part_001_solid_001" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_002_solid_002" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_003_solid_003" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_004_solid_004" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_005_solid_005" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_007_solid_007" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_010_solid_010" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_011_solid_011" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_012_solid_012" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_013_solid_013" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_014_solid_014" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_015_solid_015" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_017_solid_017" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_019_solid_019" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_020_solid_020" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_021_solid_021" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_023_solid_023" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_025_solid_025" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_026_solid_026" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_027_solid_027" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_028_solid_028" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_030_solid_030" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_031_solid_031" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_034_solid_034" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_036_solid_036" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_037_solid_037" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_038_solid_038" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_039_solid_039" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_040_solid_040" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_041_solid_041" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_042_solid_042" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_043_solid_043" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_044_solid_044" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_045_solid_045" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_046_solid_046" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_057_solid_057" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_058_solid_058" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_059_solid_059" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_006_solid_006" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_008_solid_008" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_009_solid_009" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_016_solid_016" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_018_solid_018" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_022_solid_022" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_024_solid_024" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_029_solid_029" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_032_solid_032" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_033_solid_033" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_035_solid_035" pos="-0.0106146 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <body name="FL_thigh" pos="-0.0209043 0.000785687 0.0643529" quat="0.707107 0 -0.707107 0">
+          <inertial pos="-5.38289e-05 0.0960033 0.0676389" quat="0.674179 0.735482 0.049623 -0.0456812" mass="1.45" diaginertia="0.0170649 0.0170454 0.00136196" />
+          <joint name="FL_thigh_joint" pos="0 0 0" axis="0 0 1" range="-0.35 2.15" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+          <geom class="visual" type="mesh" mesh="part_250_solid_250" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_254_solid_254" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_256_solid_256" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_450_solid_450" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_456_solid_456" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_457_solid_457" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_458_solid_458" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_459_solid_459" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_460_solid_460" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_461_solid_461" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_251_solid_251" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_252_solid_252" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_253_solid_253" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_407_solid_407" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_289_solid_289" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_288_solid_288" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_283_solid_283" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_451_solid_451" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_452_solid_452" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_453_solid_453" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_454_solid_454" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_455_solid_455" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_462_solid_462" pos="-0.762107 -0.0353059 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom name="FL_thigh_collision" class="collision" type="box" pos="4.21875e-07 0.1112112 0.06074998" size="0.04599823 0.1551982 0.04665" />
+          <body name="FL_calf" pos="0 0.229 0.0963" quat="1 0 0 0">
+            <inertial pos="0.00218357 0.141885 0.0287311" quat="0.488539 0.506843 -0.491293 0.512905" mass="0.86" diaginertia="0.011012 0.0107787 0.000414162" />
+            <joint name="FL_calf_joint" pos="0 0 0" axis="0 0 1" range="-3.1 -0.5" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+            <geom class="visual" type="mesh" mesh="part_255_solid_255" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_258_surface_shell_258" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_259_solid_259" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_260_solid_260" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_261_solid_261" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_262_solid_262" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_263_solid_263" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_264_solid_264" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_265_solid_265" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_471_solid_471" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_472_solid_472" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_473_solid_473" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_474_solid_474" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_475_solid_475" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_476_solid_476" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_626_solid_626" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_627_solid_627" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_628_solid_628" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_629_solid_629" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_630_solid_630" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_631_solid_631" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_632_solid_632" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_633_solid_633" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_634_solid_634" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_635_solid_635" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_636_solid_636" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_637_solid_637" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_656_solid_656" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_657_solid_657" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_658_solid_658" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_662_solid_662" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_663_solid_663" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_664_solid_664" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_665_solid_665" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom name="FL_calf_collision" class="collision" type="box" pos="-0.01784598 0.139441 0.04060916" size="0.04707895 0.1665968 0.04670948" />
+            <body name="FL_wheel" pos="-0.0379253 0.281038 0.0196" quat="1 0 0 0">
+              <inertial pos="6.30175e-06 -4.04086e-06 0.054497" quat="0.111543 0.698182 -0.111438 0.698342" mass="2.1" diaginertia="0.00424952 0.00263331 0.00263239" />
+              <joint name="FL_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
+              <geom class="visual" type="mesh" mesh="part_257_surface_shell_257" pos="-0.724182 -0.545344 -0.12619" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
+              <geom name="FL_foot_collision" class="collision" type="cylinder" pos="0 0 0.057" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
+              <site name="FL" pos="0 0 0.057" size="0.0704" group="5" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.2165 -0.0875 1.065e-09" quat="0.5000002 -0.5000002 0.5000002 -0.5000002">
+        <inertial pos="0.000386258 -0.000228403 0.035563" quat="0.999309 0.0013679 0.0341675 0.0145741" mass="1.08" diaginertia="0.00187925 0.00164924 0.00106469" />
+        <joint name="FR_hip_joint" pos="0 0 0" axis="0 0 1" range="-0.75 0.18" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+        <geom class="visual" type="mesh" mesh="part_060_solid_060" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_061_solid_061" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_062_solid_062" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_063_solid_063" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_064_solid_064" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_065_solid_065" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_066_solid_066" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_067_solid_067" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_068_solid_068" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_069_solid_069" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_070_solid_070" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_072_solid_072" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_073_solid_073" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_074_solid_074" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_075_solid_075" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_076_solid_076" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_077_solid_077" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_078_solid_078" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_079_solid_079" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_080_solid_080" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_081_solid_081" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_082_solid_082" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_083_solid_083" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_085_solid_085" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_086_solid_086" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_087_solid_087" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_088_solid_088" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_089_solid_089" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_090_solid_090" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_091_solid_091" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_092_solid_092" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_093_solid_093" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_094_solid_094" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_095_solid_095" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_096_solid_096" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_097_solid_097" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_100_solid_100" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_101_solid_101" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_102_solid_102" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_104_solid_104" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_105_solid_105" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_116_solid_116" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_117_solid_117" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_118_solid_118" pos="-0.185615 -0.0345202 -0.697754" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <body name="FR_thigh" pos="0.0209043 -0.000785687 0.0643529" quat="0.707107 0 -0.707107 0">
+          <inertial pos="-7.67382e-05 0.0960987 -0.0676435" quat="0.734312 0.67321 -0.0590515 0.0639381" mass="1.45" diaginertia="0.0170492 0.0170263 0.00136025" />
+          <joint name="FR_thigh_joint" pos="0 0 0" axis="0 0 1" range="-0.35 2.15" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+          <geom class="visual" type="mesh" mesh="part_392_solid_392" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_393_solid_393" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_394_solid_394" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_396_solid_396" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_397_solid_397" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_398_solid_398" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_441_solid_441" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_442_solid_442" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_443_solid_443" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_444_solid_444" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_445_solid_445" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_446_solid_446" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_448_solid_448" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_395_solid_395" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_287_solid_287" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_410_solid_410" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_286_solid_286" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_282_solid_282" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_437_solid_437" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_438_solid_438" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_439_solid_439" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_440_solid_440" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_447_solid_447" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_449_solid_449" pos="-0.762107 -0.0337346 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom name="FR_thigh_collision" class="collision" type="box" pos="4.21875e-07 0.1112111 -0.06074985" size="0.04556836 0.1551982 0.04665" />
+          <body name="FR_calf" pos="0 0.229 -0.0963" quat="1 0 0 0">
+            <inertial pos="0.0021425 0.14155 -0.0285279" quat="0.488444 0.510765 -0.491112 0.509265" mass="0.86" diaginertia="0.0109679 0.0107351 0.000412345" />
+            <joint name="FR_calf_joint" pos="0 0 0" axis="0 0 1" range="-3.1 -0.5" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+            <geom class="visual" type="mesh" mesh="part_400_solid_400" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_401_solid_401" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_402_solid_402" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_403_solid_403" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_404_solid_404" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_477_solid_477" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_478_solid_478" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_479_solid_479" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_480_solid_480" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_481_solid_481" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_482_solid_482" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_483_solid_483" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_484_solid_484" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_659_solid_659" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_660_solid_660" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_405_solid_405" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_406_solid_406" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_614_solid_614" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_615_solid_615" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_616_solid_616" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_617_solid_617" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_618_solid_618" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_619_solid_619" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_620_solid_620" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_621_solid_621" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_622_solid_622" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_623_solid_623" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_624_solid_624" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_625_solid_625" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_661_solid_661" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom name="FR_calf_collision" class="collision" type="box" pos="-0.01896226 0.1405343 -0.02834985" size="0.04596268 0.1655032 0.02075" />
+            <body name="FR_wheel" pos="-0.0379254 0.281038 -0.0366" quat="1 0 0 0">
+              <inertial pos="6.3568e-06 -4.02505e-06 -0.0374972" quat="0.118205 0.697228 -0.118307 0.697068" mass="2.1" diaginertia="0.00424972 0.00263338 0.00263255" />
+              <joint name="FR_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
+              <geom class="visual" type="mesh" mesh="part_399_solid_399" pos="-0.724182 -0.543772 0.339419" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
+              <geom name="FR_foot_collision" class="collision" type="cylinder" pos="0 0 -0.04" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
+              <site name="FR" pos="0 0 -0.04" size="0.0704" group="5" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RL_hip" pos="-0.223 0.0875 1.065e-09" quat="0.5000002 -0.5000002 0.5000002 -0.5000002">
+        <inertial pos="-0.00106103 -0.000148369 -0.0300153" quat="0.999718 -0.00355882 0.0190613 -0.0137127" mass="1.08" diaginertia="0.00186684 0.00163113 0.0010445" />
+        <joint name="RL_hip_joint" pos="0 0 0" axis="0 0 1" range="-0.18 0.75" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+        <geom class="visual" type="mesh" mesh="part_178_solid_178" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_180_solid_180" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_223_solid_223" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_234_solid_234" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_236_solid_236" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_222_solid_222" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_235_solid_235" pos="-0.0106146 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <body name="RL_thigh" pos="-0.0209043 -0.000785687 -0.0578529" quat="0.707107 0 -0.707107 0">
+          <inertial pos="1.24497e-05 0.0960897 0.0676435" quat="0.674844 0.736194 0.0376721 -0.0344239" mass="1.45" diaginertia="0.0170511 0.01703 0.00135991" />
+          <joint name="RL_thigh_joint" pos="0 0 0" axis="0 0 1" range="-2.15 0.35" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+          <geom class="visual" type="mesh" mesh="part_377_solid_377" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_378_solid_378" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_379_solid_379" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_380_solid_380" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_381_solid_381" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_382_solid_382" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_383_solid_383" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_413_solid_413" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_414_solid_414" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_415_solid_415" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_416_solid_416" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_417_solid_417" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_418_solid_418" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_419_solid_419" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_420_solid_420" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_421_solid_421" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_422_solid_422" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_423_solid_423" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_285_solid_285" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_292_solid_292" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_293_solid_293" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_408_solid_408" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_411_solid_411" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_412_solid_412" pos="-0.200402 -0.0337346 -0.0102897" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom name="RL_thigh_collision" class="collision" type="box" pos="-4.344482e-07 0.1115986 0.06074998" size="0.04599008 0.1548107 0.04665" />
+          <body name="RL_calf" pos="0 0.229 0.0963" quat="1 0 0 0">
+            <inertial pos="-0.00220448 0.141999 0.0287147" quat="0.512512 0.4908 -0.507214 0.489061" mass="0.86" diaginertia="0.011014 0.0107807 0.000414203" />
+            <joint name="RL_calf_joint" pos="0 0 0" axis="0 0 1" range="0.5 3.1" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+            <geom class="visual" type="mesh" mesh="part_385_solid_385" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_386_solid_386" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_387_solid_387" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_388_solid_388" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_389_solid_389" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_485_solid_485" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_486_solid_486" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_487_solid_487" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_488_solid_488" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_489_solid_489" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_490_solid_490" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_491_solid_491" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_492_solid_492" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_493_solid_493" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_494_solid_494" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_651_solid_651" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_652_solid_652" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_390_solid_390" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_391_solid_391" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_638_solid_638" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_639_solid_639" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_640_solid_640" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_641_solid_641" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_642_solid_642" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_643_solid_643" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_644_solid_644" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_645_solid_645" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_646_solid_646" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_647_solid_647" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_648_solid_648" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_649_solid_649" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_650_solid_650" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom name="RL_calf_collision" class="collision" type="box" pos="0.01896223 0.1405343 0.02934968" size="0.04596267 0.1655032 0.02025" />
+            <body name="RL_wheel" pos="0.0379253 0.281038 0.0366" quat="1 0 0 0">
+              <inertial pos="-6.31746e-06 -4.02652e-06 0.0374972" quat="-0.11824 0.697222 0.118342 0.697062" mass="2.1" diaginertia="0.00424972 0.00263338 0.00263255" />
+              <joint name="RL_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
+              <geom class="visual" type="mesh" mesh="part_384_solid_384" pos="-0.238327 -0.543772 -0.14319" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
+              <geom name="RL_foot_collision" class="collision" type="cylinder" pos="0 0 0.04" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
+              <site name="RL" pos="0 0 0.04" size="0.0704" group="5" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RR_hip" pos="-0.223 -0.0875 1.065e-09" quat="0.5000002 -0.5000002 0.5000002 -0.5000002">
+        <inertial pos="0.0010873 0.000155542 -0.029995" quat="0.999719 0.00333024 -0.0184691 -0.0145032" mass="1.08" diaginertia="0.00186673 0.00163225 0.00104553" />
+        <joint name="RR_hip_joint" pos="0 0 0" axis="0 0 1" range="-0.75 0.18" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+        <geom class="visual" type="mesh" mesh="part_119_solid_119" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_121_solid_121" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_122_solid_122" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_130_solid_130" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_131_solid_131" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_132_solid_132" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_135_solid_135" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_139_solid_139" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_145_solid_145" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_163_solid_163" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_164_solid_164" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_175_solid_175" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_176_solid_176" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <geom class="visual" type="mesh" mesh="part_177_solid_177" pos="-0.185615 -0.0345202 -0.258254" quat="0.707107 0.707107 0 0" rgba="0.58 0.62 0.68 1" />
+        <body name="RR_thigh" pos="0.0209043 0.000785687 -0.0578529" quat="0.707107 0 -0.707107 0">
+          <inertial pos="-8.82256e-05 0.0961112 -0.0676414" quat="0.733682 0.672548 -0.0658075 0.07113" mass="1.45" diaginertia="0.0170446 0.0170205 0.00135925" />
+          <joint name="RR_thigh_joint" pos="0 0 0" axis="0 0 1" range="-2.15 0.35" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+          <geom class="visual" type="mesh" mesh="part_266_solid_266" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_267_solid_267" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_268_solid_268" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_269_solid_269" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_270_solid_270" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_271_solid_271" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_272_solid_272" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_409_solid_409" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_424_solid_424" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_425_solid_425" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_426_solid_426" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_427_solid_427" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_428_solid_428" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_429_solid_429" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_430_solid_430" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_431_solid_431" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_432_solid_432" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_433_solid_433" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_434_solid_434" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_435_solid_435" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_436_solid_436" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_291_solid_291" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_290_solid_290" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom class="visual" type="mesh" mesh="part_284_solid_284" pos="-0.200402 -0.0353059 0.206519" quat="0.5 0.5 0.5 -0.5" rgba="0.58 0.62 0.68 1" />
+          <geom name="RR_thigh_collision" class="collision" type="box" pos="-4.344482e-07 0.1114009 -0.06074985" size="0.0459342 0.1550085 0.04665" />
+          <body name="RR_calf" pos="0 0.229 -0.0963" quat="1 0 0 0">
+            <inertial pos="-0.0021928 0.141247 -0.0285275" quat="0.507206 0.488768 -0.512281 0.491341" mass="0.86" diaginertia="0.0111068 0.0108756 0.000418016" />
+            <joint name="RR_calf_joint" pos="0 0 0" axis="0 0 1" range="0.5 3.1" actuatorfrcrange="-34.4 34.4" armature="0.0072" damping="0.05" limited="true" />
+            <geom class="visual" type="mesh" mesh="part_274_surface_shell_274" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_275_solid_275" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_276_solid_276" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_277_solid_277" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_278_solid_278" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_279_solid_279" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_280_solid_280" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_281_solid_281" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_495_solid_495" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_496_solid_496" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_497_solid_497" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_498_solid_498" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_499_solid_499" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_500_solid_500" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_501_solid_501" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_502_solid_502" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_503_solid_503" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_504_solid_504" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_582_solid_582" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_583_solid_583" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_584_solid_584" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_585_solid_585" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_586_solid_586" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_587_solid_587" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_588_solid_588" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_589_solid_589" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_590_solid_590" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_591_solid_591" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_592_solid_592" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_593_solid_593" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_653_solid_653" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_654_solid_654" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom class="visual" type="mesh" mesh="part_655_solid_655" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
+            <geom name="RR_calf_collision" class="collision" type="box" pos="0.01896223 0.1405346 -0.04570934" size="0.04596267 0.1655032 0.04160948" />
+            <body name="RR_wheel" pos="0.0379253 0.281038 -0.0196" quat="1 0 0 0">
+              <inertial pos="-6.30129e-06 -4.0414e-06 -0.054497" quat="-0.111615 0.698171 0.111511 0.69833" mass="2.1" diaginertia="0.00424952 0.00263331 0.00263239" />
+              <joint name="RR_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
+              <geom class="visual" type="mesh" mesh="part_273_surface_shell_273" pos="-0.238327 -0.545344 0.322419" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
+              <geom name="RR_foot_collision" class="collision" type="cylinder" pos="0 0 -0.057" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
+              <site name="RR" pos="0 0 -0.057" size="0.0704" group="5" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base" body2="FL_thigh" />
+    <exclude body1="FL_hip" body2="FL_calf" />
+    <exclude body1="FL_thigh" body2="FL_wheel" />
+    <exclude body1="base" body2="FR_thigh" />
+    <exclude body1="FR_hip" body2="FR_calf" />
+    <exclude body1="FR_thigh" body2="FR_wheel" />
+    <exclude body1="base" body2="RL_thigh" />
+    <exclude body1="RL_hip" body2="RL_calf" />
+    <exclude body1="RL_thigh" body2="RL_wheel" />
+    <exclude body1="base" body2="RR_thigh" />
+    <exclude body1="RR_hip" body2="RR_calf" />
+    <exclude body1="RR_thigh" body2="RR_wheel" />
+  </contact>
+  <sensor>
+    <gyro name="imu_ang_vel" site="imu" />
+    <velocimeter name="imu_lin_vel" site="imu" />
+    <accelerometer name="imu_lin_acc" site="imu" />
+    <framezaxis name="imu_upvector" objtype="body" objname="world" reftype="site" refname="imu" />
+    <subtreeangmom name="root_angmom" body="base" />
+  </sensor>
+</mujoco>

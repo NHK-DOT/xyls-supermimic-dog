@@ -1,0 +1,304 @@
+# Copyright (c) 2026-2027 zh
+"""
+内容：
+    定义78dog在27rc-dog-race切片赛道上的控制、观测、课程、奖励与SuperMimic算法配置。
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+
+from agents.supermimic.config import SuperMimicConfig
+from src.assets.robots.dog78 import DOG78_DEFAULT_JOINT_POS, DOG78_INIT_STATE, DOG78_JOINT_NAMES
+from src.assets.terrains.rc2027 import TILE_SIZE, TRACK_NAMES
+
+
+@dataclass
+class Dog78EnvCfg:
+    """环境并行规模与回合时序预算。"""
+
+    num_envs: int = 2048
+    episode_length_s: float = 15.0
+    num_observations: int = 53
+    num_obs_history: int = 6
+    num_privileged_obs: int = 89
+    num_actions: int = 16
+    seed: int = 1
+
+
+@dataclass
+class Dog78SimCfg:
+    """MuJoCo/Warp物理仿真参数。"""
+
+    timestep: float = 0.005
+    iterations: int = 10
+    ls_iterations: int = 20
+    ccd_iterations: int = 50
+    solver: str = "cg"
+    broadphase: str = "nxn"
+    njmax: int = 450
+    nconmax: int | None = None
+
+
+@dataclass
+class Dog78ControlCfg:
+    """78dog 12条腿位控与4个轮毂速度控制参数。"""
+
+    decimation: int = 4
+    leg_action_scale: float = 0.25
+    wheel_action_scale: float = 5.0
+    leg_stiffness: float = 60.0
+    leg_damping: float = 1.5
+    leg_effort_limit: float = 34.4
+    wheel_damping: float = 0.5
+    wheel_effort_limit: float = 9.0
+    soft_joint_pos_limit_factor: float = 0.96
+
+
+@dataclass
+class Dog78InitStateCfg:
+    """78dog名义站立初态与关节默认值。"""
+
+    pos: tuple[float, float, float] = DOG78_INIT_STATE.pos
+    default_joint: dict[str, float] = field(default_factory=lambda: dict(DOG78_DEFAULT_JOINT_POS))
+    joint_names: tuple[str, ...] = DOG78_JOINT_NAMES
+
+
+@dataclass
+class Dog78CommandsCfg:
+    """赛道航点导引速度与平地采样参数。"""
+
+    resampling_time: tuple[float, float] = (3.0, 5.0)
+    speed_range: tuple[float, float] = (0.55, 1.05)
+    play_speed: float = 0.75
+    lookahead_m: float = 0.75
+    heading_stiffness: float = 1.8
+    max_yaw_rate: float = 1.5
+    flat_ranges: tuple[tuple[float, float], tuple[float, float], tuple[float, float]] = (
+        (-0.8, 1.2),
+        (-0.6, 0.6),
+        (-1.2, 1.2),
+    )
+
+
+@dataclass
+class Dog78TerrainCfg:
+    """27rc-dog-race切片赛道布局与双层高度扫描设置。"""
+
+    track_name: str = "all"
+    curriculum: bool = False
+    tile_size: tuple[float, float] = TILE_SIZE
+    border_width: float = 2.0
+    scan_size_m: tuple[float, float] = (1.6, 1.0)
+    scan_resolution_m: float = 0.10
+    scan_forward_offset_m: float = 0.35
+    scan_height_offset_m: float = 0.34
+    field_resolution_m: float = 0.02
+    field_half_margin_m: float = 2.0
+    field_cache_dir: str = "logs/terrain_cache/dog78_race"
+    heightmap_size: tuple[int, int] = (17, 11)
+
+
+@dataclass
+class Dog78DomainRandCfg:
+    """物理域随机化范围。"""
+
+    friction_range: tuple[float, float] = (0.5, 1.3)
+    com_displacement_x: tuple[float, float] = (-0.04, 0.04)
+    com_displacement_y: tuple[float, float] = (-0.03, 0.03)
+    com_displacement_z: tuple[float, float] = (-0.03, 0.03)
+    encoder_bias_range: float = 0.03
+    push_interval_s: float = 0.0
+    max_push_vel_xy: float = 0.0
+
+
+@dataclass
+class Dog78TerminationCfg:
+    """赛道完成、越线、倾覆及塌身防作弊判定阈值。"""
+
+    max_tilt_gravity_z: float = -0.60
+    min_base_height_m: float = 0.19
+    overhang_min_base_height_m: float = 0.122
+    max_base_contact_force_n: float = 1500.0
+    overhang_clear_margin_m: float = 0.145
+    overhang_trigger_m: float = 0.45
+    goal_min_upright_gravity_z: float = -0.82
+    goal_min_base_height_m: float = 0.17
+    goal_min_foot_contacts: int = 2
+    beam_min_foot_z_m: float = 0.135
+    stone_min_foot_z_m: float = 0.145
+
+
+@dataclass
+class Dog78RewardCfg:
+    """SuperMimic赛道通行与轮腿协同自适应正则奖励权重。"""
+
+    base_height_target: float = 0.34
+    tracking_sigma: float = 0.25
+    scales: dict[str, float] = field(
+        default_factory=lambda: {
+            "tracking_lin_vel": 2.0,
+            "tracking_ang_vel": 0.8,
+            "progress": 6.0,
+            "goal_bonus": 80.0,
+            "lane_deviation": -1.5,
+            "beam_straddle": -20.0,
+            "stone_ground": -20.0,
+            "stand_stall": -2.5,
+            "base_contact": -1.2,
+            "lin_vel_z": -1.0,
+            "ang_vel_xy": -0.05,
+            "orientation": -1.5,
+            "base_height": -2.5,
+            "hip_splay": -6.0,
+            "dof_pos": -1.5,
+            "joint_limit": -15.0,
+            "action_rate": -0.015,
+            "torques": -1e-4,
+            "dof_acc": -2e-7,
+            "termination": -50.0,
+        }
+    )
+
+
+@dataclass
+class Dog78NoiseCfg:
+    """本体观测噪声设置。"""
+
+    add_noise: bool = True
+    noise_level: float = 1.0
+    ang_vel: float = 0.2
+    gravity: float = 0.05
+    dof_pos: float = 0.01
+    dof_vel: float = 1.5
+    wheel_vel: float = 1.0
+
+
+@dataclass
+class Dog78ScalesCfg:
+    """观测缩放比例。"""
+
+    lin_vel: float = 2.0
+    ang_vel: float = 0.25
+    dof_pos: float = 1.0
+    dof_vel: float = 0.05
+    height_measurements: float = 5.0
+
+
+@dataclass
+class Dog78TeacherCfg:
+    """感知dropout配置。"""
+
+    exteroceptive_dropout: float = 0.05
+
+
+@dataclass
+class Dog78DriverCfg:
+    """外部引导策略参数（默认纯自主探索）。"""
+
+    frac: float = 0.0
+    expert_frac: float = 0.0
+    fade_iterations: tuple[int, int] = (0, 0)
+    policy: str = ""
+    expert_policy: str = ""
+
+
+@dataclass
+class Dog78RunnerCfg:
+    """SuperMimic训练循环参数。"""
+
+    experiment_name: str = "dog78_race"
+    max_iterations: int = 2500
+    save_interval: int = 500
+    eval_interval: int = 500
+    log_interval: int = 1
+    metric_interval: int = 10
+    timing_interval: int = 1
+    detailed_timing: bool = False
+    enable_control_updates: bool = True
+    cuda_graph: bool = True
+    wm_compile: bool = True
+    actor_bf16: bool = True
+    critic_bf16: bool = True
+    wm_bf16: bool = True
+    fused_adam: bool = True
+    imag_microbatch: int = 4096
+    critic_microbatch: int = 32768
+    replay_history_storage: str = "frames"
+    standing_zero_noise: bool = True
+    driver: Dog78DriverCfg = field(default_factory=Dog78DriverCfg)
+
+
+@dataclass
+class Dog78ViewerCfg:
+    """播放相机参数。"""
+
+    distance: float = 2.1
+    elevation: float = -20.0
+    azimuth: float = 65.0
+
+
+@dataclass
+class Dog78RaceCfg:
+    """78dog在27rc-dog-race切片赛道上的完整任务配置。"""
+
+    env: Dog78EnvCfg = field(default_factory=Dog78EnvCfg)
+    sim: Dog78SimCfg = field(default_factory=Dog78SimCfg)
+    control: Dog78ControlCfg = field(default_factory=Dog78ControlCfg)
+    init_state: Dog78InitStateCfg = field(default_factory=Dog78InitStateCfg)
+    commands: Dog78CommandsCfg = field(default_factory=Dog78CommandsCfg)
+    terrain: Dog78TerrainCfg = field(default_factory=Dog78TerrainCfg)
+    domain_rand: Dog78DomainRandCfg = field(default_factory=Dog78DomainRandCfg)
+    termination: Dog78TerminationCfg = field(default_factory=Dog78TerminationCfg)
+    reward: Dog78RewardCfg = field(default_factory=Dog78RewardCfg)
+    noise: Dog78NoiseCfg = field(default_factory=Dog78NoiseCfg)
+    scales: Dog78ScalesCfg = field(default_factory=Dog78ScalesCfg)
+    teacher: Dog78TeacherCfg = field(default_factory=Dog78TeacherCfg)
+    runner: Dog78RunnerCfg = field(default_factory=Dog78RunnerCfg)
+    viewer: Dog78ViewerCfg = field(default_factory=Dog78ViewerCfg)
+    algo: SuperMimicConfig = field(
+        default_factory=lambda: SuperMimicConfig(
+            replay_capacity=1000,
+            collect_steps=4.0,
+            warmup_iterations=0,
+            wm_rewarmup_iterations=80,
+            critic_warmup_iterations=40,
+            actor_ramp_iterations=150,
+            horizon=24,
+            wm_window=8,
+            wm_batch=2048,
+            wm_updates=5,
+            imag_batch=2048,
+            learning_rate=4e-4,
+            actor_lr_scale=4.0,
+            lr_decay_iterations=2500,
+            archive_size=50000,
+            driver_frac=0.0,
+            expert_frac=0.0,
+            driver_fade=(0, 0),
+        )
+    )
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def make_dog78_race_cfg(
+    track_name: str = "all",
+    *,
+    num_envs: int | None = None,
+    max_iterations: int | None = None,
+) -> Dog78RaceCfg:
+    """按指定赛道构造78dog SuperMimic训练配置。"""
+    valid = ("all", "flat", *TRACK_NAMES)
+    if track_name not in valid:
+        raise ValueError(f"Unsupported track_name '{track_name}', expected one of {valid}")
+    cfg = Dog78RaceCfg()
+    cfg.terrain.track_name = track_name
+    if track_name == "flat":
+        cfg.env.episode_length_s = 12.0
+    if num_envs is not None:
+        cfg.env.num_envs = num_envs
+    if max_iterations is not None:
+        cfg.runner.max_iterations = max_iterations
+    return cfg
