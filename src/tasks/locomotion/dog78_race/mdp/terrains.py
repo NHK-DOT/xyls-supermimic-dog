@@ -169,6 +169,9 @@ class RaceTrackMap:
         self.is_tire_array = torch.tensor(
             [t == "tire_array" for t in self.track_names], dtype=torch.bool, device=self.device
         )
+        self.is_clearance_frame = torch.tensor(
+            [t == "clearance_frame" for t in self.track_names], dtype=torch.bool, device=self.device
+        )
         self.is_brick_bark_pit = torch.tensor(
             [t == "brick_bark_pit" for t in self.track_names], dtype=torch.bool, device=self.device
         )

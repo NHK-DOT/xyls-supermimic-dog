@@ -2,7 +2,7 @@
   "config": {
     "env": {
       "num_envs": 2048,
-      "episode_length_s": 28.0,
+      "episode_length_s": 26.0,
       "num_observations": 53,
       "num_obs_history": 6,
       "num_privileged_obs": 89,
@@ -31,11 +31,14 @@
       "wheel_effort_limit": 9.0,
       "soft_joint_pos_limit_factor": 0.98,
       "wheel_vel_governor_enabled": false,
-      "max_body_speed_m_s": 0.65,
-      "beam_max_body_speed_m_s": 0.48,
-      "stones_max_body_speed_m_s": 0.21,
+      "stones_wheel_governor_enabled": true,
+      "pit_wheel_governor_enabled": true,
+      "max_body_speed_m_s": 0.48,
+      "beam_max_body_speed_m_s": 0.42,
+      "stones_max_body_speed_m_s": 0.32,
       "tire_max_body_speed_m_s": 0.32,
-      "gap_jump_max_body_speed_m_s": 1.4,
+      "pit_max_body_speed_m_s": 0.35,
+      "gap_jump_max_body_speed_m_s": 1.05,
       "high_wall_climb_max_body_speed_m_s": 1.8,
       "high_wall_flat_max_body_speed_m_s": 0.58,
       "beam_stepup_max_body_speed_m_s": 0.6,
@@ -91,51 +94,51 @@
         5.0
       ],
       "speed_range": [
-        0.45,
-        0.62
+        0.34,
+        0.46
       ],
-      "play_speed": 0.54,
+      "play_speed": 0.4,
       "lookahead_m": 0.75,
-      "heading_stiffness": 1.8,
-      "max_yaw_rate": 1.5,
+      "heading_stiffness": 1.1,
+      "max_yaw_rate": 0.75,
       "flat_ranges": [
         [
-          -0.55,
-          0.75
+          -0.4,
+          0.5
         ],
         [
-          -0.45,
-          0.45
+          -0.28,
+          0.28
         ],
         [
-          -0.9,
-          0.9
+          -0.65,
+          0.65
         ]
       ],
       "track_speed_ranges": {
         "balance_beam": [
-          0.36,
-          0.48
+          0.34,
+          0.44
         ],
         "stepping_stones": [
-          0.13,
-          0.18
+          0.24,
+          0.32
         ],
         "gap_assembly": [
-          0.46,
-          0.62
+          0.34,
+          0.44
         ],
         "clearance_frame": [
-          0.45,
-          0.58
+          0.34,
+          0.44
         ],
         "tire_array": [
           0.24,
           0.32
         ],
         "brick_bark_pit": [
-          0.48,
-          0.64
+          0.24,
+          0.32
         ],
         "high_wall": [
           0.45,
@@ -143,17 +146,17 @@
         ]
       },
       "track_play_speeds": {
-        "balance_beam": 0.42,
-        "stepping_stones": 0.155,
-        "gap_assembly": 0.54,
-        "clearance_frame": 0.52,
+        "balance_beam": 0.39,
+        "stepping_stones": 0.28,
+        "gap_assembly": 0.39,
+        "clearance_frame": 0.39,
         "tire_array": 0.28,
-        "brick_bark_pit": 0.56,
+        "brick_bark_pit": 0.28,
         "high_wall": 0.52
       }
     },
     "terrain": {
-      "track_name": "tire_array",
+      "track_name": "gap_assembly",
       "curriculum": false,
       "tile_size": [
         7.0,
@@ -218,29 +221,29 @@
       "beam_base_height_target": 0.525,
       "tracking_sigma": 0.25,
       "scales": {
-        "tracking_lin_vel": 2.0,
-        "tracking_ang_vel": 0.8,
-        "progress": 14.0,
-        "overspeed": -3.5,
-        "goal_bonus": 60.0,
-        "lane_deviation": -2.0,
+        "tracking_lin_vel": 5.0,
+        "tracking_ang_vel": 1.6,
+        "progress": 4.5,
+        "overspeed": -12.0,
+        "goal_bonus": 35.0,
+        "lane_deviation": -3.5,
         "beam_straddle": -14.0,
         "stone_ground": -22.0,
-        "stand_stall": -2.0,
-        "base_contact": -2.5,
-        "lin_vel_z": -1.6,
-        "ang_vel_xy": -0.45,
+        "stand_stall": -2.5,
+        "base_contact": -6.0,
+        "lin_vel_z": -1.8,
+        "ang_vel_xy": -0.6,
         "orientation": -5.5,
         "base_height": -3.5,
         "hip_splay": -4.0,
         "dof_pos": -1.2,
         "joint_limit": -4.0,
         "wheel_speed": 0.0,
-        "leg_lift": 0.25,
+        "leg_lift": 0.4,
         "gap_jump": 6.0,
-        "action_rate": -0.12,
-        "torques": -0.0012,
-        "dof_acc": -5e-06,
+        "action_rate": -0.16,
+        "torques": -0.0015,
+        "dof_acc": -8e-06,
         "termination": -50.0
       }
     },
@@ -266,7 +269,7 @@
     "runner": {
       "experiment_name": "dog78_race",
       "max_iterations": 1400,
-      "save_interval": 400,
+      "save_interval": 350,
       "eval_interval": 500,
       "log_interval": 1,
       "metric_interval": 10,

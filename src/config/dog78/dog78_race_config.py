@@ -57,11 +57,13 @@ class Dog78ControlCfg:
     soft_joint_pos_limit_factor: float = 0.98
     wheel_vel_governor_enabled: bool = False
     stones_wheel_governor_enabled: bool = True
-    max_body_speed_m_s: float = 0.65
-    beam_max_body_speed_m_s: float = 0.48
-    stones_max_body_speed_m_s: float = 0.34
+    pit_wheel_governor_enabled: bool = False
+    max_body_speed_m_s: float = 0.48
+    beam_max_body_speed_m_s: float = 0.42
+    stones_max_body_speed_m_s: float = 0.32
     tire_max_body_speed_m_s: float = 0.32
-    gap_jump_max_body_speed_m_s: float = 1.40
+    pit_max_body_speed_m_s: float = 0.35
+    gap_jump_max_body_speed_m_s: float = 1.05
     high_wall_climb_max_body_speed_m_s: float = 1.80
     high_wall_flat_max_body_speed_m_s: float = 0.58
     beam_stepup_max_body_speed_m_s: float = 0.60
@@ -83,35 +85,35 @@ class Dog78CommandsCfg:
     """赛道航点导引速度与平地采样参数。"""
 
     resampling_time: tuple[float, float] = (3.0, 5.0)
-    speed_range: tuple[float, float] = (0.45, 0.62)
-    play_speed: float = 0.54
+    speed_range: tuple[float, float] = (0.34, 0.46)
+    play_speed: float = 0.40
     lookahead_m: float = 0.75
-    heading_stiffness: float = 1.8
-    max_yaw_rate: float = 1.5
+    heading_stiffness: float = 1.1
+    max_yaw_rate: float = 0.75
     flat_ranges: tuple[tuple[float, float], tuple[float, float], tuple[float, float]] = (
-        (-0.55, 0.75),
-        (-0.45, 0.45),
-        (-0.9, 0.9),
+        (-0.40, 0.50),
+        (-0.28, 0.28),
+        (-0.65, 0.65),
     )
     track_speed_ranges: dict[str, tuple[float, float]] = field(
         default_factory=lambda: {
-            "balance_beam": (0.36, 0.48),
-            "stepping_stones": (0.22, 0.30),
-            "gap_assembly": (0.46, 0.62),
-            "clearance_frame": (0.45, 0.58),
+            "balance_beam": (0.34, 0.44),
+            "stepping_stones": (0.24, 0.32),
+            "gap_assembly": (0.34, 0.44),
+            "clearance_frame": (0.34, 0.44),
             "tire_array": (0.24, 0.32),
-            "brick_bark_pit": (0.48, 0.64),
+            "brick_bark_pit": (0.28, 0.36),
             "high_wall": (0.45, 0.58),
         }
     )
     track_play_speeds: dict[str, float] = field(
         default_factory=lambda: {
-            "balance_beam": 0.42,
-            "stepping_stones": 0.26,
-            "gap_assembly": 0.54,
-            "clearance_frame": 0.52,
+            "balance_beam": 0.39,
+            "stepping_stones": 0.28,
+            "gap_assembly": 0.39,
+            "clearance_frame": 0.39,
             "tire_array": 0.28,
-            "brick_bark_pit": 0.56,
+            "brick_bark_pit": 0.32,
             "high_wall": 0.52,
         }
     )
@@ -178,29 +180,29 @@ class Dog78RewardCfg:
     tracking_sigma: float = 0.25
     scales: dict[str, float] = field(
         default_factory=lambda: {
-            "tracking_lin_vel": 2.0,
-            "tracking_ang_vel": 0.8,
-            "progress": 14.0,
-            "overspeed": -3.5,
-            "goal_bonus": 60.0,
-            "lane_deviation": -2.0,
+            "tracking_lin_vel": 5.0,
+            "tracking_ang_vel": 1.6,
+            "progress": 4.5,
+            "overspeed": -12.0,
+            "goal_bonus": 35.0,
+            "lane_deviation": -3.5,
             "beam_straddle": -14.0,
             "stone_ground": -22.0,
-            "stand_stall": -2.0,
-            "base_contact": -2.5,
-            "lin_vel_z": -1.6,
-            "ang_vel_xy": -0.45,
+            "stand_stall": -2.5,
+            "base_contact": -6.0,
+            "lin_vel_z": -1.8,
+            "ang_vel_xy": -0.60,
             "orientation": -5.5,
             "base_height": -3.5,
             "hip_splay": -4.0,
             "dof_pos": -1.2,
             "joint_limit": -4.0,
             "wheel_speed": 0.0,
-            "leg_lift": 0.25,
+            "leg_lift": 0.40,
             "gap_jump": 6.0,
-            "action_rate": -0.12,
-            "torques": -1.2e-3,
-            "dof_acc": -5.0e-6,
+            "action_rate": -0.16,
+            "torques": -1.5e-3,
+            "dof_acc": -8.0e-6,
             "termination": -50.0,
         }
     )
@@ -346,6 +348,10 @@ def make_dog78_race_cfg(
         cfg.env.episode_length_s = 28.0
     elif track_name == "tire_array":
         cfg.env.episode_length_s = 28.0
+    elif track_name == "brick_bark_pit":
+        cfg.env.episode_length_s = 32.0
+    elif track_name == "gap_assembly":
+        cfg.env.episode_length_s = 26.0
     if track_name == "balance_beam":
         if os.environ.get("DOG78_BEAM_SOFT_CURRICULUM") == "1":
             cfg.termination.beam_strict_death = False

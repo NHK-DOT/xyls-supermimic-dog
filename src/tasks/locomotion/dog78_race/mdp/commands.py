@@ -43,10 +43,12 @@ def course_command(cfg, state, physical: torch.Tensor, track_map) -> torch.Tenso
         -cfg.commands.max_yaw_rate, cfg.commands.max_yaw_rate
     )
     speed = state.context[:, CONTEXT_SPEED]
-    # 接近终点最后0.25m温和减速并保持正向前进
-    speed = torch.where(rem_dist < 0.25, speed.clamp_max(0.5), speed)
-    vx_b = speed * torch.cos(heading_err)
-    vy_b = speed * torch.sin(heading_err) * 0.5
+    # 转弯时主动降速、接近终点温和减速，避免转弯加速与高速冲台
+    yaw_ratio = (yaw_rate.abs() / max(float(cfg.commands.max_yaw_rate), 1e-4)).clamp(0.0, 1.0)
+    speed = speed * (1.0 - 0.45 * yaw_ratio)
+    speed = torch.where(rem_dist < 0.25, speed.clamp_max(0.35), speed)
+    vx_b = speed * torch.cos(heading_err).clamp_min(0.0)
+    vy_b = speed * torch.sin(heading_err) * 0.35
     return torch.stack((vx_b, vy_b, yaw_rate), dim=-1)
 
 

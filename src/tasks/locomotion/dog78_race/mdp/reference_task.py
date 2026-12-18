@@ -319,10 +319,11 @@ class Dog78RaceTaskModel:
         return self.privileged_from_heightmap(state, self.actor_heightmap(state))
 
     def clamp_actions(self, state: TaskState, action: torch.Tensor) -> torch.Tensor:
-        """对轮毂速度指令施加平滑物理限速调速器：默认全局放开真轮；仅梅花桩开启柔和半速轮限(~0.32 m/s)防飙车。"""
+        """对轮毂速度指令施加平滑物理限速调速器：梅花桩与碎砖颗粒坑启用柔和半速轮限(~0.32 m/s)。"""
         global_gov = bool(getattr(self.cfg.control, "wheel_vel_governor_enabled", False))
         stones_gov = bool(getattr(self.cfg.control, "stones_wheel_governor_enabled", False))
-        if self.track_map.plane or (not global_gov and not stones_gov):
+        pit_gov = bool(getattr(self.cfg.control, "pit_wheel_governor_enabled", False))
+        if self.track_map.plane or (not global_gov and not stones_gov and not pit_gov):
             return action
         p = state.physical
         vx = p[:, LIN_BODY][:, 0]
@@ -333,12 +334,13 @@ class Dog78RaceTaskModel:
 
         is_beam = self.track_map.is_balance_beam[tid]
         is_stones = self.track_map.is_stepping_stones[tid]
+        is_pit = self.track_map.is_brick_bark_pit[tid]
         is_gap = self.track_map.is_gap_assembly[tid]
         is_wall = self.track_map.is_high_wall[tid]
         in_gap_jump = is_gap & (prog > 1.95) & (prog < 2.90)
         in_wall_climb = is_wall & (prog > 0.72) & (prog < 1.52)
 
-        v_cap = torch.full_like(vx, getattr(self.cfg.control, "max_body_speed_m_s", 0.45))
+        v_cap = torch.full_like(vx, getattr(self.cfg.control, "max_body_speed_m_s", 0.48))
         v_cap = torch.where(
             is_wall,
             torch.full_like(vx, getattr(self.cfg.control, "high_wall_flat_max_body_speed_m_s", 0.45)),
@@ -346,13 +348,18 @@ class Dog78RaceTaskModel:
         )
         v_cap = torch.where(
             is_beam,
-            torch.full_like(vx, getattr(self.cfg.control, "beam_max_body_speed_m_s", 0.36)),
+            torch.full_like(vx, getattr(self.cfg.control, "beam_max_body_speed_m_s", 0.42)),
             v_cap,
         )
-        stones_cap = getattr(self.cfg.control, "stones_max_body_speed_m_s", 0.34)
+        stones_cap = getattr(self.cfg.control, "stones_max_body_speed_m_s", 0.32)
         v_cap = torch.where(
             is_stones,
-            torch.where(prog < 1.15, torch.full_like(vx, max(stones_cap, 0.42)), torch.full_like(vx, stones_cap)),
+            torch.where(prog < 1.05, torch.full_like(vx, max(stones_cap, 0.38)), torch.full_like(vx, stones_cap)),
+            v_cap,
+        )
+        v_cap = torch.where(
+            is_pit,
+            torch.full_like(vx, getattr(self.cfg.control, "pit_max_body_speed_m_s", 0.33)),
             v_cap,
         )
         v_cap = torch.where(
@@ -389,7 +396,8 @@ class Dog78RaceTaskModel:
         omega_clamped = mid + half * torch.tanh((omega_cmd - mid) / half)
         clamped = torch.cat((action[:, :12], omega_clamped / scale), dim=-1)
         if not global_gov:
-            return torch.where(is_stones[:, None], clamped, action)
+            governed = (is_stones & stones_gov) | (is_pit & pit_gov)
+            return torch.where(governed[:, None], clamped, action)
         return torch.where(in_wall_climb[:, None], action, clamped)
 
     def model_input_from_heightmap(
@@ -464,7 +472,10 @@ class Dog78RaceTaskModel:
         yaw = p[:, YAW]
         fwd = torch.stack((torch.cos(yaw), torch.sin(yaw)), dim=-1)
         base_xy = p[:, BASE_POS][:, :2]
-        offsets = (-0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75)
+        offsets = (
+            -0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25,
+            0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75,
+        )
         clr_near = self.surface.clearance(base_xy + offsets[0] * fwd)
         for off in offsets[1:]:
             clr_near = torch.minimum(clr_near, self.surface.clearance(base_xy + off * fwd))
@@ -482,9 +493,24 @@ class Dog78RaceTaskModel:
         else:
             rel_xy = p[:, BASE_POS][:, :2] - state.context[:, CONTEXT_ORIGIN][:, :2]
             tid = state.context[:, CONTEXT_TRACK_ID].long().clamp(0, self.track_map.num_cols - 1)
-            prog, _, _, _, raw_goal, out_of_lane = self.track_map.track_metrics(rel_xy, tid)
+            prog, lane_dist, desired_yaw, _, raw_goal, out_of_lane = self.track_map.track_metrics(rel_xy, tid)
+            heading_err = torch.atan2(torch.sin(desired_yaw - yaw), torch.cos(desired_yaw - yaw))
 
-            # 高墙攀爬与 GapAssembly 起跳瞬间适度放宽俯仰容忍，其余行走段保持严格平衡
+            is_clearance = self.track_map.is_clearance_frame[tid]
+            is_pit = self.track_map.is_brick_bark_pit[tid]
+            under_overhang = under_overhang | (is_clearance & (prog > 0.30) & (prog < 2.30))
+            min_h = torch.where(
+                under_overhang,
+                torch.full_like(base_h, self.cfg.termination.overhang_min_base_height_m),
+                torch.where(
+                    is_pit,
+                    torch.full_like(base_h, 0.105),
+                    torch.full_like(base_h, self.cfg.termination.min_base_height_m),
+                ),
+            )
+            collapsed = base_h < min_h
+
+            # 高墙攀爬与 GapAssembly 起跳瞬间适度放宽俯仰容忍，碎砖坑容许上砖堆瞬间俯仰；其余保持严格平衡
             allow_pitch = (
                 (self.track_map.is_high_wall[tid] & (prog > 0.80) & (prog < 3.60))
                 | (self.track_map.is_gap_assembly[tid] & (prog > 2.20) & (prog < 2.85))
@@ -492,7 +518,11 @@ class Dog78RaceTaskModel:
             tilt_thresh = torch.where(
                 allow_pitch,
                 torch.full_like(p[:, GRAVITY][:, 2], self.cfg.termination.climb_jump_max_tilt_gravity_z),
-                torch.full_like(p[:, GRAVITY][:, 2], self.cfg.termination.max_tilt_gravity_z),
+                torch.where(
+                    is_pit,
+                    torch.full_like(p[:, GRAVITY][:, 2], -0.55),
+                    torch.full_like(p[:, GRAVITY][:, 2], self.cfg.termination.max_tilt_gravity_z),
+                ),
             )
             tipped = p[:, GRAVITY][:, 2] > tilt_thresh
 
@@ -538,7 +568,12 @@ class Dog78RaceTaskModel:
             in_gap_cross = is_gap & (prog > 2.26) & (prog < 3.35)
             gap_ground_fail = in_gap_cross & ((feet_z_rel < 0.24) & foot_touch).any(dim=-1)
 
-            out_of_lane = out_of_lane | beam_straddle_fail | stone_drop_fail | gap_ground_fail
+            clearance_sway_fail = is_clearance & (prog > 0.45) & (prog < 1.95) & ((heading_err.abs() > 0.30) | (lane_dist.abs() > 0.16))
+
+            is_tire = self.track_map.is_tire_array[tid]
+            tire_yaw_fail = is_tire & (prog > 0.45) & (prog < 3.05) & (heading_err.abs() > 0.26)
+
+            out_of_lane = out_of_lane | beam_straddle_fail | stone_drop_fail | gap_ground_fail | clearance_sway_fail | tire_yaw_fail
 
             # 完赛时必须保持机身直立、站姿未塌陷且至少双轮着地
             upright_ok = p[:, GRAVITY][:, 2] < self.cfg.termination.goal_min_upright_gravity_z

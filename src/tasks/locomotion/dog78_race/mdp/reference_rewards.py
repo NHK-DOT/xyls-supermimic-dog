@@ -51,11 +51,13 @@ def compute_reward_terms(
     grav_b = p_next[:, GRAVITY]
     cmd = state.command
 
-    # 1. 线速度与偏航角速度跟踪（宽窄双高斯确保高速段也有平滑减速梯度）
+    # 1. 紧凑速度与偏航跟踪（聚焦低高速差并配合转弯限速，消除追求飙车倾向）
     lin_err = (cmd[:, :2] - lin_b[:, :2]).square().sum(dim=-1)
-    tracking_lin_vel = 0.5 * torch.exp(-lin_err / cfg.reward.tracking_sigma) + 0.5 * torch.exp(-lin_err / 4.0)
+    tracking_lin_vel = 0.75 * torch.exp(-lin_err / 0.08) + 0.25 * torch.exp(-lin_err / 0.50)
     ang_err = (cmd[:, 2] - ang_b[:, 2]).square()
-    tracking_ang_vel = torch.exp(-ang_err / cfg.reward.tracking_sigma)
+    tracking_ang_vel = torch.exp(-ang_err / 0.15)
+    turn_intensity = (cmd[:, 2].abs() / 0.40).clamp(0.0, 1.0)
+    lin_acc_sq = ((lin_b - state.physical[:, LIN_BODY]) / max(dt, 1e-6)).square().sum(dim=-1).clamp_max(80.0)
 
     # 2. 限高与地形起伏感知门控（仅在机身前后±0.34m真实接近限高栏时触发屈身，入场前与出场后保持自然站高）
     support_z = surface.height(p_next[:, BASE_POS][:, :2])
@@ -66,7 +68,7 @@ def compute_reward_terms(
     yaw = p_next[:, YAW]
     fwd = torch.stack((torch.cos(yaw), torch.sin(yaw)), dim=-1)
     base_xy_next = p_next[:, BASE_POS][:, :2]
-    offsets = (-0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25, 0.35, 0.45, 0.55)
+    offsets = (-0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65)
     clearance_local = surface.clearance(base_xy_next + offsets[0] * fwd)
     for off in offsets[1:]:
         clearance_local = torch.minimum(clearance_local, surface.clearance(base_xy_next + off * fwd))
@@ -84,6 +86,7 @@ def compute_reward_terms(
         stone_ground = zeros
         stand_stall = zeros
         gap_jump = zeros
+        in_gap_air = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         in_gap_jump_window = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         in_gap_turn_window = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         in_wall_climb_win = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
@@ -91,12 +94,16 @@ def compute_reward_terms(
         in_stones_gap_step = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         on_stones_span = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         in_tire_climb = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
+        is_clearance = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         is_beam_step = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         is_beam = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         on_beam_span = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         beam_hip_window = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         beam_step_up = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         is_stones = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
+        heading_err = torch.zeros_like(tracking_lin_vel)
+        clr_straight_win = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
+        clr_recover = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         eff_support_z = support_z
         lift_track_mask = zeros
     else:
@@ -117,15 +124,17 @@ def compute_reward_terms(
         is_tire = track_map.is_tire_array[tid]
         slow_track = is_stones | is_tire
         raw_prog_vel = (prog_next - prog_prev) / max(dt, 1e-6)
-        turn_mask = track_map.is_gap_assembly[tid] & (prog_next > 1.55) & (prog_next < 2.22)
+        turn_align_need = (heading_err.abs() > 0.16) | (lane_dist.abs() > 0.10)
+        turn_mask = track_map.is_gap_assembly[tid] & (prog_next > 1.55) & (prog_next < 2.22) & turn_align_need
         gate_den = torch.maximum(0.55 * target_speed, torch.full_like(target_speed, 0.06))
         forward_gate = torch.where(
             turn_mask,
             torch.ones_like(raw_prog_vel),
             (raw_prog_vel.clamp_min(0.0) / gate_den).clamp(0.0, 1.0),
         )
-        tracking_lin_vel = tracking_lin_vel * forward_gate * torch.where(is_tire | is_stones, 1.5, 1.0)
+        tracking_lin_vel = tracking_lin_vel * forward_gate
         tracking_ang_vel = tracking_ang_vel * forward_gate
+        turn_intensity = torch.maximum(turn_intensity, (heading_err.abs() / 0.35).clamp(0.0, 1.0))
         beam_move_gate = (raw_prog_vel / 0.15).clamp(0.0, 1.0)
         is_beam = track_map.is_balance_beam[tid]
         beam_hip_window = is_beam & (prog_next < 3.70)
@@ -188,7 +197,9 @@ def compute_reward_terms(
         over_stone_gap = feet_sup_h < 0.165
         in_stones_gap_step = on_stones_span & over_stone_gap.any(dim=-1)
         stone_drop_frac = ((feet_z_rel < cfg.termination.stone_min_foot_z_m) & foot_touch).float().mean(dim=-1)
-        stone_ground = torch.where(on_stones_span, stone_drop_frac, torch.zeros_like(stone_drop_frac))
+        # 梅花桩保持至少2-3只脚踏稳，减少全空飞越
+        low_support_stones = (2.0 - foot_touch.float().sum(dim=-1)).clamp_min(0.0)
+        stone_ground = torch.where(on_stones_span, stone_drop_frac + 0.25 * low_support_stones, torch.zeros_like(stone_drop_frac))
         front_stones_up = ((feet_z_rel[:, :2] - 0.17) / 0.08).clamp(0.0, 1.0).mean(dim=-1)
         rear_stones_up = ((feet_z_rel[:, 2:] - 0.17) / 0.08).clamp(0.0, 1.0).mean(dim=-1)
         stones_stepup = torch.where(in_stones_entry, 0.75 * front_stones_up + 0.75 * rear_stones_up, zeros) + torch.where(
@@ -197,10 +208,15 @@ def compute_reward_terms(
             zeros,
         )
         # 梅花桩与进出平台顶面统一为0.20m，避免过桩缝隙时参考支撑高度突然掉回0导致塌腰
+        is_pit = track_map.is_brick_bark_pit[tid]
         eff_support_z = torch.where(
             is_stones & (prog_next > 0.60) & (prog_next < 4.10),
             torch.maximum(support_z, torch.full_like(support_z, 0.20)),
-            support_z,
+            torch.where(
+                is_pit,
+                torch.minimum(support_z, feet_sup_h.mean(dim=-1) + 0.04),
+                support_z,
+            ),
         )
 
         # 跳沟壑：先在黄台摆正身体对准绿台(±8°, <10cm)后再起跳；非摆正起跳零奖并施加显式惩罚，严禁碰沟壑白地面
@@ -226,9 +242,10 @@ def compute_reward_terms(
             + 0.25 * air_frac,
             zeros,
         )
+        turn_move_gate = torch.where(turn_align_need, torch.ones_like(raw_prog_vel), (raw_prog_vel.clamp_min(0.0) / 0.25).clamp(0.0, 1.0))
         turn_align_bonus = torch.where(
             in_gap_turn_window,
-            0.55 * torch.exp(-(heading_err / 0.12).square()) * torch.exp(-(lane_dist / 0.08).square()) * (1.0 - air_frac),
+            0.55 * torch.exp(-(heading_err / 0.12).square()) * torch.exp(-(lane_dist / 0.08).square()) * (1.0 - air_frac) * turn_move_gate,
             zeros,
         )
 
@@ -256,48 +273,51 @@ def compute_reward_terms(
             + stones_stepup
         )
 
-        # 推进奖励按目标速度温和封顶；梅花桩与轮胎阵严格控速在目标速度(1/2原速)附近
-        prog_cap = target_speed + torch.where(
-            in_gap_jump_window | in_wall_climb_win,
-            0.45,
-            torch.where(slow_track, 0.03, 0.08),
-        )
+        # 推进奖励严格以目标速度封顶；彻底压制全地形飙车与沟壑飞跃惯性
+        prog_cap = target_speed + torch.where(in_gap_air | in_wall_climb_win, 0.45, 0.0)
         progress = torch.minimum(raw_prog_vel, prog_cap).clamp(-0.5, 1.2)
-        progress = torch.where(is_beam, progress * 2.2, progress)
+        progress = torch.where(is_gap & (raw_prog_vel > 0.0), progress * 1.6, progress)
         overspeed_thresh = target_speed + torch.where(
-            in_gap_jump_window,
-            0.75,
-            torch.where(in_wall_climb_win, 0.65, torch.where(is_tire, 0.04, torch.where(is_stones, 0.07, 0.14))),
+            in_gap_air,
+            0.55,
+            torch.where(in_wall_climb_win, 0.55, 0.05),
         )
-        overspeed_raw = (lin_b[:, 0] - overspeed_thresh).clamp(0.0, 4.5)
-        overspeed = torch.where(
-            is_tire,
-            overspeed_raw * 3.5 + (raw_prog_vel - overspeed_thresh).clamp(0.0, 4.5) * 2.5,
-            torch.where(is_stones, overspeed_raw * 2.0 + (raw_prog_vel - overspeed_thresh).clamp(0.0, 4.5) * 1.5, overspeed_raw),
-        )
+        overspeed = (lin_b[:, 0] - overspeed_thresh).clamp(0.0, 4.5) + 0.8 * (raw_prog_vel - overspeed_thresh).clamp(0.0, 4.5)
 
         upright_ok = grav_b[:, 2] < cfg.termination.goal_min_upright_gravity_z
         height_ok = base_h >= cfg.termination.goal_min_base_height_m
         feet_ok = (p_next[:, FOOT_CONTACT] > 0.0).sum(dim=-1) >= cfg.termination.goal_min_foot_contacts
         goal_bonus = (raw_goal & upright_ok & height_ok & feet_ok & (failure < 0.5)).float()
-        goal_bonus = torch.where(is_beam, goal_bonus * 3.5, goal_bonus)
+        goal_bonus = torch.where(is_beam, goal_bonus * 1.6, goal_bonus)
+        is_clearance = track_map.is_clearance_frame[tid]
+        clr_straight_win = is_clearance & (prog_next > 0.35) & (prog_next < 2.05)
+        clr_recover = (~under_overhang) & is_clearance & (prog_next > 1.65)
         lane_deviation = torch.where(
             is_beam,
             lane_dist.square() * 30.0 + 1.0 * lane_dist.abs(),
-            torch.where(is_gap & (prog_next > 1.55) & (prog_next < 2.95), lane_dist.square() * 4.0, lane_dist.square()),
+            torch.where(
+                clr_straight_win,
+                lane_dist.square() * 12.0 + heading_err.square() * 10.0 + lin_b[:, 1].square() * 4.0,
+                torch.where(
+                    is_tire,
+                    lane_dist.square() * 10.0 + heading_err.square() * 8.0,
+                    torch.where(is_gap & (prog_next > 1.55) & (prog_next < 2.95), lane_dist.square() * 4.0, lane_dist.square()),
+                ),
+            ),
         )
         min_prog_stall = torch.minimum(torch.full_like(target_speed, 0.11), 0.42 * target_speed)
         stall_ref = torch.minimum(torch.full_like(target_speed, 0.14), 0.55 * target_speed)
-        wall_stall = (~raw_goal) & (~in_gap_turn_window) & (raw_prog_vel < min_prog_stall)
+        wall_stall = (~raw_goal) & (~(in_gap_turn_window & turn_align_need)) & (raw_prog_vel < min_prog_stall)
         backward_pen = (-raw_prog_vel).clamp(0.0, 2.0) * 6.0 + (-lin_b[:, 0]).clamp(0.0, 2.0) * 4.0
         stand_stall = (((stall_ref - raw_prog_vel).clamp(0.0, 0.35) / stall_ref.clamp_min(0.04)) + backward_pen) * (1.0 - goal_bonus)
         stand_stall = torch.where(wall_stall, stand_stall + 2.5, stand_stall)
         tracking_lin_vel = torch.where(wall_stall, zeros, tracking_lin_vel)
         tracking_ang_vel = torch.where(wall_stall, zeros, tracking_ang_vel)
-        # 限高栏不设悬崖重罚：只要在横梁下屈身通过且向前推进就给奖励，避免策略在进杆前(0.5m)刹车逃避突变罚分
+        # 限高栏不设悬崖重罚：在横梁下屈身且保持正面直线通过给正奖，防止进杆前刹车或左右摇晃
+        straight_clr_ok = torch.exp(-(heading_err / 0.07).square()) * torch.exp(-(lane_dist / 0.06).square())
         clearance_pass = torch.where(
-            under_overhang & (base_h <= clearance_local - 0.125) & (raw_prog_vel > 0.18),
-            torch.full_like(tracking_lin_vel, 0.8),
+            under_overhang & (base_h <= clearance_local - 0.125) & (raw_prog_vel > 0.16),
+            0.9 * straight_clr_ok,
             zeros,
         )
         gap_jump = gap_jump + clearance_pass
@@ -307,12 +327,18 @@ def compute_reward_terms(
 
     # 4. 全地形稳态姿态与相对高度跟踪（梅花桩保持约0.54m总高，限高段仅下方屈身，跳台转弯段抑制提前乱跳）
     base_h_eff = p_next[:, BASE_POS][:, 2] - eff_support_z
-    lin_vel_z = torch.where(
-        in_gap_jump_window,
+    lin_vel_z_base = torch.where(
+        in_gap_air,
         torch.zeros_like(lin_b[:, 2]),
         torch.where(in_gap_turn_window, 3.0 * lin_b[:, 2].square(), lin_b[:, 2].square()),
     )
-    ang_vel_xy = ang_b[:, :2].square().sum(dim=-1)
+    turn_surge_pen = turn_intensity * (
+        (lin_b[:, :2].norm(dim=-1) - 0.30).clamp_min(0.0).square() * 6.0
+        + (ang_b[:, 2].abs() - 0.65).clamp_min(0.0).square() * 3.0
+    )
+    lin_acc_scale = torch.where(in_gap_jump_window, torch.full_like(lin_acc_sq, 0.20), torch.ones_like(lin_acc_sq))
+    lin_vel_z = lin_vel_z_base + 0.045 * (1.0 + 2.0 * turn_intensity) * lin_acc_scale * lin_acc_sq + turn_surge_pen
+    ang_vel_xy = ang_b[:, :2].square().sum(dim=-1) + torch.where(clr_straight_win, 4.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
     tilt_sq = grav_b[:, :2].square().sum(dim=-1)
     roll_heavy_sq = 6.0 * grav_b[:, 1].square() + 0.25 * grav_b[:, 0].square()
     if not track_map.plane:
@@ -336,7 +362,7 @@ def compute_reward_terms(
     )
     base_height = (base_h_eff - target_h).square()
     overhang_over = (base_h_eff - target_h).clamp_min(0.0).square()
-    base_height = torch.where(under_overhang, base_height * 16.0 + overhang_over * 65.0, base_height)
+    base_height = torch.where(under_overhang, base_height * 16.0 + overhang_over * 65.0, torch.where(clr_recover, base_height * 6.0, base_height))
 
     # 5. 放开轮毂自然滚动、取消无效小碎步：仅高起伏障碍才温和鼓励清晰跨步，独木桥强制最大内收对齐
     q_leg = p_next[:, JOINT_POS][:, leg_idx]
@@ -395,8 +421,9 @@ def compute_reward_terms(
     )
     forward_move = (lin_b[:, 0] > move_thresh).float()
     lift_active = forward_move * (~under_overhang).float() * (~on_beam_span).float() * lift_track_mask * (terrain_relief > 0.04).float()
-    # 取消快速关节角速度与反复点地奖励，仅对高起伏障碍中的真实摆动越障脚高给温和引导，根治原地/行进抖脚
-    leg_lift = lift_active * 0.45 * (swing_mask * (foot_clr - 0.025).clamp(0.0, 0.12)).sum(dim=-1) + forward_move * beam_4foot_bonus
+    # 轮胎地形显著奖励高抬腿清晰跨胎；梅花桩与碎砖坑温和抬脚防刮擦
+    tire_lift_mult = torch.where(in_tire_climb, 2.2, 0.55)
+    leg_lift = lift_active * tire_lift_mult * (swing_mask * (foot_clr - 0.030).clamp(0.0, 0.18)).sum(dim=-1) + forward_move * beam_4foot_bonus
 
     # 6. 平滑性、能量与全非足部碰撞惩罚（仅在真正翻高墙/起跳瞬间略微放松至0.60x，轮胎/限高/独木桥/平地保持全额平滑约束）
     prev_action = state.memory[:, LAST_ACTION]

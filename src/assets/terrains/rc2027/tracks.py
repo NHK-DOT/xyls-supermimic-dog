@@ -115,7 +115,7 @@ TRACK_SPECS: dict[str, TrackSpec] = {
         spawn_z_offset=0.0,
         waypoints_xy=((-1.75, 0.0), (0.0, 0.0), (1.75, 0.0)),
         goal_radius=0.35,
-        lane_half_width=0.34,
+        lane_half_width=0.18,
     ),
     "brick_bark_pit": TrackSpec(
         name="brick_bark_pit",
