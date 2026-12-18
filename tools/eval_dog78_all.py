@@ -23,13 +23,13 @@ from src.tasks.locomotion.dog78_race.rl.evaluation import evaluate_policy
 from src.tasks.locomotion.dog78_race.rl.playback import make_playback_env
 
 TRACK_CHECKPOINTS: tuple[tuple[str, str, str, str], ...] = (
-    ("Dog78-Race-BalanceBeam", "01_balance_beam_v4", "*Dog78-Race-BalanceBeam_v4_bb_s7", "model_1500.pt"),
-    ("Dog78-Race-HighWall", "02_high_wall_v4", "*Dog78-Race-HighWall_v4_hw2", "model_1800.pt"),
-    ("Dog78-Race-SteppingStones", "03_stepping_stones_v4", "*Dog78-Race-SteppingStones_v4_ss_from_v3", "model_1400.pt"),
-    ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v4", "*Dog78-Race-ClearanceFrame_v4_cf6", "model_1200.pt"),
-    ("Dog78-Race-GapAssembly", "05_gap_assembly_v4", "*Dog78-Race-GapAssembly_v4_g2", "model_1800.pt"),
-    ("Dog78-Race-TireArray", "06_tire_array_v4", "*Dog78-Race-TireArray_v4_cf_ta2", "model_1600.pt"),
-    ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v4", "*Dog78-Race-BrickBarkPit_v4_g1", "model_1800.pt"),
+    ("Dog78-Race-BalanceBeam", "01_balance_beam_v5", "*_v5_bb", "model_400.pt"),
+    ("Dog78-Race-HighWall", "02_high_wall_v5", "*_v5_hw", "model_1400.pt"),
+    ("Dog78-Race-SteppingStones", "03_stepping_stones_v5", "*_v5_ss4", "model_900.pt"),
+    ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v5", "*_v5_cf", "model_1200.pt"),
+    ("Dog78-Race-GapAssembly", "05_gap_assembly_v5", "*_v5_gap", "model_1500.pt"),
+    ("Dog78-Race-TireArray", "06_tire_array_v5", "*_v5_ta", "model_1400.pt"),
+    ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v5", "*_v5_bbp", "model_1200.pt"),
 )
 
 
@@ -97,11 +97,11 @@ def main() -> None:
     parser.add_argument("--tasks", nargs="+", default=None)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--num-envs", type=int, default=64)
-    parser.add_argument("--seconds", type=float, default=25.0)
+    parser.add_argument("--seconds", type=float, default=40.0)
     parser.add_argument("--skip-eval", action="store_true")
     parser.add_argument("--record-videos", action="store_true")
     parser.add_argument("--checkpoint-root", type=Path, default=Path("checkpoints/dog78_race"))
-    parser.add_argument("--video-length", type=int, default=900)
+    parser.add_argument("--video-length", type=int, default=1800)
     args = parser.parse_args()
 
     curated_root = args.checkpoint_root.resolve()

@@ -48,21 +48,24 @@ class Dog78ControlCfg:
     decimation: int = 4
     leg_action_scale: float = 0.25
     wheel_action_scale: float = 5.0
-    leg_stiffness: float = 60.0
-    leg_damping: float = 1.5
+    leg_stiffness: float = 52.0
+    leg_damping: float = 2.4
+    leg_drive_effort_limit: float = 31.7
     leg_effort_limit: float = 34.4
     wheel_damping: float = 0.5
     wheel_effort_limit: float = 9.0
     soft_joint_pos_limit_factor: float = 0.98
     wheel_vel_governor_enabled: bool = False
+    stones_wheel_governor_enabled: bool = True
     max_body_speed_m_s: float = 0.65
     beam_max_body_speed_m_s: float = 0.48
-    stones_max_body_speed_m_s: float = 0.42
+    stones_max_body_speed_m_s: float = 0.34
+    tire_max_body_speed_m_s: float = 0.32
     gap_jump_max_body_speed_m_s: float = 1.40
     high_wall_climb_max_body_speed_m_s: float = 1.80
     high_wall_flat_max_body_speed_m_s: float = 0.58
     beam_stepup_max_body_speed_m_s: float = 0.60
-    climb_torque_gain: float = 36.0
+    climb_torque_gain: float = 31.7
     overspeed_brake_gain: float = 18.0
 
 
@@ -93,10 +96,10 @@ class Dog78CommandsCfg:
     track_speed_ranges: dict[str, tuple[float, float]] = field(
         default_factory=lambda: {
             "balance_beam": (0.36, 0.48),
-            "stepping_stones": (0.26, 0.36),
+            "stepping_stones": (0.22, 0.30),
             "gap_assembly": (0.46, 0.62),
             "clearance_frame": (0.45, 0.58),
-            "tire_array": (0.48, 0.64),
+            "tire_array": (0.24, 0.32),
             "brick_bark_pit": (0.48, 0.64),
             "high_wall": (0.45, 0.58),
         }
@@ -104,10 +107,10 @@ class Dog78CommandsCfg:
     track_play_speeds: dict[str, float] = field(
         default_factory=lambda: {
             "balance_beam": 0.42,
-            "stepping_stones": 0.31,
+            "stepping_stones": 0.26,
             "gap_assembly": 0.54,
             "clearance_frame": 0.52,
-            "tire_array": 0.56,
+            "tire_array": 0.28,
             "brick_bark_pit": 0.56,
             "high_wall": 0.52,
         }
@@ -185,19 +188,19 @@ class Dog78RewardCfg:
             "stone_ground": -22.0,
             "stand_stall": -2.0,
             "base_contact": -2.5,
-            "lin_vel_z": -1.2,
-            "ang_vel_xy": -0.25,
+            "lin_vel_z": -1.6,
+            "ang_vel_xy": -0.45,
             "orientation": -5.5,
             "base_height": -3.5,
             "hip_splay": -4.0,
             "dof_pos": -1.2,
             "joint_limit": -4.0,
             "wheel_speed": 0.0,
-            "leg_lift": 0.45,
+            "leg_lift": 0.25,
             "gap_jump": 6.0,
-            "action_rate": -0.025,
-            "torques": -5e-4,
-            "dof_acc": -1.5e-6,
+            "action_rate": -0.12,
+            "torques": -1.2e-3,
+            "dof_acc": -5.0e-6,
             "termination": -50.0,
         }
     )
@@ -339,6 +342,10 @@ def make_dog78_race_cfg(
     cfg.terrain.track_name = track_name
     if track_name == "flat":
         cfg.env.episode_length_s = 12.0
+    elif track_name == "stepping_stones":
+        cfg.env.episode_length_s = 28.0
+    elif track_name == "tire_array":
+        cfg.env.episode_length_s = 28.0
     if track_name == "balance_beam":
         if os.environ.get("DOG78_BEAM_SOFT_CURRICULUM") == "1":
             cfg.termination.beam_strict_death = False

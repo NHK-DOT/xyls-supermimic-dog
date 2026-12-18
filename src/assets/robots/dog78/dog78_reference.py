@@ -3,10 +3,14 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import mujoco
-from mjlab.actuator import BuiltinPositionActuatorCfg, BuiltinVelocityActuatorCfg
+import torch
+from mjlab.actuator import BuiltinVelocityActuatorCfg, IdealPdActuator, IdealPdActuatorCfg
+from mjlab.actuator.actuator import ActuatorCmd
+from mjlab.actuator.pd_actuator import pd_torque
 from mjlab.entity import EntityArticulationInfoCfg, EntityCfg
 from mjlab.utils.spec_config import CollisionCfg
 
@@ -71,13 +75,51 @@ def _get_dog78_spec() -> mujoco.MjSpec:
     return spec
 
 
+@dataclass(kw_only=True)
+class AsymmetricPdActuatorCfg(IdealPdActuatorCfg):
+    """非对称驱动/制动PD执行器配置：启动(同向做功)上限31.7 N·m，制动(反向耗散)上限34.4 N·m。"""
+
+    drive_effort_limit: float = 31.7
+
+    def build(self, entity, target_ids: list[int], target_names: list[str]) -> AsymmetricPdActuator:
+        return AsymmetricPdActuator(self, entity, target_ids, target_names)
+
+
+class AsymmetricPdActuator(IdealPdActuator):
+    """按力矩与关节角速度符号区分驱动/制动的PD执行器。"""
+
+    param_names = ("stiffness", "damping", "force_limit", "drive_limit")
+
+    def __init__(self, cfg: AsymmetricPdActuatorCfg, entity, target_ids: list[int], target_names: list[str]) -> None:
+        super().__init__(cfg, entity, target_ids, target_names)
+        self.drive_limit: torch.Tensor | None = None
+
+    def initialize(self, mj_model, model, data, device: str) -> None:
+        super().initialize(mj_model, model, data, device)
+        self.drive_limit = torch.full(
+            (data.nworld, len(self._target_names)),
+            float(self.cfg.drive_effort_limit),
+            dtype=torch.float,
+            device=device,
+        )
+
+    @staticmethod
+    def control_law(params: dict[str, torch.Tensor], cmd: ActuatorCmd) -> torch.Tensor:
+        torque = pd_torque(params["stiffness"], params["damping"], cmd)
+        brake_limit = params["force_limit"]
+        drive_limit = params["drive_limit"]
+        limit = torch.where((torque * cmd.vel) < 0.0, brake_limit, drive_limit)
+        return torch.clamp(torque, -limit, limit)
+
+
 def get_dog78_robot_cfg(cfg=None) -> EntityCfg:
-    """构建78dog 16自由度轮腿机器人EntityCfg。"""
-    leg_stiffness = 60.0 if cfg is None else cfg.control.leg_stiffness
-    leg_damping = 1.5 if cfg is None else cfg.control.leg_damping
-    leg_effort = 34.4 if cfg is None else cfg.control.leg_effort_limit
+    """构建78dog 16自由度轮腿机器人EntityCfg：腿部启动上限31.7 N·m、制动上限34.4 N·m，轮毂9.0 N·m。"""
+    leg_stiffness = 52.0 if cfg is None else cfg.control.leg_stiffness
+    leg_damping = 2.4 if cfg is None else cfg.control.leg_damping
+    brake_effort = 34.4 if cfg is None else float(cfg.control.leg_effort_limit)
+    drive_effort = min(31.7 if cfg is None else float(getattr(cfg.control, "leg_drive_effort_limit", 31.7)), brake_effort)
     wheel_damping = 0.5 if cfg is None else cfg.control.wheel_damping
-    wheel_effort = 9.0 if cfg is None else cfg.control.wheel_effort_limit
+    wheel_effort = min(9.0 if cfg is None else float(cfg.control.wheel_effort_limit), 31.7)
     soft_limit = 0.9 if cfg is None else cfg.control.soft_joint_pos_limit_factor
 
     collision = CollisionCfg(
@@ -90,11 +132,12 @@ def get_dog78_robot_cfg(cfg=None) -> EntityCfg:
         solref=(0.01, 1.0),
         disable_other_geoms=True,
     )
-    leg_actuator = BuiltinPositionActuatorCfg(
+    leg_actuator = AsymmetricPdActuatorCfg(
         target_names_expr=(".*_hip_joint", ".*_thigh_joint", ".*_calf_joint"),
         stiffness=leg_stiffness,
         damping=leg_damping,
-        effort_limit=leg_effort,
+        effort_limit=brake_effort,
+        drive_effort_limit=drive_effort,
     )
     wheel_actuator = BuiltinVelocityActuatorCfg(
         target_names_expr=(".*_wheel_joint",),

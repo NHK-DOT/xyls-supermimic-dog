@@ -13,20 +13,20 @@
 
 ## 一、8 个最佳模型与 7 关严格完成率汇总
 
-> **所有成绩均在 64 并行环境 × 25s（物理域随机化：摩擦 `0.5~1.3`、质心偏移、编码器偏置 `±0.03 rad`、初始位姿扰动）下由 `tools/eval_dog78_all.py` 实测得到；本版（`v4`）已彻底解除轮速硬抑制、压低动作抖动与力矩波动（`action_rate=-0.025`, `torques=-5e-4`, `dof_acc=-1.5e-6`），去除平地小碎步并加入全非足部碰撞惩罚与反蹭步/反原地摇晃防作弊逻辑。**
+> **所有成绩均在 64 并行环境 × 40s（物理域随机化：摩擦 `0.5~1.3`、质心偏移、编码器偏置 `±0.03 rad`、初始位姿扰动）下由 `tools/eval_dog78_all.py` 实测得到；本版（`v5`）新增：腿部非对称力矩硬限（启动 `31.7 N·m` / 制动 `34.4 N·m`、轮毂 `9.0 N·m`）、轮胎单轮减重 `1 kg`（`2.1 -> 1.1 kg`，整机 `-4 kg`）、梅花桩与轮胎阵半速控速 + 强抑抖（取消 `dq_leg_gate` 与轮胎/限高 `climb_relax`、`action_rate=-0.12`、`dof_acc=-5e-6`、`leg_damping=2.4`），以及 `GapAssembly` 严苛摆正跳台与禁触沟壑地面规则。**
 
-| 序号 | 任务 ID | 模型角色 / 赛道 (`v4` 严格实测特征) | 最佳检查点目录 | 64 环境 × 25s 盲测完成率 | 实录跟拍视频 |
+| 序号 | 任务 ID | 模型角色 / 赛道 (`v5` 严格实测特征) | 最佳检查点目录 | 64 环境 × 40s 盲测完成率 | 实录跟拍视频 |
 |---:|---|---|---|---:|---|
-| 00 | `Dog78-Race-Flat` | **平地先验**（无轮速压制自然平滑轮腿步态，`\|dA\|=0.0971`） | [`checkpoints/dog78_race/00_flat_v4/`](checkpoints/dog78_race/00_flat_v4/) (`model_1500.pt`) | `Mean reward=90.72`, `ep_len=600.0`, `failures=0` | — |
-| 01 | `Dog78-Race-BalanceBeam` | **独木桥**（**严苛四轮全在桥内 `\|y\|<=0.200m, z∈[0.148,0.198]`**，四肢居中收拢贴桥中心行进） | [`checkpoints/dog78_race/01_balance_beam_v4/`](checkpoints/dog78_race/01_balance_beam_v4/) (`model_1500.pt`) | **92.5%** (`546 / 590`) | [`01_BalanceBeam.mp4`](videos/dog78_race/01_BalanceBeam.mp4) |
-| 02 | `Dog78-Race-HighWall` | **高墙**（两步翻越 30 cm 竖墙：前腿先上墙、后腿跟进翻过） | [`checkpoints/dog78_race/02_high_wall_v4/`](checkpoints/dog78_race/02_high_wall_v4/) (`model_1800.pt`) | **99.8%** (`831 / 833`) | [`02_HighWall.mp4`](videos/dog78_race/02_HighWall.mp4) |
-| 03 | `Dog78-Race-SteppingStones` | **梅花桩**（慢速控速 `0.26~0.36 m/s`，高位稳姿 `~0.54 m`，单轮零触地） | [`checkpoints/dog78_race/03_stepping_stones_v4/`](checkpoints/dog78_race/03_stepping_stones_v4/) (`model_1400.pt`) | **94.5%** (`190 / 201`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
-| 04 | `Dog78-Race-ClearanceFrame` | **限高门**（门前/门后直立 `~0.34 m` 行走，仅三杆跨距低姿钻杆） | [`checkpoints/dog78_race/04_clearance_frame_v4/`](checkpoints/dog78_race/04_clearance_frame_v4/) (`model_1200.pt`) | **97.7%** (`835 / 855`) | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
-| 05 | `Dog78-Race-GapAssembly` | **缺口跳台**（上斜坡后原地直行转正 90° 再单次干净腾空飞跃 `0.36 m` 缺口） | [`checkpoints/dog78_race/05_gap_assembly_v4/`](checkpoints/dog78_race/05_gap_assembly_v4/) (`model_1800.pt`) | **98.4%** (`252 / 256`) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
-| 06 | `Dog78-Race-TireArray` | **轮胎阵**（平顺跨胎通过，`col=0.087`） | [`checkpoints/dog78_race/06_tire_array_v4/`](checkpoints/dog78_race/06_tire_array_v4/) (`model_1600.pt`) | **96.6%** (`674 / 698`) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
-| 07 | `Dog78-Race-BrickBarkPit` | **碎砖木屑坑**（控速通过松软 3D 碎砖木屑坑道，`vx=0.541 m/s`） | [`checkpoints/dog78_race/07_brick_bark_pit_v4/`](checkpoints/dog78_race/07_brick_bark_pit_v4/) (`model_1800.pt`) | **98.0%** (`193 / 197`) | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
+| 00 | `Dog78-Race-Flat` | **平地先验**（`\|dA\|=0.0346`，极低抖动自然平滑步态） | [`checkpoints/dog78_race/00_flat_v5/`](checkpoints/dog78_race/00_flat_v5/) (`model_1000.pt`) | `vx=0.143`, `\|w\|=6.18`, `fails=0` | — |
+| 01 | `Dog78-Race-BalanceBeam` | **独木桥**（**严苛四轮全在桥内 `\|y\|<=0.200m, z∈[0.148,0.198]`**，四肢靠中收拢过桥） | [`checkpoints/dog78_race/01_balance_beam_v5/`](checkpoints/dog78_race/01_balance_beam_v5/) (`model_400.pt`) | **88.0%** (`993 / 1128`) | [`01_BalanceBeam.mp4`](videos/dog78_race/01_BalanceBeam.mp4) |
+| 02 | `Dog78-Race-HighWall` | **高墙**（`31.7 N·m` 启动限幅 + 减重 `4 kg` 下两步平稳翻越 30 cm 竖墙） | [`checkpoints/dog78_race/02_high_wall_v5/`](checkpoints/dog78_race/02_high_wall_v5/) (`model_1400.pt`) | **98.3%** (`2002 / 2036`) | [`02_HighWall.mp4`](videos/dog78_race/02_HighWall.mp4) |
+| 03 | `Dog78-Race-SteppingStones` | **梅花桩**（梅花桩专属半速限幅，轮速压低至 `\|w\|=4.84 rad/s`、去抖 `\|dA\|=0.1984`） | [`checkpoints/dog78_race/03_stepping_stones_v5/`](checkpoints/dog78_race/03_stepping_stones_v5/) (`model_900.pt`) | **94.6%** (`299 / 316`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
+| 04 | `Dog78-Race-ClearanceFrame` | **限高门**（门外直立行走，三杆跨距区低姿平稳钻杆，`max_gz=-0.968`） | [`checkpoints/dog78_race/04_clearance_frame_v5/`](checkpoints/dog78_race/04_clearance_frame_v5/) (`model_1200.pt`) | **99.2%** (`1779 / 1794`) | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
+| 05 | `Dog78-Race-GapAssembly` | **缺口跳台**（上台摆正至 **均值 `2.3°`** 后单次起跳落于绿楼梯平台，**零触沟壑地面**） | [`checkpoints/dog78_race/05_gap_assembly_v5/`](checkpoints/dog78_race/05_gap_assembly_v5/) (`model_1500.pt`) | **99.8%** (`1294 / 1297`) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
+| 06 | `Dog78-Race-TireArray` | **轮胎阵**（原 1/2 降速稳步跨胎，`vx=0.604 m/s`, `\|dA\|=0.1637` 抖动降 3.4 倍） | [`checkpoints/dog78_race/06_tire_array_v5/`](checkpoints/dog78_race/06_tire_array_v5/) (`model_1400.pt`) | **99.6%** (`503 / 505`) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
+| 07 | `Dog78-Race-BrickBarkPit` | **碎砖木屑坑**（平滑控速通过松软 3D 碎砖木屑坑道） | [`checkpoints/dog78_race/07_brick_bark_pit_v5/`](checkpoints/dog78_race/07_brick_bark_pit_v5/) (`model_1200.pt`) | **95.7%** (`518 / 541`) | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
 
-- **7 条障碍赛道汇总**：`3521 / 3630` 回合通过（综合完成率 **97.0%**，`timeouts = 0`）。
+- **7 条障碍赛道汇总**：`7388 / 7617` 回合通过（综合完成率 **97.0%**，`timeouts = 0`）。
 - 完整架构剖析、物理限位依据、实测步态遥测及独木桥几何分析请参阅 **[`docs/DOG78_RACE_MODELS.md`](docs/DOG78_RACE_MODELS.md)**。
 
 ---
@@ -46,7 +46,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ```bash
 # 一键运行全部 7 关 64 环境严格评测（自动加载 checkpoints/dog78_race/ 下最佳模型）
-.venv/bin/python -B tools/eval_dog78_all.py --device cuda:0 --num-envs 64 --seconds 25.0
+.venv/bin/python -B tools/eval_dog78_all.py --device cuda:0 --num-envs 64 --seconds 40.0
 
 # 为指定赛道离屏录制单趟连贯跟拍视频
 MUJOCO_GL=egl .venv/bin/python -B tools/eval_dog78_all.py \
@@ -54,11 +54,11 @@ MUJOCO_GL=egl .venv/bin/python -B tools/eval_dog78_all.py \
 
 # 交互式实时播放推理（示例：独木桥 / 限高门 / 平地先验）
 .venv/bin/python scripts/play.py Dog78-Race-BalanceBeam \
-  --checkpoint-file checkpoints/dog78_race/01_balance_beam_v4/model_1500.pt --num-envs 1
+  --checkpoint-file checkpoints/dog78_race/01_balance_beam_v5/model_400.pt --num-envs 1
 .venv/bin/python scripts/play.py Dog78-Race-ClearanceFrame \
-  --checkpoint-file checkpoints/dog78_race/04_clearance_frame_v4/model_1200.pt --num-envs 1
+  --checkpoint-file checkpoints/dog78_race/04_clearance_frame_v5/model_1200.pt --num-envs 1
 .venv/bin/python scripts/play.py Dog78-Race-Flat \
-  --checkpoint-file checkpoints/dog78_race/00_flat_v4/model_1500.pt --num-envs 1
+  --checkpoint-file checkpoints/dog78_race/00_flat_v5/model_1000.pt --num-envs 1
 ```
 
 ### 3. 训练代码入口
@@ -66,14 +66,14 @@ MUJOCO_GL=egl .venv/bin/python -B tools/eval_dog78_all.py \
 ```bash
 # 阶段一：训练平地先验模型
 .venv/bin/python -B scripts/train.py Dog78-Race-Flat \
-  --device cuda:0 --num-envs 2048 --max-iterations 1500 --save-interval 500 --run-name v4_scratch
+  --device cuda:0 --num-envs 2048 --max-iterations 1000 --save-interval 500 --run-name v5_flat
 
 # 阶段二：热启动批量训练各切片赛道专项模型
 .venv/bin/python -B tools/train_dog78_tracks.py \
   --tasks Dog78-Race-BalanceBeam Dog78-Race-HighWall Dog78-Race-SteppingStones \
           Dog78-Race-ClearanceFrame Dog78-Race-GapAssembly Dog78-Race-TireArray Dog78-Race-BrickBarkPit \
-  --device cuda:0 --num-envs 2048 --iterations 1800 --save-interval 300 \
-  --checkpoint checkpoints/dog78_race/00_flat_v4/model_1500.pt --tag v4
+  --device cuda:0 --num-envs 2048 --iterations 1500 --save-interval 500 \
+  --checkpoint checkpoints/dog78_race/00_flat_v5/model_1000.pt --tag v5
 ```
 
 ---

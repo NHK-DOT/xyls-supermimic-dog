@@ -319,8 +319,10 @@ class Dog78RaceTaskModel:
         return self.privileged_from_heightmap(state, self.actor_heightmap(state))
 
     def clamp_actions(self, state: TaskState, action: torch.Tensor) -> torch.Tensor:
-        """对轮毂速度指令施加平滑物理限速调速器：保留低速爬墙满扭矩(9Nm)，封死平坡/下坡飙车，仅跳台起跳区放宽助跑。"""
-        if self.track_map.plane or not getattr(self.cfg.control, "wheel_vel_governor_enabled", True):
+        """对轮毂速度指令施加平滑物理限速调速器：默认全局放开真轮；仅梅花桩开启柔和半速轮限(~0.32 m/s)防飙车。"""
+        global_gov = bool(getattr(self.cfg.control, "wheel_vel_governor_enabled", False))
+        stones_gov = bool(getattr(self.cfg.control, "stones_wheel_governor_enabled", False))
+        if self.track_map.plane or (not global_gov and not stones_gov):
             return action
         p = state.physical
         vx = p[:, LIN_BODY][:, 0]
@@ -347,9 +349,10 @@ class Dog78RaceTaskModel:
             torch.full_like(vx, getattr(self.cfg.control, "beam_max_body_speed_m_s", 0.36)),
             v_cap,
         )
+        stones_cap = getattr(self.cfg.control, "stones_max_body_speed_m_s", 0.34)
         v_cap = torch.where(
             is_stones,
-            torch.full_like(vx, getattr(self.cfg.control, "stones_max_body_speed_m_s", 0.62)),
+            torch.where(prog < 1.15, torch.full_like(vx, max(stones_cap, 0.42)), torch.full_like(vx, stones_cap)),
             v_cap,
         )
         v_cap = torch.where(
@@ -385,6 +388,8 @@ class Dog78RaceTaskModel:
         half = 0.5 * (omega_upper - omega_lower).clamp_min(1.0)
         omega_clamped = mid + half * torch.tanh((omega_cmd - mid) / half)
         clamped = torch.cat((action[:, :12], omega_clamped / scale), dim=-1)
+        if not global_gov:
+            return torch.where(is_stones[:, None], clamped, action)
         return torch.where(in_wall_climb[:, None], action, clamped)
 
     def model_input_from_heightmap(
@@ -529,7 +534,11 @@ class Dog78RaceTaskModel:
             on_stones_span = is_stones & (prog > 1.05) & (prog < 3.55)
             stone_drop_fail = on_stones_span & ((feet_z_rel < 0.130) & (p[:, FOOT_FORCE] > 5.0)).any(dim=-1)
 
-            out_of_lane = out_of_lane | beam_straddle_fail | stone_drop_fail
+            is_gap = self.track_map.is_gap_assembly[tid]
+            in_gap_cross = is_gap & (prog > 2.26) & (prog < 3.35)
+            gap_ground_fail = in_gap_cross & ((feet_z_rel < 0.24) & foot_touch).any(dim=-1)
+
+            out_of_lane = out_of_lane | beam_straddle_fail | stone_drop_fail | gap_ground_fail
 
             # 完赛时必须保持机身直立、站姿未塌陷且至少双轮着地
             upright_ok = p[:, GRAVITY][:, 2] < self.cfg.termination.goal_min_upright_gravity_z
