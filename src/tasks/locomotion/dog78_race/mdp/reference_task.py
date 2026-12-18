@@ -318,13 +318,83 @@ class Dog78RaceTaskModel:
     def privileged(self, state: TaskState) -> torch.Tensor:
         return self.privileged_from_heightmap(state, self.actor_heightmap(state))
 
+    def clamp_actions(self, state: TaskState, action: torch.Tensor) -> torch.Tensor:
+        """对轮毂速度指令施加平滑物理限速调速器：保留低速爬墙满扭矩(9Nm)，封死平坡/下坡飙车，仅跳台起跳区放宽助跑。"""
+        if self.track_map.plane or not getattr(self.cfg.control, "wheel_vel_governor_enabled", True):
+            return action
+        p = state.physical
+        vx = p[:, LIN_BODY][:, 0]
+        dq_w = p[:, JOINT_VEL][:, self.wheel_idx]
+        rel_xy = p[:, BASE_POS][:, :2] - state.context[:, CONTEXT_ORIGIN][:, :2]
+        tid = state.context[:, CONTEXT_TRACK_ID].long().clamp(0, self.track_map.num_cols - 1)
+        prog, _, _, _, _, _ = self.track_map.track_metrics(rel_xy, tid)
+
+        is_beam = self.track_map.is_balance_beam[tid]
+        is_stones = self.track_map.is_stepping_stones[tid]
+        is_gap = self.track_map.is_gap_assembly[tid]
+        is_wall = self.track_map.is_high_wall[tid]
+        in_gap_jump = is_gap & (prog > 1.95) & (prog < 2.90)
+        in_wall_climb = is_wall & (prog > 0.72) & (prog < 1.52)
+
+        v_cap = torch.full_like(vx, getattr(self.cfg.control, "max_body_speed_m_s", 0.45))
+        v_cap = torch.where(
+            is_wall,
+            torch.full_like(vx, getattr(self.cfg.control, "high_wall_flat_max_body_speed_m_s", 0.45)),
+            v_cap,
+        )
+        v_cap = torch.where(
+            is_beam,
+            torch.full_like(vx, getattr(self.cfg.control, "beam_max_body_speed_m_s", 0.36)),
+            v_cap,
+        )
+        v_cap = torch.where(
+            is_stones,
+            torch.full_like(vx, getattr(self.cfg.control, "stones_max_body_speed_m_s", 0.62)),
+            v_cap,
+        )
+        v_cap = torch.where(
+            in_gap_jump,
+            torch.full_like(vx, getattr(self.cfg.control, "gap_jump_max_body_speed_m_s", 1.20)),
+            v_cap,
+        )
+        v_cap = torch.where(
+            in_wall_climb,
+            torch.full_like(vx, getattr(self.cfg.control, "high_wall_climb_max_body_speed_m_s", 2.00)),
+            v_cap,
+        )
+        beam_step_window = is_beam & (prog > 0.35) & (prog < 1.50)
+        v_cap = torch.where(
+            beam_step_window,
+            torch.full_like(vx, getattr(self.cfg.control, "beam_stepup_max_body_speed_m_s", 0.70)),
+            v_cap,
+        )
+
+        omega_cap = (v_cap / 0.0704)[:, None]
+        v_eff = torch.maximum(vx[:, None], 0.35 * 0.0704 * dq_w)
+        delta_v = v_cap[:, None] - v_eff
+        pos_headroom = delta_v.clamp(0.0, 0.35)
+        neg_headroom = delta_v.clamp(-0.45, 0.0)
+        climb_gain = float(getattr(self.cfg.control, "climb_torque_gain", 36.0))
+        brake_gain = float(getattr(self.cfg.control, "overspeed_brake_gain", 18.0))
+        omega_upper = (omega_cap + climb_gain * pos_headroom + brake_gain * neg_headroom).clamp_min(1.5)
+        omega_lower = -omega_cap
+
+        scale = float(self.cfg.control.wheel_action_scale)
+        omega_cmd = scale * action[:, 12:16]
+        mid = 0.5 * (omega_upper + omega_lower)
+        half = 0.5 * (omega_upper - omega_lower).clamp_min(1.0)
+        omega_clamped = mid + half * torch.tanh((omega_cmd - mid) / half)
+        clamped = torch.cat((action[:, :12], omega_clamped / scale), dim=-1)
+        return torch.where(in_wall_climb[:, None], action, clamped)
+
     def model_input_from_heightmap(
         self, state: TaskState, action: torch.Tensor, heightmap: torch.Tensor
     ) -> torch.Tensor:
+        eff_action = self.clamp_actions(state, action)
         return torch.cat((
             self.physical_features(state),
             state.command,
-            action,
+            eff_action,
             state.context[:, CONTEXT_PHYSICS],
             heightmap,
         ), dim=-1)  # 42 + 3 + 16 + 20 + 374 = 455
@@ -386,16 +456,15 @@ class Dog78RaceTaskModel:
         p = state.physical
         tipped = p[:, GRAVITY][:, 2] > self.cfg.termination.max_tilt_gravity_z
         sup_z = self.surface.height(p[:, BASE_POS][:, :2])
-        clr_z = self.actor_heightmap(state)[:, 187:].amin(dim=-1)
         yaw = p[:, YAW]
         fwd = torch.stack((torch.cos(yaw), torch.sin(yaw)), dim=-1)
         base_xy = p[:, BASE_POS][:, :2]
-        clr_wake = torch.minimum(
-            self.surface.clearance(base_xy - 0.55 * fwd),
-            self.surface.clearance(base_xy - 0.70 * fwd),
-        )
+        offsets = (-0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75)
+        clr_near = self.surface.clearance(base_xy + offsets[0] * fwd)
+        for off in offsets[1:]:
+            clr_near = torch.minimum(clr_near, self.surface.clearance(base_xy + off * fwd))
         base_h = p[:, BASE_POS][:, 2] - sup_z
-        under_overhang = torch.minimum(clr_z, clr_wake) < self.cfg.termination.overhang_trigger_m
+        under_overhang = clr_near < self.cfg.termination.overhang_trigger_m
         min_h = torch.where(
             under_overhang,
             torch.full_like(base_h, self.cfg.termination.overhang_min_base_height_m),
@@ -413,7 +482,7 @@ class Dog78RaceTaskModel:
             # 高墙攀爬与 GapAssembly 起跳瞬间适度放宽俯仰容忍，其余行走段保持严格平衡
             allow_pitch = (
                 (self.track_map.is_high_wall[tid] & (prog > 0.80) & (prog < 3.60))
-                | (self.track_map.is_gap_assembly[tid] & (prog > 1.95) & (prog < 2.95))
+                | (self.track_map.is_gap_assembly[tid] & (prog > 2.20) & (prog < 2.85))
             )
             tilt_thresh = torch.where(
                 allow_pitch,
@@ -422,19 +491,43 @@ class Dog78RaceTaskModel:
             )
             tipped = p[:, GRAVITY][:, 2] > tilt_thresh
 
-            # 平衡木全四轮须稳行于木桥上（禁止任何轮踩桥外白地或两轮悬空），梅花桩禁止任何足端落地
-            feet_z_rel = p[:, FEET_POS].reshape(-1, 4, 3)[..., 2] - state.context[:, CONTEXT_ORIGIN][:, 2:3]
-            foot_touch = p[:, FOOT_FORCE] > 5.0
+            # 平衡木四足必须同时稳行于0.40m桥面正上方（越出±0.20m、低于桥面或离桥抬高>3.5cm立刻判死），梅花桩禁止任何足端落地
+            feet_xyz_rel = p[:, FEET_POS].reshape(-1, 4, 3) - state.context[:, CONTEXT_ORIGIN][:, None, :]
+            feet_y_rel = feet_xyz_rel[..., 1]
+            feet_z_rel = feet_xyz_rel[..., 2]
+            foot_touch = p[:, FOOT_FORCE] > 3.0
             is_beam = self.track_map.is_balance_beam[tid]
-            on_beam_span = is_beam & (prog > 1.05) & (prog < 3.30)
-            beam_straddle_fail = on_beam_span & (
-                ((feet_z_rel < self.cfg.termination.beam_min_foot_z_m).sum(dim=-1) >= 2)
-                | ((feet_z_rel < 0.115) & foot_touch).any(dim=-1)
-            )
+            max_foot_y = float(getattr(self.cfg.termination, "beam_max_foot_y_m", 0.200))
+            min_foot_z = float(self.cfg.termination.beam_min_foot_z_m)
+            max_foot_z = float(getattr(self.cfg.termination, "beam_max_foot_z_m", 0.198))
+
+            if getattr(self.cfg.termination, "beam_strict_death", True):
+                on_beam_front = is_beam & (prog > 0.95) & (prog <= 1.20)
+                beam_front_fail = on_beam_front & (
+                    (feet_y_rel[:, :2].abs() > max_foot_y + 0.004).any(dim=-1)
+                    | (feet_z_rel[:, :2] < min_foot_z - 0.003).any(dim=-1)
+                    | (feet_z_rel[:, :2] > max_foot_z + 0.015).any(dim=-1)
+                )
+                on_beam_all4 = is_beam & (prog > 1.20) & (prog < 3.35)
+                beam_all4_fail = on_beam_all4 & (
+                    (feet_y_rel.abs() > max_foot_y).any(dim=-1)
+                    | (feet_z_rel < min_foot_z).any(dim=-1)
+                    | (feet_z_rel > max_foot_z).any(dim=-1)
+                )
+                on_beam_rear = is_beam & (prog >= 3.35) & (prog < 3.55)
+                beam_rear_fail = on_beam_rear & (
+                    (feet_y_rel[:, 2:].abs() > max_foot_y + 0.004).any(dim=-1)
+                    | (feet_z_rel[:, 2:] < min_foot_z - 0.003).any(dim=-1)
+                    | (feet_z_rel[:, 2:] > max_foot_z + 0.015).any(dim=-1)
+                )
+                beam_straddle_fail = beam_front_fail | beam_all4_fail | beam_rear_fail
+            else:
+                on_beam_span_soft = is_beam & (prog > 1.15) & (prog < 3.30)
+                beam_straddle_fail = on_beam_span_soft & ((feet_z_rel < 0.115) & foot_touch).any(dim=-1)
 
             is_stones = self.track_map.is_stepping_stones[tid]
             on_stones_span = is_stones & (prog > 1.05) & (prog < 3.55)
-            stone_drop_fail = on_stones_span & ((feet_z_rel < 0.130) & foot_touch).any(dim=-1)
+            stone_drop_fail = on_stones_span & ((feet_z_rel < 0.130) & (p[:, FOOT_FORCE] > 5.0)).any(dim=-1)
 
             out_of_lane = out_of_lane | beam_straddle_fail | stone_drop_fail
 

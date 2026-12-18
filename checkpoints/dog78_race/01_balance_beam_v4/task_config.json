@@ -2,7 +2,7 @@
   "config": {
     "env": {
       "num_envs": 2048,
-      "episode_length_s": 15.0,
+      "episode_length_s": 20.0,
       "num_observations": 53,
       "num_obs_history": 6,
       "num_privileged_obs": 89,
@@ -28,7 +28,17 @@
       "leg_effort_limit": 34.4,
       "wheel_damping": 0.5,
       "wheel_effort_limit": 9.0,
-      "soft_joint_pos_limit_factor": 0.96
+      "soft_joint_pos_limit_factor": 0.98,
+      "wheel_vel_governor_enabled": false,
+      "max_body_speed_m_s": 0.65,
+      "beam_max_body_speed_m_s": 0.48,
+      "stones_max_body_speed_m_s": 0.42,
+      "gap_jump_max_body_speed_m_s": 1.4,
+      "high_wall_climb_max_body_speed_m_s": 1.8,
+      "high_wall_flat_max_body_speed_m_s": 0.58,
+      "beam_stepup_max_body_speed_m_s": 0.6,
+      "climb_torque_gain": 36.0,
+      "overspeed_brake_gain": 18.0
     },
     "init_state": {
       "pos": [
@@ -80,68 +90,68 @@
       ],
       "speed_range": [
         0.45,
-        0.7
+        0.62
       ],
-      "play_speed": 0.55,
+      "play_speed": 0.54,
       "lookahead_m": 0.75,
       "heading_stiffness": 1.8,
       "max_yaw_rate": 1.5,
       "flat_ranges": [
         [
-          -0.65,
-          0.85
+          -0.55,
+          0.75
         ],
         [
-          -0.5,
-          0.5
+          -0.45,
+          0.45
         ],
         [
-          -1.0,
-          1.0
+          -0.9,
+          0.9
         ]
       ],
       "track_speed_ranges": {
         "balance_beam": [
-          0.3,
-          0.42
-        ],
-        "stepping_stones": [
-          0.35,
+          0.36,
           0.48
         ],
+        "stepping_stones": [
+          0.26,
+          0.36
+        ],
         "gap_assembly": [
-          0.4,
-          0.55
-        ],
-        "clearance_frame": [
-          0.38,
-          0.54
-        ],
-        "tire_array": [
-          0.42,
+          0.46,
           0.62
         ],
-        "brick_bark_pit": [
+        "clearance_frame": [
           0.45,
-          0.65
+          0.58
+        ],
+        "tire_array": [
+          0.48,
+          0.64
+        ],
+        "brick_bark_pit": [
+          0.48,
+          0.64
         ],
         "high_wall": [
-          0.48,
-          0.7
+          0.45,
+          0.58
         ]
       },
       "track_play_speeds": {
-        "balance_beam": 0.36,
-        "stepping_stones": 0.42,
-        "gap_assembly": 0.48,
-        "clearance_frame": 0.46,
-        "tire_array": 0.52,
-        "brick_bark_pit": 0.55,
-        "high_wall": 0.6
+        "balance_beam": 0.42,
+        "stepping_stones": 0.31,
+        "gap_assembly": 0.54,
+        "clearance_frame": 0.52,
+        "tire_array": 0.56,
+        "brick_bark_pit": 0.56,
+        "high_wall": 0.52
       }
     },
     "terrain": {
-      "track_name": "gap_assembly",
+      "track_name": "balance_beam",
       "curriculum": false,
       "tile_size": [
         7.0,
@@ -195,36 +205,40 @@
       "goal_min_upright_gravity_z": -0.9,
       "goal_min_base_height_m": 0.17,
       "goal_min_foot_contacts": 2,
-      "beam_min_foot_z_m": 0.135,
+      "beam_strict_death": true,
+      "beam_min_foot_z_m": 0.148,
+      "beam_max_foot_z_m": 0.198,
+      "beam_max_foot_y_m": 0.2,
       "stone_min_foot_z_m": 0.145
     },
     "reward": {
       "base_height_target": 0.34,
+      "beam_base_height_target": 0.525,
       "tracking_sigma": 0.25,
       "scales": {
-        "tracking_lin_vel": 4.0,
-        "tracking_ang_vel": 1.0,
-        "progress": 16.0,
-        "overspeed": -1.0,
-        "goal_bonus": 80.0,
-        "lane_deviation": -1.5,
-        "beam_straddle": -10.0,
+        "tracking_lin_vel": 2.0,
+        "tracking_ang_vel": 0.8,
+        "progress": 14.0,
+        "overspeed": -3.5,
+        "goal_bonus": 60.0,
+        "lane_deviation": -2.0,
+        "beam_straddle": -14.0,
         "stone_ground": -22.0,
-        "stand_stall": -2.5,
-        "base_contact": -3.0,
-        "lin_vel_z": -1.0,
-        "ang_vel_xy": -0.2,
-        "orientation": -5.0,
-        "base_height": -2.5,
-        "hip_splay": -5.0,
+        "stand_stall": -2.0,
+        "base_contact": -2.5,
+        "lin_vel_z": -1.2,
+        "ang_vel_xy": -0.25,
+        "orientation": -5.5,
+        "base_height": -3.5,
+        "hip_splay": -4.0,
         "dof_pos": -1.2,
-        "joint_limit": -15.0,
-        "wheel_speed": -0.35,
-        "leg_lift": 2.2,
-        "gap_jump": 6.5,
-        "action_rate": -0.015,
-        "torques": -0.0001,
-        "dof_acc": -2e-07,
+        "joint_limit": -4.0,
+        "wheel_speed": 0.0,
+        "leg_lift": 0.45,
+        "gap_jump": 6.0,
+        "action_rate": -0.025,
+        "torques": -0.0005,
+        "dof_acc": -1.5e-06,
         "termination": -50.0
       }
     },

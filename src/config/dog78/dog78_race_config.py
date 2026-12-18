@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import os
 
 from agents.supermimic.config import SuperMimicConfig
 from src.assets.robots.dog78 import DOG78_DEFAULT_JOINT_POS, DOG78_INIT_STATE, DOG78_JOINT_NAMES
@@ -18,7 +19,7 @@ class Dog78EnvCfg:
     """环境并行规模与回合时序预算。"""
 
     num_envs: int = 2048
-    episode_length_s: float = 15.0
+    episode_length_s: float = 20.0
     num_observations: int = 53
     num_obs_history: int = 6
     num_privileged_obs: int = 89
@@ -52,7 +53,17 @@ class Dog78ControlCfg:
     leg_effort_limit: float = 34.4
     wheel_damping: float = 0.5
     wheel_effort_limit: float = 9.0
-    soft_joint_pos_limit_factor: float = 0.96
+    soft_joint_pos_limit_factor: float = 0.98
+    wheel_vel_governor_enabled: bool = False
+    max_body_speed_m_s: float = 0.65
+    beam_max_body_speed_m_s: float = 0.48
+    stones_max_body_speed_m_s: float = 0.42
+    gap_jump_max_body_speed_m_s: float = 1.40
+    high_wall_climb_max_body_speed_m_s: float = 1.80
+    high_wall_flat_max_body_speed_m_s: float = 0.58
+    beam_stepup_max_body_speed_m_s: float = 0.60
+    climb_torque_gain: float = 36.0
+    overspeed_brake_gain: float = 18.0
 
 
 @dataclass
@@ -69,36 +80,36 @@ class Dog78CommandsCfg:
     """赛道航点导引速度与平地采样参数。"""
 
     resampling_time: tuple[float, float] = (3.0, 5.0)
-    speed_range: tuple[float, float] = (0.45, 0.70)
-    play_speed: float = 0.55
+    speed_range: tuple[float, float] = (0.45, 0.62)
+    play_speed: float = 0.54
     lookahead_m: float = 0.75
     heading_stiffness: float = 1.8
     max_yaw_rate: float = 1.5
     flat_ranges: tuple[tuple[float, float], tuple[float, float], tuple[float, float]] = (
-        (-0.65, 0.85),
-        (-0.5, 0.5),
-        (-1.0, 1.0),
+        (-0.55, 0.75),
+        (-0.45, 0.45),
+        (-0.9, 0.9),
     )
     track_speed_ranges: dict[str, tuple[float, float]] = field(
         default_factory=lambda: {
-            "balance_beam": (0.30, 0.42),
-            "stepping_stones": (0.35, 0.48),
-            "gap_assembly": (0.40, 0.55),
-            "clearance_frame": (0.38, 0.54),
-            "tire_array": (0.42, 0.62),
-            "brick_bark_pit": (0.45, 0.65),
-            "high_wall": (0.48, 0.70),
+            "balance_beam": (0.36, 0.48),
+            "stepping_stones": (0.26, 0.36),
+            "gap_assembly": (0.46, 0.62),
+            "clearance_frame": (0.45, 0.58),
+            "tire_array": (0.48, 0.64),
+            "brick_bark_pit": (0.48, 0.64),
+            "high_wall": (0.45, 0.58),
         }
     )
     track_play_speeds: dict[str, float] = field(
         default_factory=lambda: {
-            "balance_beam": 0.36,
-            "stepping_stones": 0.42,
-            "gap_assembly": 0.48,
-            "clearance_frame": 0.46,
-            "tire_array": 0.52,
-            "brick_bark_pit": 0.55,
-            "high_wall": 0.60,
+            "balance_beam": 0.42,
+            "stepping_stones": 0.31,
+            "gap_assembly": 0.54,
+            "clearance_frame": 0.52,
+            "tire_array": 0.56,
+            "brick_bark_pit": 0.56,
+            "high_wall": 0.52,
         }
     )
 
@@ -148,7 +159,10 @@ class Dog78TerminationCfg:
     goal_min_upright_gravity_z: float = -0.90
     goal_min_base_height_m: float = 0.17
     goal_min_foot_contacts: int = 2
-    beam_min_foot_z_m: float = 0.120
+    beam_strict_death: bool = True
+    beam_min_foot_z_m: float = 0.148
+    beam_max_foot_z_m: float = 0.198
+    beam_max_foot_y_m: float = 0.200
     stone_min_foot_z_m: float = 0.145
 
 
@@ -157,32 +171,33 @@ class Dog78RewardCfg:
     """SuperMimic赛道通行与轮腿协同自适应正则奖励权重。"""
 
     base_height_target: float = 0.34
+    beam_base_height_target: float = 0.525
     tracking_sigma: float = 0.25
     scales: dict[str, float] = field(
         default_factory=lambda: {
-            "tracking_lin_vel": 4.0,
-            "tracking_ang_vel": 1.0,
-            "progress": 16.0,
-            "overspeed": -1.5,
-            "goal_bonus": 80.0,
-            "lane_deviation": -1.5,
-            "beam_straddle": -6.0,
+            "tracking_lin_vel": 2.0,
+            "tracking_ang_vel": 0.8,
+            "progress": 14.0,
+            "overspeed": -3.5,
+            "goal_bonus": 60.0,
+            "lane_deviation": -2.0,
+            "beam_straddle": -14.0,
             "stone_ground": -22.0,
-            "stand_stall": -2.5,
-            "base_contact": -3.0,
-            "lin_vel_z": -1.0,
-            "ang_vel_xy": -0.20,
-            "orientation": -5.0,
-            "base_height": -2.5,
-            "hip_splay": -5.0,
+            "stand_stall": -2.0,
+            "base_contact": -2.5,
+            "lin_vel_z": -1.2,
+            "ang_vel_xy": -0.25,
+            "orientation": -5.5,
+            "base_height": -3.5,
+            "hip_splay": -4.0,
             "dof_pos": -1.2,
-            "joint_limit": -15.0,
-            "wheel_speed": -0.40,
-            "leg_lift": 2.2,
-            "gap_jump": 6.5,
-            "action_rate": -0.015,
-            "torques": -1e-4,
-            "dof_acc": -2e-7,
+            "joint_limit": -4.0,
+            "wheel_speed": 0.0,
+            "leg_lift": 0.45,
+            "gap_jump": 6.0,
+            "action_rate": -0.025,
+            "torques": -5e-4,
+            "dof_acc": -1.5e-6,
             "termination": -50.0,
         }
     )
@@ -324,6 +339,11 @@ def make_dog78_race_cfg(
     cfg.terrain.track_name = track_name
     if track_name == "flat":
         cfg.env.episode_length_s = 12.0
+    if track_name == "balance_beam":
+        if os.environ.get("DOG78_BEAM_SOFT_CURRICULUM") == "1":
+            cfg.termination.beam_strict_death = False
+        if (env_beam_y := os.environ.get("DOG78_BEAM_MAX_FOOT_Y")):
+            cfg.termination.beam_max_foot_y_m = float(env_beam_y)
     if num_envs is not None:
         cfg.env.num_envs = num_envs
     if max_iterations is not None:

@@ -166,6 +166,12 @@ class RaceTrackMap:
         self.is_high_wall = torch.tensor(
             [t == "high_wall" for t in self.track_names], dtype=torch.bool, device=self.device
         )
+        self.is_tire_array = torch.tensor(
+            [t == "tire_array" for t in self.track_names], dtype=torch.bool, device=self.device
+        )
+        self.is_brick_bark_pit = torch.tensor(
+            [t == "brick_bark_pit" for t in self.track_names], dtype=torch.bool, device=self.device
+        )
         self.size = cfg.terrain.tile_size
         self.origins_np = np.zeros((1, 1, 3), dtype=np.float64)
         self.tile_centers_np = np.zeros((1, 2), dtype=np.float64)

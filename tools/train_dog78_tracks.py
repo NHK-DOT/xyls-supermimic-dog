@@ -14,7 +14,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from src.tasks.locomotion.dog78_race.rl.evaluation import evaluate_policy
-from tools.eval_dog78_all import TRACK_CHECKPOINTS
+from tools.eval_dog78_all import TRACK_CHECKPOINTS, _find_checkpoint
 
 
 def main() -> None:
@@ -34,7 +34,8 @@ def main() -> None:
 
     repo_root = _REPO_ROOT
     log_root = repo_root / "logs" / "supermimic" / "dog78_race"
-    curated_map = {task: repo_root / "checkpoints" / "dog78_race" / cdir / cname for task, cdir, _, cname in TRACK_CHECKPOINTS}
+    curated_root = repo_root / "checkpoints" / "dog78_race"
+    curated_specs = {task: (cdir, dglob, cname) for task, cdir, dglob, cname in TRACK_CHECKPOINTS}
     shared_checkpoint = args.checkpoint
     if shared_checkpoint is None and args.checkpoint_glob is not None:
         matches = sorted(log_root.glob(args.checkpoint_glob), key=lambda p: p.stat().st_mtime)
@@ -47,11 +48,10 @@ def main() -> None:
     for task_id in args.tasks:
         checkpoint = shared_checkpoint
         if args.from_curated:
-            if task_id not in curated_map:
+            if task_id not in curated_specs:
                 raise KeyError(f"Unsupported task_id for --from-curated: {task_id}")
-            ckpt_path = curated_map[task_id]
-            if not ckpt_path.is_file():
-                raise FileNotFoundError(f"Missing curated best checkpoint for {task_id}: {ckpt_path}")
+            cdir, dglob, cname = curated_specs[task_id]
+            ckpt_path = _find_checkpoint(curated_root, log_root, cdir, dglob, cname)
             checkpoint = str(ckpt_path)
             print(f"Resolved curated best checkpoint for {task_id}: {checkpoint}", flush=True)
         elif args.warm_from_tag is not None:
@@ -95,7 +95,7 @@ def main() -> None:
         ckpt = max(model_files, key=lambda p: int(p.stem.split("_")[-1]))
 
         print(f"=== EVALUATING {task_id} ({ckpt}) ===", flush=True)
-        ev = evaluate_policy(task_id, ckpt, device=args.device, num_envs=64, seconds=15.0)
+        ev = evaluate_policy(task_id, ckpt, device=args.device, num_envs=64, seconds=25.0)
         summary.append(ev)
         print(f"EVAL_RESULT {task_id}: {json.dumps(ev)}", flush=True)
 

@@ -21,8 +21,10 @@ def _merge_mapping(defaults: dict, values: dict) -> dict:
 
 
 def apply_settings(target, values: dict, *, replace_mappings: bool = False) -> None:
-    """只覆盖已声明配置字段；字典参数允许局部覆盖和自定义键。"""
+    """只覆盖已声明配置字段；字典参数允许局部覆盖和自定义键，忽略未知新增字段。"""
     for name, value in values.items():
+        if not hasattr(target, name):
+            continue
         current = getattr(target, name)
         if isinstance(value, dict):
             if not isinstance(current, dict):

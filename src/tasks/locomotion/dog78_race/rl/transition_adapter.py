@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import os
 from types import MethodType
 
 import torch
@@ -184,6 +185,29 @@ class Dog78TransitionAdapter:
 
     def _reset_rows(self, ids: torch.Tensor) -> None:
         self.raw_env.reset(env_ids=ids)
+        if os.environ.get("DOG78_BEAM_RSI") == "1" and not self.play and self.cfg.terrain.track_name == "balance_beam":
+            rsi_mask = torch.rand(ids.numel(), device=self.device) < 0.55
+            if rsi_mask.any():
+                rsi_ids = ids[rsi_mask]
+                origins = self.raw_env.scene.env_origins[rsi_ids]
+                root_state = self.robot.data.default_root_state[rsi_ids].clone()
+                root_state[:, 0] = origins[:, 0] + torch.empty(rsi_ids.numel(), device=self.device).uniform_(0.90, 2.25)
+                root_state[:, 1] = origins[:, 1] + torch.empty(rsi_ids.numel(), device=self.device).uniform_(-0.015, 0.015)
+                root_state[:, 2] = origins[:, 2] + 0.675
+                yaw_r = torch.empty(rsi_ids.numel(), device=self.device).uniform_(-0.03, 0.03)
+                root_state[:, 3] = torch.cos(0.5 * yaw_r)
+                root_state[:, 4:6] = 0.0
+                root_state[:, 6] = torch.sin(0.5 * yaw_r)
+                root_state[:, 7:] = 0.0
+                self.robot.write_root_state_to_sim(root_state, env_ids=rsi_ids)
+                beam_q = torch.tensor(
+                    [-0.175, 0.25, -0.58, 0.0, 0.175, 0.25, -0.58, 0.0, -0.175, -0.25, 0.58, 0.0, 0.175, -0.25, 0.58, 0.0],
+                    dtype=root_state.dtype,
+                    device=self.device,
+                ).unsqueeze(0).expand(rsi_ids.numel(), -1)
+                self.robot.write_joint_state_to_sim(beam_q, torch.zeros_like(beam_q), env_ids=rsi_ids)
+                self.raw_env.sim.forward()
+                self.raw_env.scene.update(0.0)
         physical = self.task.read_physical(self.raw_env)
         context = self._context(ids)
         reset_state = self.task.initialize_state(physical[ids], context)
@@ -209,7 +233,8 @@ class Dog78TransitionAdapter:
     def step(self, actions: torch.Tensor) -> EnvStep:
         before = self._state
         versions = self.context_version.clone()
-        _, _, _, raw_truncated, _ = self.raw_env.step(actions)
+        exec_actions = self.task.clamp_actions(before, actions)
+        _, _, _, raw_truncated, _ = self.raw_env.step(exec_actions)
         physical = self.task.read_physical(self.raw_env)
         final = self.task.advance(before, actions, physical)
         if self._play_commands is not None:
