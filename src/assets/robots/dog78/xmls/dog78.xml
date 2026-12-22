@@ -1126,7 +1126,7 @@
             <geom class="visual" type="mesh" mesh="part_665_solid_665" pos="-0.762107 -0.264306 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
             <geom name="FL_calf_collision" class="collision" type="box" pos="-0.01784598 0.139441 0.04060916" size="0.04707895 0.1665968 0.04670948" />
             <body name="FL_wheel" pos="-0.0379253 0.281038 0.0196" quat="1 0 0 0">
-              <inertial pos="6.30175e-06 -4.04086e-06 0.054497" quat="0.111543 0.698182 -0.111438 0.698342" mass="1.1" diaginertia="0.00222594 0.00137935 0.00137887" />
+              <inertial pos="6.30175e-06 -4.04086e-06 0.054497" quat="0.111543 0.698182 -0.111438 0.698342" mass="2.1" diaginertia="0.00424952 0.00263331 0.00263239" />
               <joint name="FL_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
               <geom class="visual" type="mesh" mesh="part_257_surface_shell_257" pos="-0.724182 -0.545344 -0.12619" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
               <geom name="FL_foot_collision" class="collision" type="cylinder" pos="0 0 0.057" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
@@ -1245,7 +1245,7 @@
             <geom class="visual" type="mesh" mesh="part_661_solid_661" pos="-0.762107 -0.262735 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
             <geom name="FR_calf_collision" class="collision" type="box" pos="-0.01896226 0.1405343 -0.02834985" size="0.04596268 0.1655032 0.02075" />
             <body name="FR_wheel" pos="-0.0379254 0.281038 -0.0366" quat="1 0 0 0">
-              <inertial pos="6.3568e-06 -4.02505e-06 -0.0374972" quat="0.118205 0.697228 -0.118307 0.697068" mass="1.1" diaginertia="0.00222604 0.00137939 0.00137895" />
+              <inertial pos="6.3568e-06 -4.02505e-06 -0.0374972" quat="0.118205 0.697228 -0.118307 0.697068" mass="2.1" diaginertia="0.00424972 0.00263338 0.00263255" />
               <joint name="FR_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
               <geom class="visual" type="mesh" mesh="part_399_solid_399" pos="-0.724182 -0.543772 0.339419" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
               <geom name="FR_foot_collision" class="collision" type="cylinder" pos="0 0 -0.04" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
@@ -1329,7 +1329,7 @@
             <geom class="visual" type="mesh" mesh="part_650_solid_650" pos="-0.200402 -0.262735 -0.10659" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
             <geom name="RL_calf_collision" class="collision" type="box" pos="0.01896223 0.1405343 0.02934968" size="0.04596267 0.1655032 0.02025" />
             <body name="RL_wheel" pos="0.0379253 0.281038 0.0366" quat="1 0 0 0">
-              <inertial pos="-6.31746e-06 -4.02652e-06 0.0374972" quat="-0.11824 0.697222 0.118342 0.697062" mass="1.1" diaginertia="0.00222604 0.00137939 0.00137895" />
+              <inertial pos="-6.31746e-06 -4.02652e-06 0.0374972" quat="-0.11824 0.697222 0.118342 0.697062" mass="2.1" diaginertia="0.00424972 0.00263338 0.00263255" />
               <joint name="RL_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
               <geom class="visual" type="mesh" mesh="part_384_solid_384" pos="-0.238327 -0.543772 -0.14319" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
               <geom name="RL_foot_collision" class="collision" type="cylinder" pos="0 0 0.04" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />
@@ -1421,7 +1421,7 @@
             <geom class="visual" type="mesh" mesh="part_655_solid_655" pos="-0.200402 -0.264306 0.302819" quat="0.5 0.5 0.5 -0.5" rgba="0.35 0.39 0.45 1" />
             <geom name="RR_calf_collision" class="collision" type="box" pos="0.01896223 0.1405346 -0.04570934" size="0.04596267 0.1655032 0.04160948" />
             <body name="RR_wheel" pos="0.0379253 0.281038 -0.0196" quat="1 0 0 0">
-              <inertial pos="-6.30129e-06 -4.0414e-06 -0.054497" quat="-0.111615 0.698171 0.111511 0.69833" mass="1.1" diaginertia="0.00222594 0.00137935 0.00137887" />
+              <inertial pos="-6.30129e-06 -4.0414e-06 -0.054497" quat="-0.111615 0.698171 0.111511 0.69833" mass="2.1" diaginertia="0.00424952 0.00263331 0.00263239" />
               <joint name="RR_wheel_joint" pos="0 0 0" axis="0 0 1" actuatorfrcrange="-9 9" armature="0.0005" damping="0.01" />
               <geom class="visual" type="mesh" mesh="part_273_surface_shell_273" pos="-0.238327 -0.545344 0.322419" quat="0.5 0.5 0.5 -0.5" rgba="0.14 0.15 0.17 1" />
               <geom name="RR_foot_collision" class="collision" type="cylinder" pos="0 0 -0.057" size="0.0704 0.0085" friction="1.0 0.005 0.0001" priority="1" />

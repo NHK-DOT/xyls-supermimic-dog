@@ -23,13 +23,13 @@ from src.tasks.locomotion.dog78_race.rl.evaluation import evaluate_policy
 from src.tasks.locomotion.dog78_race.rl.playback import make_playback_env
 
 TRACK_CHECKPOINTS: tuple[tuple[str, str, str, str], ...] = (
-    ("Dog78-Race-BalanceBeam", "01_balance_beam_v6", "*_v6_bb", "model_1200.pt"),
-    ("Dog78-Race-HighWall", "02_high_wall_v5", "*_v5_hw", "model_1400.pt"),
-    ("Dog78-Race-SteppingStones", "03_stepping_stones_v6", "*_v6_ss", "model_1200.pt"),
-    ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v6", "*_v6c_cf", "model_200.pt"),
-    ("Dog78-Race-GapAssembly", "05_gap_assembly_v6", "*_v6b_gap", "model_1400.pt"),
-    ("Dog78-Race-TireArray", "06_tire_array_v6", "*_v6_ta", "model_1050.pt"),
-    ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v6", "*_v6d_bbp", "model_1000.pt"),
+    ("Dog78-Race-BalanceBeam", "01_balance_beam_v7", "*_v7_bb", "model_1200.pt"),
+    ("Dog78-Race-HighWall", "02_high_wall_v7", "*_v7b_hw", "model_750.pt"),
+    ("Dog78-Race-SteppingStones", "03_stepping_stones_v7", "*_v7b_ss", "model_600.pt"),
+    ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v7", "*_v7_cf", "model_250.pt"),
+    ("Dog78-Race-GapAssembly", "05_gap_assembly_v7", "*_v7_gap", "model_1050.pt"),
+    ("Dog78-Race-TireArray", "06_tire_array_v7", "*_v7_ta", "model_1400.pt"),
+    ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v7", "*_v6d_bbp", "model_1000.pt"),
 )
 
 

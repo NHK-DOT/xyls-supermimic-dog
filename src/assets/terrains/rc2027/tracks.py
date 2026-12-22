@@ -329,11 +329,16 @@ class Rc2027SubTerrainCfg(SubTerrainCfg):
                 "pos": tile_p.tolist(),
                 "quat": tile_q.tolist(),
                 "rgba": list(item["rgba"]),
-                "friction": [0.9, 0.005, 0.0001],
+                "friction": [0.8, 0.003, 0.0001] if self.track_name == "tire_array" else [0.9, 0.005, 0.0001],
                 "contype": item["contype"],
                 "conaffinity": item["conaffinity"],
                 "group": item["group"],
             }
+            if self.track_name == "tire_array" and item["contype"] != 0:
+                # 等效165/70R13平放空外胎柔顺接触（参考NHK-DOT/78dog docs/TIRE_165.md: ~10.58 N/mm, 39mm@400N）
+                kwargs["solref"] = [0.032, 0.85]
+                kwargs["solimp"] = [0.45, 0.92, 0.04, 0.5, 2.0]
+                kwargs["priority"] = 2
             if item["type"] == "mesh":
                 kwargs["meshname"] = item["mesh"]
             elif item["size"] is not None:

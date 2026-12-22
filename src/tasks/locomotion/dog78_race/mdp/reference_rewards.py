@@ -101,6 +101,8 @@ def compute_reward_terms(
         beam_hip_window = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         beam_step_up = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         is_stones = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
+        is_wall = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
+        is_pit = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         heading_err = torch.zeros_like(tracking_lin_vel)
         clr_straight_win = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         clr_recover = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
@@ -196,15 +198,18 @@ def compute_reward_terms(
         feet_sup_h = surface.height(p_next[:, FEET_POS].reshape(-1, 4, 3)[..., :2])
         over_stone_gap = feet_sup_h < 0.165
         in_stones_gap_step = on_stones_span & over_stone_gap.any(dim=-1)
-        stone_drop_frac = ((feet_z_rel < cfg.termination.stone_min_foot_z_m) & foot_touch).float().mean(dim=-1)
+        stone_drop_frac = (
+            ((feet_z_rel < cfg.termination.stone_min_foot_z_m) & foot_touch).float()
+            + 0.45 * ((0.165 - feet_z_rel).clamp(0.0, 0.04) / 0.04) * foot_touch.float()
+        ).mean(dim=-1)
         # 梅花桩保持至少2-3只脚踏稳，减少全空飞越
         low_support_stones = (2.0 - foot_touch.float().sum(dim=-1)).clamp_min(0.0)
         stone_ground = torch.where(on_stones_span, stone_drop_frac + 0.25 * low_support_stones, torch.zeros_like(stone_drop_frac))
         front_stones_up = ((feet_z_rel[:, :2] - 0.17) / 0.08).clamp(0.0, 1.0).mean(dim=-1)
         rear_stones_up = ((feet_z_rel[:, 2:] - 0.17) / 0.08).clamp(0.0, 1.0).mean(dim=-1)
-        stones_stepup = torch.where(in_stones_entry, 0.75 * front_stones_up + 0.75 * rear_stones_up, zeros) + torch.where(
+        stones_stepup = torch.where(in_stones_entry, 0.90 * front_stones_up + 0.90 * rear_stones_up, zeros) + torch.where(
             on_stones_span,
-            0.25 * torch.where(over_stone_gap, ((feet_z_rel - 0.22) / 0.10).clamp(0.0, 1.0), torch.zeros_like(feet_z_rel)).sum(dim=-1),
+            0.55 * torch.where(over_stone_gap, ((feet_z_rel - 0.22) / 0.10).clamp(0.0, 1.0), torch.zeros_like(feet_z_rel)).sum(dim=-1),
             zeros,
         )
         # 梅花桩与进出平台顶面统一为0.20m，避免过桩缝隙时参考支撑高度突然掉回0导致塌腰
@@ -299,9 +304,17 @@ def compute_reward_terms(
                 clr_straight_win,
                 lane_dist.square() * 12.0 + heading_err.square() * 10.0 + lin_b[:, 1].square() * 4.0,
                 torch.where(
-                    is_tire,
-                    lane_dist.square() * 10.0 + heading_err.square() * 8.0,
-                    torch.where(is_gap & (prog_next > 1.55) & (prog_next < 2.95), lane_dist.square() * 4.0, lane_dist.square()),
+                    is_wall,
+                    lane_dist.square() * 14.0 + heading_err.square() * 8.0,
+                    torch.where(
+                        is_pit,
+                        lane_dist.square() * 10.0 + heading_err.square() * 6.0,
+                        torch.where(
+                            is_tire,
+                            lane_dist.square() * 10.0 + heading_err.square() * 8.0,
+                            torch.where(is_gap & (prog_next > 1.55) & (prog_next < 2.95), lane_dist.square() * 4.0, lane_dist.square()),
+                        ),
+                    ),
                 ),
             ),
         )
@@ -333,11 +346,19 @@ def compute_reward_terms(
         torch.where(in_gap_turn_window, 3.0 * lin_b[:, 2].square(), lin_b[:, 2].square()),
     )
     turn_surge_pen = turn_intensity * (
-        (lin_b[:, :2].norm(dim=-1) - 0.30).clamp_min(0.0).square() * 6.0
+        (lin_b[:, :2].norm(dim=-1) - 0.18).clamp_min(0.0).square() * 8.0
         + (ang_b[:, 2].abs() - 0.65).clamp_min(0.0).square() * 3.0
     )
+    prev_action = state.memory[:, LAST_ACTION]
+    act_change_raw = (actions - prev_action).norm(dim=-1)
+    act_change_intensity = ((act_change_raw - 0.25) / 0.60).clamp(0.0, 1.0)
+    action_change_surge_pen = torch.where(
+        in_gap_air | in_wall_climb_win,
+        torch.zeros_like(lin_b[:, 0]),
+        act_change_intensity * (lin_b[:, :2].norm(dim=-1) - 0.18).clamp_min(0.0).square() * 8.0,
+    )
     lin_acc_scale = torch.where(in_gap_jump_window, torch.full_like(lin_acc_sq, 0.20), torch.ones_like(lin_acc_sq))
-    lin_vel_z = lin_vel_z_base + 0.045 * (1.0 + 2.0 * turn_intensity) * lin_acc_scale * lin_acc_sq + turn_surge_pen
+    lin_vel_z = lin_vel_z_base + 0.045 * (1.0 + 2.0 * turn_intensity) * lin_acc_scale * lin_acc_sq + turn_surge_pen + action_change_surge_pen
     ang_vel_xy = ang_b[:, :2].square().sum(dim=-1) + torch.where(clr_straight_win, 4.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
     tilt_sq = grav_b[:, :2].square().sum(dim=-1)
     roll_heavy_sq = 6.0 * grav_b[:, 1].square() + 0.25 * grav_b[:, 0].square()
@@ -421,12 +442,11 @@ def compute_reward_terms(
     )
     forward_move = (lin_b[:, 0] > move_thresh).float()
     lift_active = forward_move * (~under_overhang).float() * (~on_beam_span).float() * lift_track_mask * (terrain_relief > 0.04).float()
-    # 轮胎地形显著奖励高抬腿清晰跨胎；梅花桩与碎砖坑温和抬脚防刮擦
-    tire_lift_mult = torch.where(in_tire_climb, 2.2, 0.55)
+    # 轮胎阵与梅花桩保留必要抬腿防持续磕碰/掉桩，其余地形更多依靠轮毂滚爬
+    tire_lift_mult = torch.where(in_tire_climb | on_stones_span, 0.80, 0.25)
     leg_lift = lift_active * tire_lift_mult * (swing_mask * (foot_clr - 0.030).clamp(0.0, 0.18)).sum(dim=-1) + forward_move * beam_4foot_bonus
 
-    # 6. 平滑性、能量与全非足部碰撞惩罚（仅在真正翻高墙/起跳瞬间略微放松至0.60x，轮胎/限高/独木桥/平地保持全额平滑约束）
-    prev_action = state.memory[:, LAST_ACTION]
+    # 6. 平滑性、能量与双通道持续外力磕碰惩罚（机身/髋/腿连续碰障递增 + 足轮冲击突变与过载持续磕碰）
     action_rate_raw = (actions - prev_action).square().sum(dim=-1)
     climb_relax = in_wall_climb_win | in_gap_jump_window | in_stones_gap_step
     action_rate = torch.where(climb_relax, action_rate_raw * 0.60, action_rate_raw)
@@ -434,8 +454,28 @@ def compute_reward_terms(
     dq_next = p_next[:, JOINT_VEL]
     dof_acc = ((dq_next - dq_curr) / max(dt, 1e-6)).square().sum(dim=-1)
     torques = actions.square().sum(dim=-1)
-    bf = p_next[:, BASE_FORCE].squeeze(-1)
-    base_contact = (bf > 25.0).float() + (bf / 250.0).clamp(0.0, 2.0)
+    bf_curr = state.physical[:, BASE_FORCE].squeeze(-1)
+    bf_next = p_next[:, BASE_FORCE].squeeze(-1)
+    body_hit = (bf_next > 20.0).float()
+    body_sustained = ((bf_curr > 20.0) & (bf_next > 20.0)).float()
+    body_contact_pen = body_hit + 2.0 * body_sustained + (bf_next / 200.0).clamp(0.0, 2.5)
+    # 足部/轮子：32.76kg 整机正常站立单轮 ~80N，仅惩罚冲击骤变(>100N/step)及过载持续硬撞(>180N)
+    f_curr = state.physical[:, FOOT_FORCE]
+    f_next = p_next[:, FOOT_FORCE]
+    foot_spike = (((f_next - f_curr).abs() - 100.0) / 100.0).clamp(0.0, 3.0)
+    foot_overload = ((f_next - 180.0) / 100.0).clamp(0.0, 3.0)
+    foot_sustained = ((f_curr > 180.0) & (f_next > 180.0)).float() * foot_overload
+    foot_bump_scale = torch.where(
+        in_wall_climb_win,
+        torch.full_like(bf_next, 0.15),
+        torch.where(
+            is_pit,
+            torch.full_like(bf_next, 0.30),
+            torch.where(on_stones_span, torch.full_like(bf_next, 0.35), torch.ones_like(bf_next)),
+        ),
+    )
+    foot_bump_pen = foot_bump_scale * (0.25 * foot_spike.sum(dim=-1) + 0.35 * (foot_overload + 0.8 * foot_sustained).sum(dim=-1))
+    base_contact = body_contact_pen + foot_bump_pen
 
     return {
         "tracking_lin_vel": tracking_lin_vel,

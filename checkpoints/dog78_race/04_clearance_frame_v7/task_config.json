@@ -1,0 +1,374 @@
+{
+  "config": {
+    "env": {
+      "num_envs": 2048,
+      "episode_length_s": 20.0,
+      "num_observations": 53,
+      "num_obs_history": 6,
+      "num_privileged_obs": 89,
+      "num_actions": 16,
+      "seed": 1
+    },
+    "sim": {
+      "timestep": 0.005,
+      "iterations": 10,
+      "ls_iterations": 20,
+      "ccd_iterations": 50,
+      "solver": "cg",
+      "broadphase": "nxn",
+      "njmax": 450,
+      "nconmax": null
+    },
+    "control": {
+      "decimation": 4,
+      "leg_action_scale": 0.25,
+      "wheel_action_scale": 5.0,
+      "leg_stiffness": 52.0,
+      "leg_damping": 2.4,
+      "leg_drive_effort_limit": 31.7,
+      "leg_effort_limit": 34.4,
+      "wheel_damping": 0.5,
+      "wheel_effort_limit": 9.0,
+      "soft_joint_pos_limit_factor": 0.98,
+      "wheel_vel_governor_enabled": false,
+      "stones_wheel_governor_enabled": true,
+      "pit_wheel_governor_enabled": false,
+      "max_body_speed_m_s": 0.48,
+      "beam_max_body_speed_m_s": 0.42,
+      "stones_max_body_speed_m_s": 0.32,
+      "tire_max_body_speed_m_s": 0.32,
+      "pit_max_body_speed_m_s": 0.35,
+      "gap_jump_max_body_speed_m_s": 1.05,
+      "high_wall_climb_max_body_speed_m_s": 1.8,
+      "high_wall_flat_max_body_speed_m_s": 0.58,
+      "beam_stepup_max_body_speed_m_s": 0.6,
+      "climb_torque_gain": 31.7,
+      "overspeed_brake_gain": 18.0
+    },
+    "init_state": {
+      "pos": [
+        0.0,
+        0.0,
+        0.37612
+      ],
+      "default_joint": {
+        "FL_hip_joint": 0.0,
+        "FL_thigh_joint": 0.94248,
+        "FL_calf_joint": -2.02066,
+        "FL_wheel_joint": 0.0,
+        "FR_hip_joint": 0.0,
+        "FR_thigh_joint": 0.94248,
+        "FR_calf_joint": -2.04906,
+        "FR_wheel_joint": 0.0,
+        "RL_hip_joint": 0.0,
+        "RL_thigh_joint": -0.94248,
+        "RL_calf_joint": 2.04906,
+        "RL_wheel_joint": 0.0,
+        "RR_hip_joint": 0.0,
+        "RR_thigh_joint": -0.94248,
+        "RR_calf_joint": 2.02066,
+        "RR_wheel_joint": 0.0
+      },
+      "joint_names": [
+        "FL_hip_joint",
+        "FL_thigh_joint",
+        "FL_calf_joint",
+        "FL_wheel_joint",
+        "FR_hip_joint",
+        "FR_thigh_joint",
+        "FR_calf_joint",
+        "FR_wheel_joint",
+        "RL_hip_joint",
+        "RL_thigh_joint",
+        "RL_calf_joint",
+        "RL_wheel_joint",
+        "RR_hip_joint",
+        "RR_thigh_joint",
+        "RR_calf_joint",
+        "RR_wheel_joint"
+      ]
+    },
+    "commands": {
+      "resampling_time": [
+        3.0,
+        5.0
+      ],
+      "speed_range": [
+        0.34,
+        0.46
+      ],
+      "play_speed": 0.4,
+      "lookahead_m": 0.75,
+      "heading_stiffness": 1.1,
+      "max_yaw_rate": 0.75,
+      "flat_ranges": [
+        [
+          -0.4,
+          0.5
+        ],
+        [
+          -0.28,
+          0.28
+        ],
+        [
+          -0.65,
+          0.65
+        ]
+      ],
+      "track_speed_ranges": {
+        "balance_beam": [
+          0.34,
+          0.44
+        ],
+        "stepping_stones": [
+          0.24,
+          0.32
+        ],
+        "gap_assembly": [
+          0.34,
+          0.44
+        ],
+        "clearance_frame": [
+          0.34,
+          0.44
+        ],
+        "tire_array": [
+          0.24,
+          0.32
+        ],
+        "brick_bark_pit": [
+          0.28,
+          0.36
+        ],
+        "high_wall": [
+          0.45,
+          0.58
+        ]
+      },
+      "track_play_speeds": {
+        "balance_beam": 0.39,
+        "stepping_stones": 0.28,
+        "gap_assembly": 0.39,
+        "clearance_frame": 0.39,
+        "tire_array": 0.28,
+        "brick_bark_pit": 0.32,
+        "high_wall": 0.52
+      }
+    },
+    "terrain": {
+      "track_name": "clearance_frame",
+      "curriculum": false,
+      "tile_size": [
+        7.0,
+        5.0
+      ],
+      "border_width": 2.0,
+      "scan_size_m": [
+        1.6,
+        1.0
+      ],
+      "scan_resolution_m": 0.1,
+      "scan_forward_offset_m": 0.35,
+      "scan_height_offset_m": 0.34,
+      "field_resolution_m": 0.02,
+      "field_half_margin_m": 2.0,
+      "field_cache_dir": "logs/terrain_cache/dog78_race",
+      "heightmap_size": [
+        17,
+        11
+      ]
+    },
+    "domain_rand": {
+      "friction_range": [
+        0.5,
+        1.3
+      ],
+      "com_displacement_x": [
+        -0.04,
+        0.04
+      ],
+      "com_displacement_y": [
+        -0.03,
+        0.03
+      ],
+      "com_displacement_z": [
+        -0.03,
+        0.03
+      ],
+      "encoder_bias_range": 0.03,
+      "push_interval_s": 0.0,
+      "max_push_vel_xy": 0.0
+    },
+    "termination": {
+      "max_tilt_gravity_z": -0.78,
+      "climb_jump_max_tilt_gravity_z": -0.6,
+      "min_base_height_m": 0.19,
+      "overhang_min_base_height_m": 0.122,
+      "max_base_contact_force_n": 1500.0,
+      "overhang_clear_margin_m": 0.145,
+      "overhang_trigger_m": 0.45,
+      "goal_min_upright_gravity_z": -0.9,
+      "goal_min_base_height_m": 0.17,
+      "goal_min_foot_contacts": 2,
+      "beam_strict_death": true,
+      "beam_min_foot_z_m": 0.148,
+      "beam_max_foot_z_m": 0.198,
+      "beam_max_foot_y_m": 0.2,
+      "stone_min_foot_z_m": 0.145
+    },
+    "reward": {
+      "base_height_target": 0.34,
+      "beam_base_height_target": 0.525,
+      "tracking_sigma": 0.25,
+      "scales": {
+        "tracking_lin_vel": 5.0,
+        "tracking_ang_vel": 1.6,
+        "progress": 2.8,
+        "overspeed": -12.0,
+        "goal_bonus": 30.0,
+        "lane_deviation": -3.5,
+        "beam_straddle": -14.0,
+        "stone_ground": -22.0,
+        "stand_stall": -2.5,
+        "base_contact": -8.0,
+        "lin_vel_z": -1.8,
+        "ang_vel_xy": -0.6,
+        "orientation": -5.5,
+        "base_height": -3.5,
+        "hip_splay": -4.0,
+        "dof_pos": -1.2,
+        "joint_limit": -4.0,
+        "wheel_speed": 0.0,
+        "leg_lift": 0.12,
+        "gap_jump": 6.0,
+        "action_rate": -0.22,
+        "torques": -0.0015,
+        "dof_acc": -1.2e-05,
+        "termination": -50.0
+      }
+    },
+    "noise": {
+      "add_noise": true,
+      "noise_level": 1.0,
+      "ang_vel": 0.2,
+      "gravity": 0.05,
+      "dof_pos": 0.01,
+      "dof_vel": 1.5,
+      "wheel_vel": 1.0
+    },
+    "scales": {
+      "lin_vel": 2.0,
+      "ang_vel": 0.25,
+      "dof_pos": 1.0,
+      "dof_vel": 0.05,
+      "height_measurements": 5.0
+    },
+    "teacher": {
+      "exteroceptive_dropout": 0.05
+    },
+    "runner": {
+      "experiment_name": "dog78_race",
+      "max_iterations": 1000,
+      "save_interval": 250,
+      "eval_interval": 500,
+      "log_interval": 1,
+      "metric_interval": 10,
+      "timing_interval": 1,
+      "detailed_timing": false,
+      "enable_control_updates": true,
+      "cuda_graph": true,
+      "wm_compile": true,
+      "actor_bf16": true,
+      "critic_bf16": true,
+      "wm_bf16": true,
+      "fused_adam": true,
+      "imag_microbatch": 4096,
+      "critic_microbatch": 32768,
+      "replay_history_storage": "frames",
+      "standing_zero_noise": true,
+      "driver": {
+        "frac": 0.0,
+        "expert_frac": 0.0,
+        "fade_iterations": [
+          0,
+          0
+        ],
+        "policy": "",
+        "expert_policy": ""
+      }
+    },
+    "viewer": {
+      "distance": 2.1,
+      "elevation": -20.0,
+      "azimuth": 65.0
+    },
+    "algo": {
+      "replay_capacity": 1000,
+      "collect_steps": 4.0,
+      "warmup_iterations": 0,
+      "wm_rewarmup_iterations": 80,
+      "critic_warmup_iterations": 40,
+      "wm_hidden": [
+        1024,
+        1024,
+        1024
+      ],
+      "wm_window": 8,
+      "wm_batch": 2048,
+      "wm_updates": 5,
+      "imag_batch": 2048,
+      "horizon": 24,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "actor_hidden": [
+        512,
+        256,
+        128
+      ],
+      "critic_hidden": [
+        512,
+        256,
+        128
+      ],
+      "prop_encoder_hidden": [
+        128,
+        64
+      ],
+      "height_encoder_hidden": [
+        64,
+        32
+      ],
+      "prop_latent_dim": 32,
+      "height_latent_dim": 32,
+      "velocity_loss_coef": 1.0,
+      "learning_rate": 0.0004,
+      "actor_lr_scale": 4.0,
+      "actor_optimizer": "adam",
+      "wm_optimizer": "adam",
+      "muon_weight_decay": 0.1,
+      "actor_ramp_iterations": 150,
+      "lr_decay_iterations": 2500,
+      "lr_final_frac": 0.03,
+      "critic_epochs": 5,
+      "critic_minibatches": 4,
+      "grad_clip": 1.0,
+      "grad_clip_element": 0.1,
+      "compile_imagination": true,
+      "compile_backend": "inductor",
+      "action_noise": 0.1,
+      "collect_det_frac": 0.0,
+      "wm_prioritized_frac": 0.25,
+      "wm_archive_frac": 0.25,
+      "archive_size": 50000,
+      "archive_keep_prob": 0.02,
+      "collapse_falls": 3.0,
+      "collapse_interval": 50,
+      "driver_frac": 0.0,
+      "expert_frac": 0.0,
+      "driver_fade": [
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -538,23 +538,27 @@ class Dog78RaceTaskModel:
 
             if getattr(self.cfg.termination, "beam_strict_death", True):
                 on_beam_front = is_beam & (prog > 0.95) & (prog <= 1.20)
-                beam_front_fail = on_beam_front & (
-                    (feet_y_rel[:, :2].abs() > max_foot_y + 0.004).any(dim=-1)
-                    | (feet_z_rel[:, :2] < min_foot_z - 0.003).any(dim=-1)
-                    | (feet_z_rel[:, :2] > max_foot_z + 0.015).any(dim=-1)
-                )
+                front_off = (
+                    (feet_y_rel[:, :2].abs() > max_foot_y + 0.004)
+                    | (feet_z_rel[:, :2] < min_foot_z - 0.003)
+                    | (feet_z_rel[:, :2] > max_foot_z + 0.015)
+                ).sum(dim=-1)
+                beam_front_fail = on_beam_front & (front_off >= 2)
                 on_beam_all4 = is_beam & (prog > 1.20) & (prog < 3.35)
-                beam_all4_fail = on_beam_all4 & (
-                    (feet_y_rel.abs() > max_foot_y).any(dim=-1)
-                    | (feet_z_rel < min_foot_z).any(dim=-1)
-                    | (feet_z_rel > max_foot_z).any(dim=-1)
-                )
+                all4_off = (
+                    (feet_y_rel.abs() > max_foot_y)
+                    | (feet_z_rel < min_foot_z)
+                    | (feet_z_rel > max_foot_z)
+                ).sum(dim=-1)
+                # 独木桥允许任意时刻最多 1 个轮子离桥/落地；≥2 个轮子离桥立刻判死
+                beam_all4_fail = on_beam_all4 & (all4_off >= 2)
                 on_beam_rear = is_beam & (prog >= 3.35) & (prog < 3.55)
-                beam_rear_fail = on_beam_rear & (
-                    (feet_y_rel[:, 2:].abs() > max_foot_y + 0.004).any(dim=-1)
-                    | (feet_z_rel[:, 2:] < min_foot_z - 0.003).any(dim=-1)
-                    | (feet_z_rel[:, 2:] > max_foot_z + 0.015).any(dim=-1)
-                )
+                rear_off = (
+                    (feet_y_rel[:, 2:].abs() > max_foot_y + 0.004)
+                    | (feet_z_rel[:, 2:] < min_foot_z - 0.003)
+                    | (feet_z_rel[:, 2:] > max_foot_z + 0.015)
+                ).sum(dim=-1)
+                beam_rear_fail = on_beam_rear & (rear_off >= 2)
                 beam_straddle_fail = beam_front_fail | beam_all4_fail | beam_rear_fail
             else:
                 on_beam_span_soft = is_beam & (prog > 1.15) & (prog < 3.30)
