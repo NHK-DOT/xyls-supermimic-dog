@@ -102,6 +102,8 @@ class Dog78TransitionAdapter:
             device=self.device,
         )
         self.task.bind_env(self.raw_env)
+        self.task.apply_hm_dr = not self.play
+        self._apply_paired_terrain_dr()
 
         self.foot_geom_id = self.raw_env.sim.mj_model.geom("robot/FL_foot_collision").id
         self.base_body_id = self.raw_env.sim.mj_model.body("robot/base").id
@@ -116,6 +118,69 @@ class Dog78TransitionAdapter:
         self._episode_reward_sums = {
             name: torch.zeros(self.num_envs, device=self.device) for name in self._reward_names
         }
+
+    def _apply_paired_terrain_dr(self) -> None:
+        """训练阶段将每环境轮子摩擦同步映射到障碍/地面碰撞体，并为轮胎阵随机化软接触刚度(solref)。"""
+        if self.play:
+            return
+        sim_model = self.raw_env.sim.model
+        mj_model = self.raw_env.sim.mj_model
+        domain = self.cfg.domain_rand
+        if getattr(domain, "paired_terrain_friction", False):
+            gf = sim_model.geom_friction
+            if gf.ndim == 3 and gf.shape[0] == self.num_envs:
+                foot_gid = mj_model.geom("robot/FL_foot_collision").id
+                mu = gf[:, foot_gid, 0]
+                f_lo, f_hi = domain.friction_range
+                scale = (mu / 0.85).clamp(0.15, 2.5)
+                for gid in range(mj_model.ngeom):
+                    if mj_model.geom_contype[gid] == 0 and mj_model.geom_conaffinity[gid] == 0:
+                        continue
+                    gname = mj_model.geom(gid).name or ""
+                    if "foot" in gname or "wheel" in gname:
+                        continue
+                    nom = float(mj_model.geom_friction[gid, 0])
+                    gf[:, gid, 0] = (nom * scale).clamp(f_lo * 0.8, max(f_hi * 1.2, 2.4))
+        if self.cfg.terrain.track_name in ("tire_array", "all") and hasattr(sim_model, "geom_solref"):
+            s_lo, s_hi = getattr(domain, "tire_solref_range", (0.022, 0.045))
+            if hasattr(self.raw_env.sim, "expand_model_fields"):
+                try:
+                    self.raw_env.sim.expand_model_fields(["geom_solref"])
+                except Exception:
+                    pass
+            sr = sim_model.geom_solref
+            if sr.ndim == 3 and sr.shape[0] == self.num_envs:
+                tire_gids = [
+                    gid for gid in range(mj_model.ngeom)
+                    if (mj_model.geom_contype[gid] != 0 or mj_model.geom_conaffinity[gid] != 0)
+                    and "robot/" not in (mj_model.geom(gid).name or "")
+                    and mj_model.geom_type[gid] != 0
+                ]
+                self._tire_solref_gids = torch.tensor(tire_gids, dtype=torch.long, device=self.device)
+                if tire_gids:
+                    if sr.stride(0) == 0:
+                        # Fallback if backend keeps geom_solref shared across worlds
+                        val = float(torch.empty((), device=self.device).uniform_(s_lo, s_hi).item())
+                        sr[0, self._tire_solref_gids, 0] = val
+                    else:
+                        vals = torch.empty((self.num_envs, 1), device=self.device).uniform_(s_lo, s_hi)
+                        sr[:, self._tire_solref_gids, 0] = vals
+
+    def _maybe_push_robots(self) -> None:
+        if self.play:
+            return
+        interval_s = float(getattr(self.cfg.domain_rand, "push_interval_s", 0.0))
+        max_push = float(getattr(self.cfg.domain_rand, "max_push_vel_xy", 0.0))
+        if interval_s <= 0.0 or max_push <= 0.0:
+            return
+        prob = min(0.5, float(self.task.dt) / interval_s)
+        mask = torch.rand(self.num_envs, device=self.device) < prob
+        if not mask.any():
+            return
+        base_jnt = self.raw_env.sim.mj_model.body_jntadr[self.base_body_id]
+        dof_adr = self.raw_env.sim.mj_model.jnt_dofadr[base_jnt]
+        dv = torch.empty((int(mask.sum().item()), 2), device=self.device).uniform_(-max_push, max_push)
+        self.raw_env.sim.data.qvel[mask, dof_adr:dof_adr + 2] += dv
 
     @property
     def step_dt(self) -> float:
@@ -185,6 +250,13 @@ class Dog78TransitionAdapter:
 
     def _reset_rows(self, ids: torch.Tensor) -> None:
         self.raw_env.reset(env_ids=ids)
+        self.task.reset_hm_bias(ids)
+        if not self.play and self.cfg.terrain.track_name in ("tire_array", "all") and hasattr(self, "_tire_solref_gids") and self._tire_solref_gids.numel() > 0:
+            sr = getattr(self.raw_env.sim.model, "geom_solref", None)
+            if sr is not None and sr.ndim == 3 and sr.stride(0) != 0 and ids.numel() > 0:
+                s_lo, s_hi = getattr(self.cfg.domain_rand, "tire_solref_range", (0.022, 0.045))
+                vals = torch.empty((ids.numel(), 1), device=self.device).uniform_(s_lo, s_hi)
+                sr[ids[:, None], self._tire_solref_gids[None, :], 0] = vals
         if os.environ.get("DOG78_BEAM_RSI") == "1" and not self.play and self.cfg.terrain.track_name == "balance_beam":
             rsi_mask = torch.rand(ids.numel(), device=self.device) < 0.55
             if rsi_mask.any():
@@ -234,6 +306,7 @@ class Dog78TransitionAdapter:
         before = self._state
         versions = self.context_version.clone()
         exec_actions = self.task.clamp_actions(before, actions)
+        self._maybe_push_robots()
         _, _, _, raw_truncated, _ = self.raw_env.step(exec_actions)
         physical = self.task.read_physical(self.raw_env)
         final = self.task.advance(before, actions, physical)

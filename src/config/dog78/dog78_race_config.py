@@ -139,15 +139,22 @@ class Dog78TerrainCfg:
 
 @dataclass
 class Dog78DomainRandCfg:
-    """物理域随机化范围。"""
+    """物理与感知域随机化范围（WorldModel 友好的宽泛摩擦 0.25–1.80、1.5× 质心/编码器偏置、高度图抗噪、软胎刚度）。"""
 
-    friction_range: tuple[float, float] = (0.5, 1.3)
-    com_displacement_x: tuple[float, float] = (-0.04, 0.04)
-    com_displacement_y: tuple[float, float] = (-0.03, 0.03)
-    com_displacement_z: tuple[float, float] = (-0.03, 0.03)
-    encoder_bias_range: float = 0.03
+    friction_range: tuple[float, float] = (0.25, 1.80)
+    com_displacement_x: tuple[float, float] = (-0.06, 0.06)
+    com_displacement_y: tuple[float, float] = (-0.045, 0.045)
+    com_displacement_z: tuple[float, float] = (-0.045, 0.045)
+    encoder_bias_range: float = 0.045
+    # 注意：SuperMimic 通过可微世界模型反传 Actor 梯度，离散突变速度推扰会破坏马尔可夫转移并引爆 wm_loss；
+    # 因此训练期默认关闭推扰，推扰仅用于离线 DR 压力盲测 (tools/eval_dog78_dr_stress.py)。
     push_interval_s: float = 0.0
     max_push_vel_xy: float = 0.0
+    paired_terrain_friction: bool = True
+    hm_noise_std: float = 0.016
+    hm_bias_range: float = 0.018
+    hm_dropout_prob: float = 0.05
+    tire_solref_range: tuple[float, float] = (0.025, 0.040)
 
 
 @dataclass
@@ -308,17 +315,17 @@ class Dog78RaceCfg:
             replay_capacity=1000,
             collect_steps=4.0,
             warmup_iterations=0,
-            wm_rewarmup_iterations=80,
-            critic_warmup_iterations=40,
-            actor_ramp_iterations=150,
+            wm_rewarmup_iterations=100,
+            critic_warmup_iterations=60,
+            actor_ramp_iterations=200,
             horizon=24,
             wm_window=8,
             wm_batch=2048,
             wm_updates=5,
             imag_batch=2048,
-            learning_rate=4e-4,
-            actor_lr_scale=4.0,
-            lr_decay_iterations=2500,
+            learning_rate=1.5e-4,
+            actor_lr_scale=1.5,
+            lr_decay_iterations=1500,
             archive_size=50000,
             driver_frac=0.0,
             expert_frac=0.0,

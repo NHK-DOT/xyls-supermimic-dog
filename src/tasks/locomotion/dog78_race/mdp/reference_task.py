@@ -117,6 +117,8 @@ class Dog78RaceTaskModel:
         self.raw_env = None
         self._wheel_geom_ids = None
         self._foot_site_ids = None
+        self.apply_hm_dr = False
+        self._hm_bias_env: torch.Tensor | None = None
 
     def configure_collection_compile(self, *, enabled: bool, backend: str) -> None:
         del enabled, backend
@@ -220,13 +222,47 @@ class Dog78RaceTaskModel:
         wy = physical[:, BASE_POS][:, 1:2] + s[:, None] * lx[None, :] + c[:, None] * ly[None, :]
         return torch.stack((wx, wy), dim=-1)  # (B, 187, 2)
 
-    def actor_heightmap(self, state: TaskState) -> torch.Tensor:
+    def clean_heightmap(self, state: TaskState) -> torch.Tensor:
         pts = self._scan_world_points(state.physical)
         sup_h = self.surface.height(pts)
         clr_h = self.surface.clearance(pts)
         base_z = state.physical[:, BASE_POS][:, 2:3]
         ground_hm = (base_z - self.cfg.terrain.scan_height_offset_m - sup_h).clamp(-10.0, 10.0)
         return torch.cat((ground_hm, clr_h.clamp(0.0, 1.0)), dim=-1)
+
+    def reset_hm_bias(self, env_ids: torch.Tensor) -> None:
+        if not self.apply_hm_dr or self.raw_env is None:
+            return
+        b = float(getattr(self.cfg.domain_rand, "hm_bias_range", 0.0))
+        if b <= 0.0:
+            return
+        if self._hm_bias_env is None or self._hm_bias_env.shape[0] != self.raw_env.num_envs:
+            self._hm_bias_env = torch.zeros((self.raw_env.num_envs, 1), dtype=torch.float32, device=self.device)
+        self._hm_bias_env[env_ids] = torch.empty((env_ids.numel(), 1), dtype=torch.float32, device=self.device).uniform_(-b, b)
+
+    def actor_heightmap(self, state: TaskState) -> torch.Tensor:
+        hm = self.clean_heightmap(state)
+        if not self.apply_hm_dr:
+            return hm
+        n_pix = HEIGHTMAP_SINGLE_DIM
+        g = hm[:, :n_pix]
+        c = hm[:, n_pix:]
+        b_range = float(getattr(self.cfg.domain_rand, "hm_bias_range", 0.0))
+        noise_std = float(getattr(self.cfg.domain_rand, "hm_noise_std", 0.0))
+        drop_p = float(getattr(self.cfg.domain_rand, "hm_dropout_prob", 0.0))
+        if b_range > 0.0:
+            if self._hm_bias_env is not None and self._hm_bias_env.shape[0] == hm.shape[0]:
+                bias = self._hm_bias_env
+            else:
+                bias = torch.empty((hm.shape[0], 1), dtype=hm.dtype, device=hm.device).uniform_(-b_range, b_range)
+            g = g + bias
+        if noise_std > 0.0:
+            g = g + torch.randn_like(g) * noise_std
+            c = (c + torch.randn_like(c) * (0.5 * noise_std)).clamp(0.0, 1.0)
+        if drop_p > 0.0:
+            keep = torch.rand_like(g) >= drop_p
+            g = torch.where(keep, g, torch.zeros_like(g))
+        return torch.cat((g.clamp(-10.0, 10.0), c), dim=-1)
 
     def actor_mask(self, state: TaskState) -> torch.Tensor:
         return state.context[:, CONTEXT_EXTEROCEPTIVE_MASK : CONTEXT_EXTEROCEPTIVE_MASK + 1]
@@ -287,6 +323,8 @@ class Dog78RaceTaskModel:
         ), dim=-1)  # 1+3+3+3+12+16+4 = 42
 
     def privileged_from_heightmap(self, state: TaskState, heightmap: torch.Tensor) -> torch.Tensor:
+        if self.apply_hm_dr:
+            heightmap = self.clean_heightmap(state)
         p = state.physical
         feat = self.physical_features(state)
         base_xy = p[:, BASE_POS][:, :2]
@@ -316,7 +354,7 @@ class Dog78RaceTaskModel:
         ), dim=-1)  # 42 + 1 + 1 + 4 + 1 + 4 + 4 + 3 + 20 + 374 + 3 = 457
 
     def privileged(self, state: TaskState) -> torch.Tensor:
-        return self.privileged_from_heightmap(state, self.actor_heightmap(state))
+        return self.privileged_from_heightmap(state, self.clean_heightmap(state))
 
     def clamp_actions(self, state: TaskState, action: torch.Tensor) -> torch.Tensor:
         """对轮毂速度指令施加平滑物理限速调速器：梅花桩与碎砖颗粒坑启用柔和半速轮限(~0.32 m/s)。"""
@@ -403,6 +441,8 @@ class Dog78RaceTaskModel:
     def model_input_from_heightmap(
         self, state: TaskState, action: torch.Tensor, heightmap: torch.Tensor
     ) -> torch.Tensor:
+        if self.apply_hm_dr:
+            heightmap = self.clean_heightmap(state)
         eff_action = self.clamp_actions(state, action)
         return torch.cat((
             self.physical_features(state),
@@ -413,7 +453,7 @@ class Dog78RaceTaskModel:
         ), dim=-1)  # 42 + 3 + 16 + 20 + 374 = 455
 
     def model_input(self, state: TaskState, action: torch.Tensor) -> torch.Tensor:
-        return self.model_input_from_heightmap(state, action, self.actor_heightmap(state))
+        return self.model_input_from_heightmap(state, action, self.clean_heightmap(state))
 
     def supervised_model_input(
         self, state: TaskState, action: torch.Tensor, recorded_current: TaskState
@@ -601,7 +641,7 @@ class Dog78RaceTaskModel:
     def reward_terms(
         self, state: TaskState, action: torch.Tensor, next_state: TaskState, failure: torch.Tensor
     ) -> dict[str, torch.Tensor]:
-        hm = self.actor_heightmap(next_state)
+        hm = self.clean_heightmap(next_state)
         return compute_reward_terms(
             self.cfg,
             state,
