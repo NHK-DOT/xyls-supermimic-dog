@@ -15,10 +15,10 @@
 | `SteppingStones` | `v7` → **`v8`** | `checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt` | `93.2%` → **94.0%** | `6.3%` → **63.2%** | `88.6%` → **95.5%** | `56.6%` → **89.6%** | `38.7%` → **45.5%** | [`03_SteppingStones.mp4`](../videos/dog78_race/03_SteppingStones.mp4) |
 | `ClearanceFrame` | `v7` (保留) | `checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt` | **100.0%** | **100.0%** | **100.0%** | **98.7%** | **99.2%** | [`04_ClearanceFrame.mp4`](../videos/dog78_race/04_ClearanceFrame.mp4) |
 | `GapAssembly` | `v7` → **`v8`** | `checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt` | `100.0%` → **100.0%** | `0.6%` → **33.8%** | `13.1%` → **100.0%** | `99.3%` → **100.0%** | `52.5%` → **64.2%** | [`05_GapAssembly.mp4`](../videos/dog78_race/05_GapAssembly.mp4) |
-| `TireArray` | `v7` → **`v8`** | `checkpoints/dog78_race/06_tire_array_v8/model_250.pt` | `87.6%` → **100.0%** | `0.0%` → **75.8%** | `31.0%` → **92.3%** | `92.1%` → **99.4%** | `46.3%` → **65.8%** | [`06_TireArray.mp4`](../videos/dog78_race/06_TireArray.mp4) |
+| `TireArray` | `v7` → **`v8`** | `checkpoints/dog78_race/06_tire_array_v8/model_500.pt` | `87.6%` → **100.0%** | `0.0%` → **89.9%** | `31.0%` → **96.2%** | `92.1%` → **99.3%** | `46.3%` → **69.0%** | [`06_TireArray.mp4`](../videos/dog78_race/06_TireArray.mp4) |
 | `BrickBarkPit` | `v7` (保留) | `checkpoints/dog78_race/07_brick_bark_pit_v7/model_1000.pt` | **99.0%** | **88.2%** | **88.6%** | **100.0%** | **100.0%** | [`07_BrickBarkPit.mp4`](../videos/dog78_race/07_BrickBarkPit.mp4) |
 
-> **关键均值跃升**：7 关 `low_fric (0.25–0.45)` 均值从 **`25.1%` → `78.0%` (+52.9%)**，`high_fric (1.40–2.20)` 从 **`73.4%` → `96.6%` (+23.2%)**，`terrain_hm_dr` 从 **`92.4%` → `98.2%` (+5.8%)**，`nominal` 从 **`96.9%` → `99.0%` (+2.1%)**，`wide_fric_terrain_dr` 从 **`74.2%` → `77.2%` (+3.0%)**。
+> **关键均值跃升**：7 关 `low_fric (0.25–0.45)` 均值从 **`25.1%` → `79.8%` (+54.7%)**，`high_fric (1.40–2.20)` 从 **`73.4%` → `97.2%` (+23.8%)**，`terrain_hm_dr` 从 **`92.4%` → `98.2%` (+5.8%)**，`nominal` 从 **`96.9%` → `99.0%` (+2.1%)**，`wide_fric_terrain_dr` 从 **`74.2%` → `77.7%` (+3.5%)**。
 
 ---
 
@@ -42,7 +42,7 @@
   - 非足部触碰惩罚（兼顾弹性胎翻沿余量）：`>15 N` 单次 `1.8×`、持续 `2.8×`
   - 重心与平衡奖励：`orientation × 3.0`、`base_height × 2.5`、额外角速度阻尼，并新增正奖励 `tire_balance_bonus`
 - **保留多档轮胎模型按需选用**：
-  - **`06_tire_array_v8/model_250.pt`**（默认，DR 全能王）：`nominal 100.0%`、`low_fric 75.8%`、`high_fric 92.3%`、`hm_dr 99.4%`、`wide_dr 65.8%`；在 **384-DoF 弹性轮胎 `1.5×`** 下 **`9.66 s` 通关**（`20.43 mm`, `max_gz=-0.935`）。
+  - **`06_tire_array_v8/model_500.pt`**（默认，DR 全能王，碰障率较 `model_250.pt` 再减半）：`nominal 100.0%` (`col=0.018`)、`low_fric 89.9%` (`col=0.017`)、`high_fric 96.2%` (`col=0.072`)、`hm_dr 99.3%` (`col=0.019`)、`wide_dr 69.0%` (`col=0.068`)；在 **384-DoF 弹性轮胎 `1.5×`** 下 **`16.76 s` 通关**（`26.73 mm`, `max_gz=-0.843`）。
   - **`06_tire_array_v7/model_1400.pt`**（仓库保留）：软接触 `100.0%`；在 **384-DoF 弹性轮胎 `1.0×`** 下 **`8.34 s` 通关**（`32.75 mm`, `max_gz=-0.923`）。
 - 另：`BalanceBeam` 在 `v7/v8` 下均保持全活帧 4 轮在桥（`±0.18 rad` 髋限位 + `32.760 kg` 原重），实测 `RR_hip_joint` 平均力矩约 `32.17 N·m`（高负载贴限位）。
 
@@ -55,6 +55,6 @@
 .venv/bin/python -B tools/eval_dog78_all.py --device cuda:0 --num-envs 64 --seconds 40.0
 .venv/bin/python -B tools/eval_dog78_dr_stress.py --device cuda:0 --num-envs 64 --seconds 30.0
 MUJOCO_GL=egl .venv/bin/python -B tools/eval_elastic_384dof.py \
-  --checkpoint checkpoints/dog78_race/06_tire_array_v8/model_250.pt \
-  --stiffness 1.5 --damping 1.5 --seconds 20.0
+  --checkpoint checkpoints/dog78_race/06_tire_array_v8/model_500.pt \
+  --stiffness 1.5 --damping 1.5 --seconds 25.0
 ```

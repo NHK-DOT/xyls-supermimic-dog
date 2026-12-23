@@ -23,10 +23,10 @@
 | 03 | `SteppingStones` (`v8`) | `checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt` | **94.0%** (`93.2%`) | **63.2%** (`6.3%`, **10×**) | **95.5%** (`88.6%`, **+6.9%**) | **89.6%** (`56.6%`, **+33.0%**) | **45.5%** (`38.7%`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
 | 04 | `ClearanceFrame` (`v7`) | `checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt` | **100.0%** | **100.0%** | **100.0%** | **98.7%** | **99.2%** | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
 | 05 | `GapAssembly` (`v8`) | `checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt` | **100.0%** (`100.0%`) | **33.8%** (`0.6%`, **56×**) | **100.0%** (`13.1%`, **+86.9%**) | **100.0%** (`99.3%`) | **64.2%** (`52.5%`, **+11.7%**) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
-| 06 | `TireArray` (`v8`) | `checkpoints/dog78_race/06_tire_array_v8/model_250.pt` | **100.0%** (`87.6%`, **+12.4%**) | **75.8%** (`0.0%`, **+75.8%**) | **92.3%** (`31.0%`, **+61.3%**) | **99.4%** (`92.1%`, **+7.3%**) | **65.8%** (`46.3%`, **+19.5%**) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
+| 06 | `TireArray` (`v8`) | `checkpoints/dog78_race/06_tire_array_v8/model_500.pt` | **100.0%** (`87.6%`, **+12.4%**) | **89.9%** (`0.0%`, **+89.9%**) | **96.2%** (`31.0%`, **+65.2%**) | **99.3%** (`92.1%`, **+7.2%**) | **69.0%** (`46.3%`, **+22.7%**) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
 | 07 | `BrickBarkPit` (`v7`) | `checkpoints/dog78_race/07_brick_bark_pit_v7/model_1000.pt` | **99.0%** | **88.2%** | **88.6%** | **100.0%** | **100.0%** | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
 
-> 括号内为改动前 `v7` 同口径盲测成绩；**7 关 `nominal` 平均完成率 `99.0%`、`terrain_hm_dr` 平均 `98.2%`、`high_fric (1.4–2.2)` 平均 `96.6%`、`low_fric (0.25–0.45)` 从 `25.1%` 暴涨至 `78.0%`**。注：`06_tire_array_v8/model_250.pt` 在真实 **384-DoF 弹性轮胎** `1.5×` 刚度阻尼下 `9.66 s` 通关（`max_gz=-0.935`）；若需 `1.0×` 弹性轮胎直通或更低碰障率，仓库内同时保留 [`06_tire_array_v7/model_1400.pt`](checkpoints/dog78_race/06_tire_array_v7/)（`1.0×` `8.34 s` 通关）。
+> 括号内为改动前 `v7` 同口径盲测成绩；**7 关 `nominal` 平均完成率 `99.0%`、`terrain_hm_dr` 平均 `98.2%`、`high_fric (1.4–2.2)` 平均 `97.2%`、`low_fric (0.25–0.45)` 从 `25.1%` 暴涨至 `79.8%`、`wide_fric_terrain_dr` 平均 `77.7%`**。注：`06_tire_array_v8/model_500.pt` 在真实 **384-DoF 弹性轮胎** `1.5×` 刚度阻尼下 `16.76 s` 通关（`26.73 mm`, `max_gz=-0.843`）；若需 `1.0×` 弹性轮胎直通，仓库内同时保留 [`06_tire_array_v7/model_1400.pt`](checkpoints/dog78_race/06_tire_array_v7/)（`1.0×` `8.34 s` 通关）。
 
 完整技术细节、非对称高度图隔离原理、各版对比及复现命令请参阅 **[`docs/DOG78_RACE_MODELS.md`](docs/DOG78_RACE_MODELS.md)**。
 
@@ -47,8 +47,8 @@
 
 # 4) 完整 384-DoF 弹性轮胎闭环验证（tire_array_elastic.xml）
 MUJOCO_GL=egl .venv/bin/python -B tools/eval_elastic_384dof.py \
-  --checkpoint checkpoints/dog78_race/06_tire_array_v8/model_250.pt \
-  --stiffness 1.5 --damping 1.5 --seconds 20.0
+  --checkpoint checkpoints/dog78_race/06_tire_array_v8/model_500.pt \
+  --stiffness 1.5 --damping 1.5 --seconds 25.0
 ```
 
 ---
