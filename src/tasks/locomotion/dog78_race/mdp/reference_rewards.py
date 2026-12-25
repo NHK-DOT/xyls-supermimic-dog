@@ -209,9 +209,18 @@ def compute_reward_terms(
         stone_ground = torch.where(on_stones_span, stone_drop_frac + 0.25 * low_support_stones, torch.zeros_like(stone_drop_frac))
         front_stones_up = ((feet_z_rel[:, :2] - 0.17) / 0.08).clamp(0.0, 1.0).mean(dim=-1)
         rear_stones_up = ((feet_z_rel[:, 2:] - 0.17) / 0.08).clamp(0.0, 1.0).mean(dim=-1)
+        # 梅花桩落桩心奖励：探测四轮四周±5.5cm支撑面是否同在桩顶(>0.165m)，避免踩边缘晃动
+        feet_xy_w = p_next[:, FEET_POS].reshape(-1, 4, 3)[..., :2]
+        probe_d = 0.055
+        p_ok = (feet_sup_h > 0.165).float()
+        for ox, oy in ((probe_d, 0.0), (-probe_d, 0.0), (0.0, probe_d), (0.0, -probe_d)):
+            off_xy = feet_xy_w + torch.tensor([ox, oy], dtype=feet_xy_w.dtype, device=feet_xy_w.device)
+            p_ok = p_ok * (surface.height(off_xy) > 0.165).float()
+        stone_center_frac = (p_ok * foot_touch.float()).sum(dim=-1) / 4.0
         stones_stepup = torch.where(in_stones_entry, 0.90 * front_stones_up + 0.90 * rear_stones_up, zeros) + torch.where(
             on_stones_span,
-            0.55 * torch.where(over_stone_gap, ((feet_z_rel - 0.22) / 0.10).clamp(0.0, 1.0), torch.zeros_like(feet_z_rel)).sum(dim=-1),
+            0.65 * torch.where(over_stone_gap, ((feet_z_rel - 0.22) / 0.10).clamp(0.0, 1.0), torch.zeros_like(feet_z_rel)).sum(dim=-1)
+            + 1.10 * stone_center_frac,
             zeros,
         )
         # 梅花桩与进出平台顶面统一为0.20m，避免过桩缝隙时参考支撑高度突然掉回0导致塌腰
@@ -259,17 +268,23 @@ def compute_reward_terms(
             zeros,
         )
 
-        # 高墙：两步过墙——第一段先抬前腿踏上0.30m墙顶且机身抬头少撞墙；第二段前脚过墙后后腿跟跃跨过
+        # 高墙（蛙跳软引导）：取消单腿交替抬腿，奖励双前轮/双后轮同高落顶 + 四足同步起跳冲量 + 轻柔落地
         is_wall = track_map.is_high_wall[tid]
         in_wall_front = is_wall & (prog_next > 0.45) & (prog_next <= 1.12)
-        in_wall_rear = is_wall & (prog_next > 1.12) & (prog_next < 1.56)
+        in_wall_rear = is_wall & (prog_next > 1.12) & (prog_next < 1.65)
         in_wall_climb_win = in_wall_front | in_wall_rear
-        front_over_wall = ((feet_z_rel[:, :2] - 0.26) / 0.10).clamp(0.0, 1.0).mean(dim=-1)
-        rear_over_wall = ((feet_z_rel[:, 2:] - 0.26) / 0.10).clamp(0.0, 1.0).mean(dim=-1)
-        nose_up = ((-grav_b[:, 0]).clamp(0.0, 0.35) / 0.25)
+        wall_land_win = is_wall & (prog_next > 1.35) & (prog_next < 2.25)
+        wall_front_pair_sync = torch.exp(-((feet_z_rel[:, 0] - feet_z_rel[:, 1]) / 0.045).square())
+        wall_rear_pair_sync = torch.exp(-((feet_z_rel[:, 2] - feet_z_rel[:, 3]) / 0.045).square())
+        wall_all4_sync = wall_front_pair_sync * wall_rear_pair_sync
+        wall_up_impulse = (lin_b[:, 2].clamp(0.0, 1.0) / 0.65) * wall_all4_sync
+        wall_front_top = ((feet_z_rel[:, :2].amin(dim=-1) - 0.24) / 0.08).clamp(0.0, 1.0) * wall_front_pair_sync
+        wall_rear_top = ((feet_z_rel[:, 2:].amin(dim=-1) - 0.24) / 0.08).clamp(0.0, 1.0) * wall_rear_pair_sync
+        wall_soft_land = torch.exp(-lin_b[:, 2].abs() / 0.25) * torch.exp(-grav_b[:, :2].square().sum(dim=-1) / 0.04)
         wall_two_step = (
-            torch.where(in_wall_front, 1.40 * front_over_wall + 0.40 * nose_up, zeros)
-            + torch.where(in_wall_rear, 1.50 * rear_over_wall + 0.40 * front_over_wall, zeros)
+            torch.where(in_wall_front, 1.30 * wall_front_top + 0.90 * wall_up_impulse, zeros)
+            + torch.where(in_wall_rear, 1.30 * wall_rear_top + 0.60 * wall_up_impulse + 0.40 * wall_front_top, zeros)
+            + torch.where(wall_land_win, 0.50 * wall_soft_land, zeros)
         )
 
         # 轮胎阵正奖励：中线居中(<4.5cm)、正对(<6°)、水平(<5.5°)、抬高底盘防骑肚卡死(z≈eff_sup+0.38m)且持续推进
@@ -361,14 +376,18 @@ def compute_reward_terms(
         gap_jump = gap_jump + clearance_pass
         in_tire_climb = track_map.is_tire_array[tid]
         is_beam_step = is_beam & (prog_next < 1.35)
-        lift_track_mask = (is_stones | in_tire_climb | track_map.is_brick_bark_pit[tid] | in_wall_climb_win).float()
+        lift_track_mask = (is_stones | in_tire_climb | track_map.is_brick_bark_pit[tid]).float()
 
     # 4. 全地形稳态姿态与相对高度跟踪（梅花桩保持约0.54m总高，限高段仅下方屈身，跳台转弯段抑制提前乱跳）
     base_h_eff = p_next[:, BASE_POS][:, 2] - eff_support_z
     lin_vel_z_base = torch.where(
         in_gap_air,
         torch.zeros_like(lin_b[:, 2]),
-        torch.where(in_gap_turn_window, 3.0 * lin_b[:, 2].square(), torch.where(is_tire, 2.5 * lin_b[:, 2].square(), lin_b[:, 2].square())),
+        torch.where(
+            in_gap_turn_window,
+            3.0 * lin_b[:, 2].square(),
+            torch.where(is_tire | is_stones, 2.5 * lin_b[:, 2].square(), lin_b[:, 2].square()),
+        ),
     )
     turn_surge_pen = turn_intensity * (
         (lin_b[:, :2].norm(dim=-1) - 0.18).clamp_min(0.0).square() * 8.0
@@ -384,10 +403,13 @@ def compute_reward_terms(
     )
     lin_acc_scale = torch.where(in_gap_jump_window, torch.full_like(lin_acc_sq, 0.20), torch.ones_like(lin_acc_sq))
     lin_vel_z = lin_vel_z_base + 0.045 * (1.0 + 2.0 * turn_intensity) * lin_acc_scale * lin_acc_sq + turn_surge_pen + action_change_surge_pen
+    yaw_acc_sq = ((ang_b[:, 2] - state.physical[:, ANG_BODY][:, 2]) / max(dt, 1e-6)).square().clamp_max(200.0)
     ang_vel_xy = (
         ang_b[:, :2].square().sum(dim=-1)
+        + 0.008 * turn_intensity * yaw_acc_sq
         + torch.where(clr_straight_win, 4.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
         + torch.where(is_tire, 2.5 * ang_b[:, :2].square().sum(dim=-1) + 4.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
+        + torch.where(is_stones, 2.5 * ang_b[:, :2].square().sum(dim=-1), torch.zeros_like(ang_b[:, 2]))
     )
     tilt_sq = grav_b[:, :2].square().sum(dim=-1)
     roll_heavy_sq = 6.0 * grav_b[:, 1].square() + 0.25 * grav_b[:, 0].square()
@@ -395,7 +417,7 @@ def compute_reward_terms(
         orientation = torch.where(
             beam_step_up,
             roll_heavy_sq,
-            torch.where(is_tire, tilt_sq * 5.0, torch.where(is_beam | is_stones, tilt_sq * 2.0, tilt_sq)),
+            torch.where(is_tire | is_stones, tilt_sq * 5.0, torch.where(is_beam, tilt_sq * 2.0, tilt_sq)),
         )
     else:
         orientation = tilt_sq
@@ -472,7 +494,12 @@ def compute_reward_terms(
     joint_limit = (low_viol + high_viol).sum(dim=-1)
 
     dq_wheel = p_next[:, JOINT_VEL][:, wheel_idx]
-    wheel_speed = torch.zeros_like(tracking_lin_vel)
+    # 轮胎阵软锁轮：抑制轮毂自转，引导策略以点足高抬脚一步步跨越胎区（限幅防梯度爆炸）
+    wheel_speed = torch.where(
+        is_tire,
+        dq_wheel.square().clamp_max(64.0).mean(dim=-1) / 16.0,
+        zeros,
+    )
 
     feet_xyz = p_next[:, FEET_POS].reshape(-1, 4, 3)
     sup_feet = surface.height(feet_xyz[..., :2])
@@ -484,17 +511,23 @@ def compute_reward_terms(
     )
     forward_move = (lin_b[:, 0] > move_thresh).float()
     lift_active = forward_move * (~under_overhang).float() * (~on_beam_span).float() * lift_track_mask * (terrain_relief > 0.04).float()
-    # 轮胎阵加强抬腿防轮子陷孔与持续磕碰，梅花桩保留必要抬腿防掉桩，其余地形更多依靠轮毂滚爬
-    tire_lift_mult = torch.where(in_tire_climb, 1.15, torch.where(on_stones_span, 0.80, 0.25))
+    # 仅在轮胎阵与梅花桩显著提高高抬脚奖励（HighWall改蛙跳不奖励单腿抬腿，独木桥/限高框不抬脚）
+    tire_lift_mult = torch.where(in_tire_climb, 1.65, torch.where(on_stones_span, 1.45, 0.25))
     leg_lift = lift_active * tire_lift_mult * (swing_mask * (foot_clr - 0.030).clamp(0.0, 0.18)).sum(dim=-1) + forward_move * beam_4foot_bonus
 
-    # 6. 平滑性、能量与双通道持续外力磕碰惩罚（机身/髋/腿连续碰障递增 + 足轮冲击突变与过载持续磕碰）
-    action_rate_raw = (actions - prev_action).square().sum(dim=-1)
-    climb_relax = in_wall_climb_win | in_gap_jump_window | in_stones_gap_step
-    action_rate = torch.where(climb_relax, action_rate_raw * 0.60, action_rate_raw)
+    # 6. 平滑性、能量与双通道持续外力磕碰惩罚（转弯段腿部动作变化率与加速度加倍平滑，抑制过弯单腿抖动）
+    act_diff = actions - prev_action
+    leg_act_rate = act_diff[:, :12].square().sum(dim=-1)
+    whl_act_rate = act_diff[:, 12:].square().sum(dim=-1)
+    action_rate_raw = leg_act_rate + whl_act_rate
+    climb_relax = (in_wall_climb_win | in_gap_jump_window | in_stones_gap_step) & (turn_intensity < 0.25)
+    turn_smooth_mult = 1.0 + 1.5 * turn_intensity
+    action_rate = torch.where(climb_relax, action_rate_raw * 0.60, turn_smooth_mult * leg_act_rate + whl_act_rate)
     dq_curr = state.physical[:, JOINT_VEL]
     dq_next = p_next[:, JOINT_VEL]
-    dof_acc = ((dq_next - dq_curr) / max(dt, 1e-6)).square().sum(dim=-1)
+    leg_acc_sq = ((dq_next[:, leg_idx] - dq_curr[:, leg_idx]) / max(dt, 1e-6)).square().sum(dim=-1)
+    whl_acc_sq = ((dq_next[:, wheel_idx] - dq_curr[:, wheel_idx]) / max(dt, 1e-6)).square().sum(dim=-1)
+    dof_acc = turn_smooth_mult * leg_acc_sq + whl_acc_sq
     torques = actions.square().sum(dim=-1)
     bf_curr = state.physical[:, BASE_FORCE].squeeze(-1)
     bf_next = p_next[:, BASE_FORCE].squeeze(-1)
@@ -514,11 +547,15 @@ def compute_reward_terms(
     foot_sustained = ((f_curr > 180.0) & (f_next > 180.0)).float() * foot_overload
     foot_bump_scale = torch.where(
         in_wall_climb_win,
-        torch.full_like(bf_next, 0.15),
+        torch.full_like(bf_next, 0.85),
         torch.where(
             is_pit,
-            torch.full_like(bf_next, 0.30),
-            torch.where(on_stones_span, torch.full_like(bf_next, 0.35), torch.ones_like(bf_next)),
+            torch.full_like(bf_next, 0.65),
+            torch.where(
+                on_stones_span,
+                torch.full_like(bf_next, 0.85),
+                torch.where(is_tire, torch.full_like(bf_next, 1.35), torch.ones_like(bf_next)),
+            ),
         ),
     )
     foot_bump_pen = foot_bump_scale * (0.25 * foot_spike.sum(dim=-1) + 0.35 * (foot_overload + 0.8 * foot_sustained).sum(dim=-1))

@@ -32,8 +32,8 @@ from src.tasks.locomotion.dog78_race.rl.playback import make_playback
 
 TRACK_SPECS = (
     ("Dog78-Race-BalanceBeam", "checkpoints/dog78_race/01_balance_beam_v8/model_525.pt"),
-    ("Dog78-Race-HighWall", "checkpoints/dog78_race/02_high_wall_v8/model_600.pt"),
-    ("Dog78-Race-SteppingStones", "checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt"),
+    ("Dog78-Race-HighWall", "checkpoints/dog78_race/02_high_wall_v10/model_900.pt"),
+    ("Dog78-Race-SteppingStones", "checkpoints/dog78_race/03_stepping_stones_v10/model_600.pt"),
     ("Dog78-Race-ClearanceFrame", "checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt"),
     ("Dog78-Race-GapAssembly", "checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt"),
     ("Dog78-Race-TireArray", "checkpoints/dog78_race/06_tire_array_v9/model_300.pt"),

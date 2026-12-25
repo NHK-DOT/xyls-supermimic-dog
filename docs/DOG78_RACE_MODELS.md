@@ -11,8 +11,8 @@
 | 赛道 | 模型版本 | 路径 | `nominal` | `low_fric` (`0.25–0.45`) | `high_fric` (`1.4–2.2`) | `terrain_hm_dr` | `wide_fric_terrain_dr` | 演示视频 |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | `BalanceBeam` | `v7` → **`v8`** | `checkpoints/dog78_race/01_balance_beam_v8/model_525.pt` | `99.5%` → **100.0%** | `25.1%` → **83.6%** | `91.7%` → **100.0%** | `99.5%` → **100.0%** | `85.9%` → `71.1%` | [`01_BalanceBeam.mp4`](../videos/dog78_race/01_BalanceBeam.mp4) |
-| `HighWall` | `v7` → **`v8`** | `checkpoints/dog78_race/02_high_wall_v8/model_600.pt` | `100.0%` → **100.0%** | `55.8%` → **99.6%** | `100.0%` → **100.0%** | `100.0%` → **100.0%** | `96.9%` → **94.8%** | [`02_HighWall.mp4`](../videos/dog78_race/02_HighWall.mp4) |
-| `SteppingStones` | `v7` → **`v8`** | `checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt` | `93.2%` → **94.0%** | `6.3%` → **63.2%** | `88.6%` → **95.5%** | `56.6%` → **89.6%** | `38.7%` → **45.5%** | [`03_SteppingStones.mp4`](../videos/dog78_race/03_SteppingStones.mp4) |
+| `HighWall` | `v8` → **`v10`** | `checkpoints/dog78_race/02_high_wall_v10/model_900.pt` | **100.0%** (`col 0.003`, `tilt 6.10°`) | **99.6%** (`99.6%`) | **100.0%** (`100.0%`) | **100.0%** (`100.0%`) | **95.3%** (`94.8%`) | [`02_HighWall.mp4`](../videos/dog78_race/02_HighWall.mp4) |
+| `SteppingStones` | `v8` → **`v10`** | `checkpoints/dog78_race/03_stepping_stones_v10/model_600.pt` | `89.6%` → **100.0%** (`col 0.003`) | `63.2%` → **89.6%** | `95.5%` → **96.9%** | `89.6%` → **100.0%** | `45.5%` → `42.1%` | [`03_SteppingStones.mp4`](../videos/dog78_race/03_SteppingStones.mp4) |
 | `ClearanceFrame` | `v7` (保留) | `checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt` | **100.0%** | **100.0%** | **100.0%** | **98.7%** | **99.2%** | [`04_ClearanceFrame.mp4`](../videos/dog78_race/04_ClearanceFrame.mp4) |
 | `GapAssembly` | `v7` → **`v8`** | `checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt` | `100.0%` → **100.0%** | `0.6%` → **33.8%** | `13.1%` → **100.0%** | `99.3%` → **100.0%** | `52.5%` → **64.2%** | [`05_GapAssembly.mp4`](../videos/dog78_race/05_GapAssembly.mp4) |
 | `TireArray` | `v8` → **`v9`** (`0.13 m` 严中线) | `checkpoints/dog78_race/06_tire_array_v9/model_300.pt` | `82.4%` → **97.0%** | `47.0%` → **65.9%** | `56.6%` → **76.6%** | `62.7%` → **96.2%** | `34.0%` → **51.5%** | [`06_TireArray.mp4`](../videos/dog78_race/06_TireArray.mp4) |
@@ -52,6 +52,14 @@
 - 另：`BalanceBeam` 在 `v7/v8` 下均保持全活帧 4 轮在桥（`±0.18 rad` 髋限位 + `32.760 kg` 原重），实测 `RR_hip_joint` 平均力矩约 `32.17 N·m`（高负载贴限位）。
 
 ---
+
+## 五、`v10` 动作精调总结（按实测择优留用）
+
+- **`HighWall v10/model_900.pt`（已晋升）**：取消前后分腿抬腿reward（`leg_lift=0`），改为双前轮/双后轮同高落顶 + 四足同步起跳冲量 + 柔和落地 + `foot_bump_scale=0.85`。实测 `100.0% (516/516)`、`col_frac` `0.008→0.003 (-63%)`、`mean_tilt` `9.91°→6.10° (-38%)`、`foot_spike` `33.1→29.6 N (-11%)`、`com_z_std` `68.7→61.2 mm`、`wide_fric_terrain_dr` `95.3%`。
+- **`SteppingStones v10/model_600.pt`（已晋升）**：速度降 20%（`0.28→0.22 m/s`）、新增动态四周 `±5.5 cm` 桩心探测奖励、`leg_lift=1.45`、加重倾角/角速度/垂直速度稳态惩罚。实测 `nominal` `89.6%→100.0% (64/64)`、`low_fric` `63.2%→89.6% (+26.4%)`、`high_fric` `95.5%→96.9%`、`terrain_hm_dr` `89.6%→100.0% (+10.4%)`、`col_frac` `0.016→0.003 (-81%)`、`mean_tilt` `4.16°→3.07° (-26%)`。
+- **`GapAssembly`（保留 `v8/model_700.pt`）**：同口径 `nominal` 下 `v8`（`100%`, `tilt=3.53°`, `leg_jerk=0.233`, `spike=28.3 N`）比 `v10`（`3.89–4.11°`, `leg_jerk=0.243–0.251`, `spike=28.9–30.2 N`）更顺稳。
+- **`TireArray`（保留 `v9/model_300.pt`）**：`v10_ta/model_300.pt`（软锁轮 `wheel_speed=-0.80` + 高抬脚 `1.65`）在软接触达 `100.0% (128/128, col=0.012, tilt=5.01°, wheel_spd=4.24)`，但在真实 384-DoF 弹性轮胎上因软锁轮削弱翻胎壁推进而未能到终点；默认保留 `v9/model_300.pt`（`0.75×/1.0×/1.5×` 全通）。
+- **`BrickBarkPit`（保留 `v7/model_1000.pt`）**：`v10_bbp` 过坑显著偏慢（30s 仅完成 `7–37` 趟），保留 `v7`（`98/98 = 100.0%`）。
 
 ## 四、常用命令
 

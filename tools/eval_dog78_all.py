@@ -24,8 +24,8 @@ from src.tasks.locomotion.dog78_race.rl.playback import make_playback_env
 
 TRACK_CHECKPOINTS: tuple[tuple[str, str, str, str], ...] = (
     ("Dog78-Race-BalanceBeam", "01_balance_beam_v8", "*_v8d_bb", "model_525.pt"),
-    ("Dog78-Race-HighWall", "02_high_wall_v8", "*_v8d_hw", "model_600.pt"),
-    ("Dog78-Race-SteppingStones", "03_stepping_stones_v8", "*_v8d_ss", "model_525.pt"),
+    ("Dog78-Race-HighWall", "02_high_wall_v10", "*_v10_hw", "model_900.pt"),
+    ("Dog78-Race-SteppingStones", "03_stepping_stones_v10", "*_v10_ss", "model_600.pt"),
     ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v7", "*_v7_cf", "model_250.pt"),
     ("Dog78-Race-GapAssembly", "05_gap_assembly_v8", "*_v8d_gap", "model_700.pt"),
     ("Dog78-Race-TireArray", "06_tire_array_v9", "*_v9d_ta", "model_300.pt"),

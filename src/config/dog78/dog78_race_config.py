@@ -98,7 +98,7 @@ class Dog78CommandsCfg:
     track_speed_ranges: dict[str, tuple[float, float]] = field(
         default_factory=lambda: {
             "balance_beam": (0.34, 0.44),
-            "stepping_stones": (0.24, 0.32),
+            "stepping_stones": (0.19, 0.25),
             "gap_assembly": (0.34, 0.44),
             "clearance_frame": (0.34, 0.44),
             "tire_array": (0.24, 0.32),
@@ -109,7 +109,7 @@ class Dog78CommandsCfg:
     track_play_speeds: dict[str, float] = field(
         default_factory=lambda: {
             "balance_beam": 0.39,
-            "stepping_stones": 0.28,
+            "stepping_stones": 0.22,
             "gap_assembly": 0.39,
             "clearance_frame": 0.39,
             "tire_array": 0.28,
@@ -204,7 +204,7 @@ class Dog78RewardCfg:
             "hip_splay": -4.0,
             "dof_pos": -1.2,
             "joint_limit": -4.0,
-            "wheel_speed": 0.0,
+            "wheel_speed": -0.80,
             "leg_lift": 0.12,
             "gap_jump": 6.0,
             "action_rate": -0.22,
