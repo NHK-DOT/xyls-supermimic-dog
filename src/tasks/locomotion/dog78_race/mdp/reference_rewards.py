@@ -107,6 +107,7 @@ def compute_reward_terms(
         heading_err = torch.zeros_like(tracking_lin_vel)
         clr_straight_win = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
         clr_recover = torch.zeros_like(tracking_lin_vel, dtype=torch.bool)
+        prog_next = zeros
         eff_support_z = support_z
         lift_track_mask = zeros
     else:
@@ -215,13 +216,16 @@ def compute_reward_terms(
         )
         # 梅花桩与进出平台顶面统一为0.20m，避免过桩缝隙时参考支撑高度突然掉回0导致塌腰
         is_pit = track_map.is_brick_bark_pit[tid]
+        # 轮胎阵中心镂空会导致support_z在0↔0.165m剧烈跳变，用四轮支撑均值(下限0.14m)平滑参考重心高
+        in_tire_span = is_tire & (prog_next > 0.50) & (prog_next < 3.00)
+        tire_smooth_sup = torch.maximum(feet_sup_h.mean(dim=-1), torch.full_like(support_z, 0.14)).clamp_max(0.165)
         eff_support_z = torch.where(
             is_stones & (prog_next > 0.60) & (prog_next < 4.10),
             torch.maximum(support_z, torch.full_like(support_z, 0.20)),
             torch.where(
                 is_pit,
                 torch.minimum(support_z, feet_sup_h.mean(dim=-1) + 0.04),
-                support_z,
+                torch.where(in_tire_span, tire_smooth_sup, support_z),
             ),
         )
 
@@ -268,16 +272,17 @@ def compute_reward_terms(
             + torch.where(in_wall_rear, 1.50 * rear_over_wall + 0.40 * front_over_wall, zeros)
         )
 
-        # 轮胎阵正奖励：仅在居中、正对、机身水平、重心稳且零非足部碰障时给予连续平衡奖励
+        # 轮胎阵正奖励：中线居中(<4.5cm)、正对(<6°)、水平(<5.5°)、抬高底盘防骑肚卡死(z≈eff_sup+0.38m)且持续推进
+        tire_h_target = getattr(cfg.reward, "tire_base_height_target", 0.38)
         tire_balance_bonus = torch.where(
             is_tire,
-            0.70
+            1.60
             * torch.exp(-(lane_dist / 0.045).square())
-            * torch.exp(-(heading_err / 0.08).square())
-            * torch.exp(-(grav_b[:, :2].norm(dim=-1) / 0.12).square())
-            * torch.exp(-((p_next[:, BASE_POS][:, 2] - eff_support_z - cfg.reward.base_height_target) / 0.06).square())
-            * (1.0 - (p_next[:, BASE_FORCE].squeeze(-1) > 10.0).float())
-            * (raw_prog_vel / 0.20).clamp(0.0, 1.0),
+            * torch.exp(-(heading_err / 0.110).square())
+            * torch.exp(-(grav_b[:, :2].norm(dim=-1) / 0.100).square())
+            * torch.exp(-((p_next[:, BASE_POS][:, 2] - eff_support_z - tire_h_target) / 0.055).square())
+            * (1.0 - (p_next[:, BASE_FORCE].squeeze(-1) > 15.0).float())
+            * (raw_prog_vel / 0.14).clamp(0.0, 1.0),
             zeros,
         )
         gap_jump = (
@@ -325,7 +330,11 @@ def compute_reward_terms(
                         lane_dist.square() * 10.0 + heading_err.square() * 6.0,
                         torch.where(
                             is_tire,
-                            lane_dist.square() * 28.0 + 1.5 * lane_dist.abs() + heading_err.square() * 14.0 + lin_b[:, 1].square() * 4.0,
+                            lane_dist.square() * 22.0
+                            + 1.0 * lane_dist.abs()
+                            + ((lane_dist.abs() - 0.075).clamp_min(0.0) / 0.055).square() * 8.0
+                            + heading_err.square() * 14.0
+                            + lin_b[:, 1].square() * 4.0,
                             torch.where(is_gap & (prog_next > 1.55) & (prog_next < 2.95), lane_dist.square() * 4.0, lane_dist.square()),
                         ),
                     ),
@@ -338,6 +347,8 @@ def compute_reward_terms(
         backward_pen = (-raw_prog_vel).clamp(0.0, 2.0) * 6.0 + (-lin_b[:, 0]).clamp(0.0, 2.0) * 4.0
         stand_stall = (((stall_ref - raw_prog_vel).clamp(0.0, 0.35) / stall_ref.clamp_min(0.04)) + backward_pen) * (1.0 - goal_bonus)
         stand_stall = torch.where(wall_stall, stand_stall + 2.5, stand_stall)
+        # 轮胎阵防骑肚卡死：进入胎区后停滞不前额外加重惩罚，迫使抬腿跨出胎孔
+        stand_stall = torch.where(is_tire & (prog_next > 0.40) & (prog_next < 3.05) & (raw_prog_vel < 0.08), stand_stall + 2.0, stand_stall)
         tracking_lin_vel = torch.where(wall_stall, zeros, tracking_lin_vel)
         tracking_ang_vel = torch.where(wall_stall, zeros, tracking_ang_vel)
         # 限高栏不设悬崖重罚：在横梁下屈身且保持正面直线通过给正奖，防止进杆前刹车或左右摇晃
@@ -357,7 +368,7 @@ def compute_reward_terms(
     lin_vel_z_base = torch.where(
         in_gap_air,
         torch.zeros_like(lin_b[:, 2]),
-        torch.where(in_gap_turn_window, 3.0 * lin_b[:, 2].square(), lin_b[:, 2].square()),
+        torch.where(in_gap_turn_window, 3.0 * lin_b[:, 2].square(), torch.where(is_tire, 2.5 * lin_b[:, 2].square(), lin_b[:, 2].square())),
     )
     turn_surge_pen = turn_intensity * (
         (lin_b[:, :2].norm(dim=-1) - 0.18).clamp_min(0.0).square() * 8.0
@@ -376,7 +387,7 @@ def compute_reward_terms(
     ang_vel_xy = (
         ang_b[:, :2].square().sum(dim=-1)
         + torch.where(clr_straight_win, 4.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
-        + torch.where(is_tire, 1.5 * ang_b[:, :2].square().sum(dim=-1) + 2.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
+        + torch.where(is_tire, 2.5 * ang_b[:, :2].square().sum(dim=-1) + 4.0 * ang_b[:, 2].square(), torch.zeros_like(ang_b[:, 2]))
     )
     tilt_sq = grav_b[:, :2].square().sum(dim=-1)
     roll_heavy_sq = 6.0 * grav_b[:, 1].square() + 0.25 * grav_b[:, 0].square()
@@ -384,7 +395,7 @@ def compute_reward_terms(
         orientation = torch.where(
             beam_step_up,
             roll_heavy_sq,
-            torch.where(is_tire, tilt_sq * 3.0, torch.where(is_beam | is_stones, tilt_sq * 2.0, tilt_sq)),
+            torch.where(is_tire, tilt_sq * 5.0, torch.where(is_beam | is_stones, tilt_sq * 2.0, tilt_sq)),
         )
     else:
         orientation = tilt_sq
@@ -392,7 +403,11 @@ def compute_reward_terms(
     target_h = torch.where(
         beam_hip_window,
         torch.full_like(base_h_eff, getattr(cfg.reward, "beam_base_height_target", 0.525)),
-        torch.full_like(base_h_eff, cfg.reward.base_height_target),
+        torch.where(
+            is_tire & (prog_next > 0.45) & (prog_next < 3.05),
+            torch.full_like(base_h_eff, getattr(cfg.reward, "tire_base_height_target", 0.38)),
+            torch.full_like(base_h_eff, cfg.reward.base_height_target),
+        ),
     )
     target_h = torch.where(
         under_overhang,
@@ -401,10 +416,15 @@ def compute_reward_terms(
     )
     base_height = (base_h_eff - target_h).square()
     overhang_over = (base_h_eff - target_h).clamp_min(0.0).square()
+    tire_belly_low = torch.where(
+        is_tire & (prog_next > 0.50) & (prog_next < 3.00),
+        (0.42 - p_next[:, BASE_POS][:, 2]).clamp_min(0.0).square() * 25.0,
+        zeros,
+    )
     base_height = torch.where(
         under_overhang,
         base_height * 16.0 + overhang_over * 65.0,
-        torch.where(clr_recover, base_height * 6.0, torch.where(is_tire, base_height * 2.5, base_height)),
+        torch.where(clr_recover, base_height * 6.0, torch.where(is_tire, base_height * 5.0 + tire_belly_low, base_height)),
     )
 
     # 5. 放开轮毂自然滚动、取消无效小碎步：仅高起伏障碍才温和鼓励清晰跨步，独木桥强制最大内收对齐
@@ -464,8 +484,8 @@ def compute_reward_terms(
     )
     forward_move = (lin_b[:, 0] > move_thresh).float()
     lift_active = forward_move * (~under_overhang).float() * (~on_beam_span).float() * lift_track_mask * (terrain_relief > 0.04).float()
-    # 轮胎阵与梅花桩保留必要抬腿防持续磕碰/掉桩，其余地形更多依靠轮毂滚爬
-    tire_lift_mult = torch.where(in_tire_climb | on_stones_span, 0.80, 0.25)
+    # 轮胎阵加强抬腿防轮子陷孔与持续磕碰，梅花桩保留必要抬腿防掉桩，其余地形更多依靠轮毂滚爬
+    tire_lift_mult = torch.where(in_tire_climb, 1.15, torch.where(on_stones_span, 0.80, 0.25))
     leg_lift = lift_active * tire_lift_mult * (swing_mask * (foot_clr - 0.030).clamp(0.0, 0.18)).sum(dim=-1) + forward_move * beam_4foot_bonus
 
     # 6. 平滑性、能量与双通道持续外力磕碰惩罚（机身/髋/腿连续碰障递增 + 足轮冲击突变与过载持续磕碰）

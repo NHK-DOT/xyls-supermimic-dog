@@ -5,7 +5,7 @@
 基于 **SuperMimic**（可微世界模型 + 策略优化）与 **MjLab / MuJoCo Warp**，将 **16 自由度四足轮腿机器人 `78dog`**（原重 **`32.760 kg`**，力矩硬限 **`31.7 / 34.4 / 9.0 N·m`**）适配至 **ROBOCON 2027 原物件全障碍切片赛道（`27rc-dog-race`）**，含 **NHK-DOT/78dog** 最新 `165/70R13` **384 自由度弹性空心外胎**。
 
 本仓库内置：
-- **8 个实训验证的最佳模型权重**（`checkpoints/dog78_race/`：`v8` 泛化加固 5 关 + 已稳如泰山的 `v7` 3 关，均附 `task_config.json`）
+- **8 个实训验证的最佳模型权重**（`checkpoints/dog78_race/`：`v9` 轮胎防骑肚居中版 1 关 + `v8` 泛化加固 4 关 + `v7` 稳健保留 3 关，均附 `task_config.json`）
 - **7 条原物件赛道实录跟拍视频**（`videos/dog78_race/`：全部经逐帧画面核验）
 - **全套训练代码、泛摩擦/地形随机化压力测试工具 (`tools/eval_dog78_dr_stress.py`) 与 384-DoF 弹性胎验证脚本 (`tools/eval_elastic_384dof.py`)**
 
@@ -23,10 +23,10 @@
 | 03 | `SteppingStones` (`v8`) | `checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt` | **94.0%** (`93.2%`) | **63.2%** (`6.3%`, **10×**) | **95.5%** (`88.6%`, **+6.9%**) | **89.6%** (`56.6%`, **+33.0%**) | **45.5%** (`38.7%`) | [`03_SteppingStones.mp4`](videos/dog78_race/03_SteppingStones.mp4) |
 | 04 | `ClearanceFrame` (`v7`) | `checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt` | **100.0%** | **100.0%** | **100.0%** | **98.7%** | **99.2%** | [`04_ClearanceFrame.mp4`](videos/dog78_race/04_ClearanceFrame.mp4) |
 | 05 | `GapAssembly` (`v8`) | `checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt` | **100.0%** (`100.0%`) | **33.8%** (`0.6%`, **56×**) | **100.0%** (`13.1%`, **+86.9%**) | **100.0%** (`99.3%`) | **64.2%** (`52.5%`, **+11.7%**) | [`05_GapAssembly.mp4`](videos/dog78_race/05_GapAssembly.mp4) |
-| 06 | `TireArray` (`v8`) | `checkpoints/dog78_race/06_tire_array_v8/model_500.pt` | **100.0%** (`87.6%`, **+12.4%**) | **89.9%** (`0.0%`, **+89.9%**) | **96.2%** (`31.0%`, **+65.2%**) | **99.3%** (`92.1%`, **+7.2%**) | **69.0%** (`46.3%`, **+22.7%**) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
+| 06 | `TireArray` (`v9`) | `checkpoints/dog78_race/06_tire_array_v9/model_300.pt` | **97.0%** (`82.4%`, **+14.5%**) | **65.9%** (`47.0%`, **+18.9%**) | **76.6%** (`56.6%`, **+20.0%**) | **96.2%** (`62.7%`, **+33.5%**) | **51.5%** (`34.0%`, **+17.5%**) | [`06_TireArray.mp4`](videos/dog78_race/06_TireArray.mp4) |
 | 07 | `BrickBarkPit` (`v7`) | `checkpoints/dog78_race/07_brick_bark_pit_v7/model_1000.pt` | **99.0%** | **88.2%** | **88.6%** | **100.0%** | **100.0%** | [`07_BrickBarkPit.mp4`](videos/dog78_race/07_BrickBarkPit.mp4) |
 
-> 括号内为改动前 `v7` 同口径盲测成绩；**7 关 `nominal` 平均完成率 `99.0%`、`terrain_hm_dr` 平均 `98.2%`、`high_fric (1.4–2.2)` 平均 `97.2%`、`low_fric (0.25–0.45)` 从 `25.1%` 暴涨至 `79.8%`、`wide_fric_terrain_dr` 平均 `77.7%`**。注：`06_tire_array_v8/model_500.pt` 在真实 **384-DoF 弹性轮胎** `1.5×` 刚度阻尼下 `16.76 s` 通关（`26.73 mm`, `max_gz=-0.843`）；若需 `1.0×` 弹性轮胎直通，仓库内同时保留 [`06_tire_array_v7/model_1400.pt`](checkpoints/dog78_race/06_tire_array_v7/)（`1.0×` `8.34 s` 通关）。
+> 括号内为同口径基线（`TireArray` 为 `v9` 在收紧 `lane_half_width=0.13 m` 新规则下对比 `v8_500`，其余 6 关为 `v8` 对比 `v7`）。**`06_tire_array_v9/model_300.pt`（方案 A：防骑肚抬高底盘 + 跨胎沿高抬腿 + 平滑中线墙）在全 384-DoF 弹性轮胎 `0.75× / 1.0× / 1.5×` 三档刚度下全部直通终点**：`1.0×` `10.66 s`（`mean_lane=0.036 m`, `mean_tilt=6.60°`, `com_z_std=54.3 mm`）、`1.5×` `14.96 s`（`mean_lane=0.076 m` vs `v8_500` `0.274 m`, **`-72%`**; `mean_tilt=7.13°` vs `14.57°`, **`-51%`**; `com_z_std=50.3 mm` vs `65.8 mm`, **`-24%`**）、`0.75×` `10.78 s`（`mean_lane=0.043 m`, `mean_tilt=7.93°`）。仓库仍保留 [`06_tire_array_v8/model_500.pt`](checkpoints/dog78_race/06_tire_array_v8/) 与 [`06_tire_array_v7/model_1400.pt`](checkpoints/dog78_race/06_tire_array_v7/)。
 
 完整技术细节、非对称高度图隔离原理、各版对比及复现命令请参阅 **[`docs/DOG78_RACE_MODELS.md`](docs/DOG78_RACE_MODELS.md)**。
 
@@ -47,8 +47,8 @@
 
 # 4) 完整 384-DoF 弹性轮胎闭环验证（tire_array_elastic.xml）
 MUJOCO_GL=egl .venv/bin/python -B tools/eval_elastic_384dof.py \
-  --checkpoint checkpoints/dog78_race/06_tire_array_v8/model_500.pt \
-  --stiffness 1.5 --damping 1.5 --seconds 25.0
+  --checkpoint checkpoints/dog78_race/06_tire_array_v9/model_300.pt \
+  --stiffness 1.0 --damping 1.0 --seconds 25.0
 ```
 
 ---

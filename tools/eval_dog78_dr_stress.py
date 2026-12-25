@@ -36,7 +36,7 @@ TRACK_SPECS = (
     ("Dog78-Race-SteppingStones", "checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt"),
     ("Dog78-Race-ClearanceFrame", "checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt"),
     ("Dog78-Race-GapAssembly", "checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt"),
-    ("Dog78-Race-TireArray", "checkpoints/dog78_race/06_tire_array_v8/model_500.pt"),
+    ("Dog78-Race-TireArray", "checkpoints/dog78_race/06_tire_array_v9/model_300.pt"),
     ("Dog78-Race-BrickBarkPit", "checkpoints/dog78_race/07_brick_bark_pit_v7/model_1000.pt"),
 )
 

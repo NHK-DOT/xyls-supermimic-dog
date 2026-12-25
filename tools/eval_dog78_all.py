@@ -28,7 +28,7 @@ TRACK_CHECKPOINTS: tuple[tuple[str, str, str, str], ...] = (
     ("Dog78-Race-SteppingStones", "03_stepping_stones_v8", "*_v8d_ss", "model_525.pt"),
     ("Dog78-Race-ClearanceFrame", "04_clearance_frame_v7", "*_v7_cf", "model_250.pt"),
     ("Dog78-Race-GapAssembly", "05_gap_assembly_v8", "*_v8d_gap", "model_700.pt"),
-    ("Dog78-Race-TireArray", "06_tire_array_v8", "*_v8e_ta", "model_500.pt"),
+    ("Dog78-Race-TireArray", "06_tire_array_v9", "*_v9d_ta", "model_300.pt"),
     ("Dog78-Race-BrickBarkPit", "07_brick_bark_pit_v7", "*_v6d_bbp", "model_1000.pt"),
 )
 

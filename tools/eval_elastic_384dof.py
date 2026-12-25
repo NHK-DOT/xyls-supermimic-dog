@@ -154,7 +154,7 @@ def run_eval(checkpoint: Path, video_out: Path | None, seconds: float = 20.0,
     max_gz = -1.0
     reached_goal = False
     failed = False
-    vxs, herrs = [], []
+    vxs, herrs, lanes, tilts, zs = [], [], [], [], []
     # Match robot actuator PD
     kp = float(cfg.control.leg_stiffness)
     kd = float(cfg.control.leg_damping)
@@ -252,6 +252,9 @@ def run_eval(checkpoint: Path, video_out: Path | None, seconds: float = 20.0,
         max_gz = max(max_gz, gz)
         vxs.append(float(lin_b[0]))
         herrs.append(abs(math.degrees(herr)))
+        lanes.append(abs(float(pos[1])))
+        tilts.append(math.degrees(math.acos(max(-1.0, min(1.0, -gz)))))
+        zs.append(float(pos[2]))
 
         if writer is not None:
             renderer.update_scene(data, camera=cam)
@@ -283,6 +286,11 @@ def run_eval(checkpoint: Path, video_out: Path | None, seconds: float = 20.0,
         "max_deflection_mm": max_deflection_mm,
         "mean_vx": float(np.mean(vxs)),
         "mean_herr_deg": float(np.mean(herrs)),
+        "mean_lane_m": float(np.mean(lanes)),
+        "max_lane_m": float(np.max(lanes)),
+        "mean_tilt_deg": float(np.mean(tilts)),
+        "max_tilt_deg": float(np.max(tilts)),
+        "com_z_std_mm": float(np.std(zs) * 1000.0),
         "max_gz": max_gz,
         "stiffness_scale": stiffness_scale,
         "damping_scale": damping_scale,

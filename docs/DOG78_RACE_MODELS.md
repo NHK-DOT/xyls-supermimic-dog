@@ -15,7 +15,7 @@
 | `SteppingStones` | `v7` → **`v8`** | `checkpoints/dog78_race/03_stepping_stones_v8/model_525.pt` | `93.2%` → **94.0%** | `6.3%` → **63.2%** | `88.6%` → **95.5%** | `56.6%` → **89.6%** | `38.7%` → **45.5%** | [`03_SteppingStones.mp4`](../videos/dog78_race/03_SteppingStones.mp4) |
 | `ClearanceFrame` | `v7` (保留) | `checkpoints/dog78_race/04_clearance_frame_v7/model_250.pt` | **100.0%** | **100.0%** | **100.0%** | **98.7%** | **99.2%** | [`04_ClearanceFrame.mp4`](../videos/dog78_race/04_ClearanceFrame.mp4) |
 | `GapAssembly` | `v7` → **`v8`** | `checkpoints/dog78_race/05_gap_assembly_v8/model_700.pt` | `100.0%` → **100.0%** | `0.6%` → **33.8%** | `13.1%` → **100.0%** | `99.3%` → **100.0%** | `52.5%` → **64.2%** | [`05_GapAssembly.mp4`](../videos/dog78_race/05_GapAssembly.mp4) |
-| `TireArray` | `v7` → **`v8`** | `checkpoints/dog78_race/06_tire_array_v8/model_500.pt` | `87.6%` → **100.0%** | `0.0%` → **89.9%** | `31.0%` → **96.2%** | `92.1%` → **99.3%** | `46.3%` → **69.0%** | [`06_TireArray.mp4`](../videos/dog78_race/06_TireArray.mp4) |
+| `TireArray` | `v8` → **`v9`** (`0.13 m` 严中线) | `checkpoints/dog78_race/06_tire_array_v9/model_300.pt` | `82.4%` → **97.0%** | `47.0%` → **65.9%** | `56.6%` → **76.6%** | `62.7%` → **96.2%** | `34.0%` → **51.5%** | [`06_TireArray.mp4`](../videos/dog78_race/06_TireArray.mp4) |
 | `BrickBarkPit` | `v7` (保留) | `checkpoints/dog78_race/07_brick_bark_pit_v7/model_1000.pt` | **99.0%** | **88.2%** | **88.6%** | **100.0%** | **100.0%** | [`07_BrickBarkPit.mp4`](../videos/dog78_race/07_BrickBarkPit.mp4) |
 
 > **关键均值跃升**：7 关 `low_fric (0.25–0.45)` 均值从 **`25.1%` → `79.8%` (+54.7%)**，`high_fric (1.40–2.20)` 从 **`73.4%` → `97.2%` (+23.8%)**，`terrain_hm_dr` 从 **`92.4%` → `98.2%` (+5.8%)**，`nominal` 从 **`96.9%` → `99.0%` (+2.1%)**，`wide_fric_terrain_dr` 从 **`74.2%` → `77.7%` (+3.5%)**。
@@ -41,9 +41,14 @@
   - 中心线惩罚：`lane_dist² × 28.0 + 1.5·|lane_dist| + heading_err² × 14.0 + vy² × 4.0`
   - 非足部触碰惩罚（兼顾弹性胎翻沿余量）：`>15 N` 单次 `1.8×`、持续 `2.8×`
   - 重心与平衡奖励：`orientation × 3.0`、`base_height × 2.5`、额外角速度阻尼，并新增正奖励 `tire_balance_bonus`
-- **保留多档轮胎模型按需选用**：
-  - **`06_tire_array_v8/model_500.pt`**（默认，DR 全能王，碰障率较 `model_250.pt` 再减半）：`nominal 100.0%` (`col=0.018`)、`low_fric 89.9%` (`col=0.017`)、`high_fric 96.2%` (`col=0.072`)、`hm_dr 99.3%` (`col=0.019`)、`wide_dr 69.0%` (`col=0.068`)；在 **384-DoF 弹性轮胎 `1.5×`** 下 **`16.76 s` 通关**（`26.73 mm`, `max_gz=-0.843`）。
-  - **`06_tire_array_v7/model_1400.pt`**（仓库保留）：软接触 `100.0%`；在 **384-DoF 弹性轮胎 `1.0×`** 下 **`8.34 s` 通关**（`32.75 mm`, `max_gz=-0.923`）。
+- **`06_tire_array_v9/model_300.pt`（方案 A 默认推荐，彻底解决“骑肚卡死”+ 严中线稳重心）**：
+  - 根因定位：两排空心 `165/70R13` 轮胎中心在 `y = ±0.275 m`（孔洞 `±[0.109, 0.441] m`），与 `dog78` 站立轮距 `±0.23 m` 重合；`v9b_600` 强压 `lane_half_width=0.10 m` + 双轮对称约束导致四轮落孔、底盘骑肚卡死。
+  - 修复（严格限定于 `is_tire`）：`lane_half_width=0.13 m`、`tire_yaw_fail=0.26 rad`、用 `tire_smooth_sup ∈ [0.14, 0.165] m` 消除空洞 `support_z` 跳变、目标底盘高度抬至 `eff_sup + 0.38 m` + `base_z < 0.42 m` 防骑肚重罚、`leg_lift=1.15`、平滑中线墙屏障 `0.075→0.130 m` + 停滞重罚 `+2.0`，从 `v8_500` 热启动训练 `300` 轮。
+  - **全 384-DoF 弹性轮胎 3/3 全刚度直通终点**：
+    - `1.0×`：`reached_goal=True`、`10.66 s`、`mean_lane=0.036 m`、`max_lane=0.137 m`、`mean_tilt=6.60°`、`max_tilt=17.96°`、`com_z_std=54.3 mm`（`v8_500` 在 `1.0×` 下 `5.36 s` 侧翻失败）
+    - `1.5×`：`reached_goal=True`、`14.96 s`、`mean_lane=0.076 m`（vs `v8_500` `0.274 m`，**-72%**）、`max_lane=0.248 m`（vs `0.446 m`，**-44%**）、`mean_tilt=7.13°`（vs `14.57°`，**-51%**）、`max_tilt=20.81°`（vs `32.54°`，**-36%**）、`com_z_std=50.3 mm`（vs `65.8 mm`，**-24%**）
+    - `0.75×`：`reached_goal=True`、`10.78 s`、`mean_lane=0.043 m`、`max_lane=0.161 m`、`mean_tilt=7.93°`、`max_tilt=21.88°`、`com_z_std=53.9 mm`
+  - **保留旧版按需选用**：[`06_tire_array_v8/model_500.pt`](../checkpoints/dog78_race/06_tire_array_v8/)（`0.18 m` 宽松车道下 DR 全能）与 [`06_tire_array_v7/model_1400.pt`](../checkpoints/dog78_race/06_tire_array_v7/)。
 - 另：`BalanceBeam` 在 `v7/v8` 下均保持全活帧 4 轮在桥（`±0.18 rad` 髋限位 + `32.760 kg` 原重），实测 `RR_hip_joint` 平均力矩约 `32.17 N·m`（高负载贴限位）。
 
 ---
@@ -55,6 +60,6 @@
 .venv/bin/python -B tools/eval_dog78_all.py --device cuda:0 --num-envs 64 --seconds 40.0
 .venv/bin/python -B tools/eval_dog78_dr_stress.py --device cuda:0 --num-envs 64 --seconds 30.0
 MUJOCO_GL=egl .venv/bin/python -B tools/eval_elastic_384dof.py \
-  --checkpoint checkpoints/dog78_race/06_tire_array_v8/model_500.pt \
-  --stiffness 1.5 --damping 1.5 --seconds 25.0
+  --checkpoint checkpoints/dog78_race/06_tire_array_v9/model_300.pt \
+  --stiffness 1.0 --damping 1.0 --seconds 25.0
 ```
